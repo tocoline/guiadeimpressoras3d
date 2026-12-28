@@ -1,0 +1,93 @@
+---
+title: "Velocidade de impressão 3D: mm/s, aceleração e quando acelerar"
+seoTitle: "Velocidade de impressão 3D: o que significa e qual usar"
+description: "O que significam 300, 500 e 600 mm/s na impressão 3D? Velocidade, aceleração e fluxo volumétrico, e como imprimir rápido sem perder qualidade."
+categoria: primeiros-passos
+subcategoria: "Fatiamento"
+palavraChave: "velocidade de impressão 3d"
+palavrasSecundarias: ["mm/s impressora 3d", "impressora 3d rápida", "aceleração impressão 3d", "fluxo volumétrico", "600 mm/s", "velocidade ideal pla"]
+tags: ["velocidade", "aceleração", "fluxo volumétrico", "klipper", "corexy", "fatiamento"]
+imagem: "/img/capas/velocidade-de-impressao-3d.webp"
+imagemAlt: "Ilustração de impressora 3D com linhas de movimento"
+tipo: guia
+popular: 66
+respostaCurta: "O número de mm/s do anúncio (300, 500, 600 mm/s) é a velocidade máxima de movimento, não a velocidade real de uma peça. Na prática, o tempo depende também da aceleração (peças pequenas quase não atingem a velocidade máxima) e do fluxo volumétrico: quanto plástico o bico consegue derreter por segundo. Impressoras com firmware moderno (compensação de vibração, controle de pressão) e filamentos 'high speed' imprimem rápido com qualidade. Use os perfis do fabricante e só acelere peças que não precisam de acabamento perfeito."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "mm/s do anúncio é <strong>máximo</strong>, não real."
+  - "<strong>Aceleração</strong> pesa mais em peças pequenas."
+  - "<strong>Fluxo volumétrico</strong> limita a velocidade real."
+  - "Firmware moderno + filamento <strong>high speed</strong>."
+  - "Velocidade alta pode <strong>piorar o acabamento</strong>."
+faq:
+  - q: "Qual a velocidade ideal para imprimir PLA?"
+    a: "Use o perfil do fabricante da impressora e do filamento. Impressoras modernas imprimem PLA a centenas de mm/s com boa qualidade; em impressoras antigas, velocidades bem menores dão melhor resultado."
+  - q: "O que é fluxo volumétrico?"
+    a: "É quanto plástico (mm³ por segundo) o bico consegue derreter. Se a velocidade pedida exige mais fluxo que o bico consegue, falta plástico (sub-extrusão). Filamentos 'high speed' e bicos de alto fluxo aumentam esse limite."
+  - q: "Impressora de 600 mm/s imprime 2× mais rápido que uma de 300 mm/s?"
+    a: "Não necessariamente. Aceleração, fluxo volumétrico, resfriamento e o tamanho das peças limitam a velocidade real. Em peças pequenas, a diferença costuma ser bem menor."
+  - q: "Imprimir rápido deixa a peça mais fraca?"
+    a: "Pode deixar, se faltar temperatura ou fluxo e as camadas se unirem pior. Para peças funcionais, velocidade moderada e temperatura um pouco maior ajudam."
+relacionados:
+  - quanto-tempo-demora-imprimir-3d
+  - calibrar-filamento-impressao-3d
+  - ender-3-v3-se-ou-ke
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+As caixas das impressoras anunciam **300, 500, 600 mm/s**. Esse número impressiona, mas não diz quanto tempo a sua peça vai levar. Entender **velocidade, aceleração e fluxo** ajuda a escolher a impressora e a configurar sem estragar o acabamento.
+
+## Os três limites
+
+| Conceito | O que é | Por que importa |
+|---|---|---|
+| Velocidade (mm/s) | Quão rápido o bico se move | Máximo do anúncio, raramente atingido o tempo todo |
+| Aceleração (mm/s²) | Quão rápido ele chega à velocidade | Em peças pequenas, pesa mais que a velocidade |
+| Fluxo volumétrico (mm³/s) | Quanto plástico o bico derrete | Limita a velocidade real de extrusão |
+
+Exemplo: uma impressora anunciada a 600 mm/s pode ter velocidade típica recomendada de 300 mm/s nos perfis do fabricante, como informam Creality e Anycubic para vários modelos.
+
+## O que deixa uma impressora rápida de verdade
+
+- **Estrutura rígida** (CoreXY ou cama móvel bem projetada).
+- **Firmware moderno** com compensação de vibração (input shaping) e controle de pressão (pressure advance), como Klipper e os sistemas da Bambu Lab.
+- **Hotend de alto fluxo** e boa ventilação da peça.
+- **Filamento "high speed"**, formulado para derreter mais rápido.
+
+<Produto id="i34" selo="Para alta velocidade" descricao="PLA High Speed Voolt3D: feito para impressoras rápidas, com dezenas de milhares de avaliações no Mercado Livre." />
+
+## Quando reduzir a velocidade
+
+- **Primeira camada** (aderência).
+- **Peças pequenas e detalhadas** (cada camada precisa esfriar).
+- **TPU** e outros flexíveis: [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+- **PETG**, que faz mais fios em alta velocidade.
+- **Peças funcionais** que precisam de boa união entre camadas.
+- **Peças altas e finas** em impressoras de cama móvel.
+
+## Sinais de velocidade alta demais
+
+| Sinal | Causa |
+|---|---|
+| Linhas falhando, paredes fracas | Fluxo volumétrico estourado |
+| "Fantasmas" nas bordas | Vibração / aceleração alta |
+| Pontas e detalhes derretidos | Pouco tempo de resfriamento |
+| Peça alta balançando | Cama móvel rápida demais |
+
+Para descobrir o limite do seu filamento, o OrcaSlicer tem um teste de **velocidade volumétrica máxima**: [calibrar filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+
+<Callout tipo="perigo">
+  <p>Em alta velocidade, o cabeçote e a mesa se movem com força: mantenha mãos, cabelos e objetos longe da área de impressão, especialmente em impressoras abertas. Coloque a impressora em superfície firme para não "andar" com a vibração.</p>
+</Callout>
+
+Quer saber quanto isso muda no relógio? Veja [quanto tempo demora para imprimir em 3D](/primeiros-passos/quanto-tempo-demora-imprimir-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Creality e Anycubic: velocidades máxima e típica (K1C, Ender-3 V3 KE, Kobra S1).
+- Klipper: documentação de input shaping e pressure advance.
+- OrcaSlicer Wiki: teste de velocidade volumétrica máxima.

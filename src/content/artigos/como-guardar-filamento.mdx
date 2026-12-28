@@ -1,0 +1,105 @@
+---
+title: "Como guardar filamento de impressora 3D e evitar umidade"
+seoTitle: "Como guardar filamento 3D: caixa seca, sílica e umidade"
+description: "Como guardar filamento de impressora 3D no clima úmido: sacos com zíper, caixas vedadas, sílica gel, higrômetro, secador e quais filamentos sofrem mais."
+categoria: filamentos
+subcategoria: "Cuidados"
+palavraChave: "como guardar filamento"
+palavrasSecundarias: ["armazenar filamento", "caixa seca filamento", "dry box filamento", "sílica gel filamento", "filamento úmido", "umidade filamento"]
+tags: ["armazenamento", "umidade", "dry box", "sílica gel", "secador", "cuidados"]
+imagem: "/img/capas/como-guardar-filamento.webp"
+imagemAlt: "Ilustração de rolos de filamento em uma caixa com gotas"
+tipo: guia
+popular: 64
+respostaCurta: "Filamento absorve umidade do ar, e filamento úmido faz fios, bolhas, estalos e peças fracas. Guarde cada rolo fechado em saco com zíper ou caixa vedada, com sílica gel, e acompanhe com um higrômetro barato. Nylon, TPU e PETG são os mais sensíveis; PLA também sofre no clima úmido do Brasil. Rolos que pegaram umidade voltam ao normal com secagem em secador de filamento, na temperatura indicada para cada material."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Umidade causa <strong>fios, bolhas e peças fracas</strong>."
+  - "<strong>Saco com zíper</strong> ou <strong>caixa vedada</strong> + sílica."
+  - "<strong>Higrômetro</strong> para acompanhar."
+  - "Mais sensíveis: <strong>nylon, TPU, PETG</strong>."
+  - "Úmido? <strong>Seque</strong> no secador."
+faq:
+  - q: "Como saber se o filamento está úmido?"
+    a: "Estalos e chiados no bico, bolhas na superfície, muitos fios, acabamento áspero e peças fracas são os sinais comuns. Filamento muito úmido pode ficar quebradiço (especialmente o PLA)."
+  - q: "Sílica gel resolve?"
+    a: "Ajuda a manter o filamento seco dentro de um recipiente vedado, mas não seca um rolo que já pegou umidade. A sílica precisa ser trocada ou regenerada quando satura (muitas mudam de cor)."
+  - q: "Posso secar filamento no forno de casa?"
+    a: "Não é recomendado: o forno doméstico tem temperatura irregular e pode deformar o rolo e o carretel. Fabricantes como a Bambu Lab desaconselham forno e micro-ondas. Use um secador de filamento."
+  - q: "O AMS mantém o filamento seco?"
+    a: "Sistemas fechados com sílica, como o AMS da P1S, reduzem a umidade, mas não secam o filamento. O AMS Lite é aberto. Sistemas com secagem (AMS 2 Pro, ACE) secam durante o uso."
+relacionados:
+  - como-secar-filamento
+  - impressao-3d-com-fios
+  - filamento-nylon
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const F = Object.fromEntries(['pla','petg','tpu','abs','asa','nylon'].map((k) => [k, filamento(k)]));
+
+No clima úmido de boa parte do Brasil, **guardar bem o filamento** faz tanta diferença quanto escolher uma boa marca. O plástico **absorve água do ar**; na hora de imprimir, essa água vira vapor dentro do bico e estraga a peça.
+
+## Sinais de filamento úmido
+
+- Estalos e chiados no bico.
+- Bolhas e superfície áspera.
+- Muitos fios: [impressão 3D com fios](/problemas/impressao-3d-com-fios/).
+- Peças fracas, camadas que se separam.
+- PLA quebrando no tubo ou no carretel.
+
+## Quem sofre mais
+
+| Material | Sensibilidade à umidade | Secagem de referência |
+|---|---|---|
+| {F.nylon.nome} | Muito alta | {fmtFaixa(F.nylon.secagem)}, {fmtFaixa(F.nylon.horas, ' h')} |
+| {F.tpu.nome} | Alta | {fmtFaixa(F.tpu.secagem)}, {fmtFaixa(F.tpu.horas, ' h')} |
+| {F.petg.nome} | Média a alta | {fmtFaixa(F.petg.secagem)}, {fmtFaixa(F.petg.horas, ' h')} |
+| {F.pla.nome} | Média | {fmtFaixa(F.pla.secagem)}, {fmtFaixa(F.pla.horas, ' h')} |
+| {F.abs.nome} | Baixa a média | {fmtFaixa(F.abs.secagem)}, {fmtFaixa(F.abs.horas, ' h')} |
+| {F.asa.nome} | Baixa a média | {fmtFaixa(F.asa.secagem)}, {fmtFaixa(F.asa.horas, ' h')} |
+
+Siga sempre a recomendação do fabricante do rolo.
+
+## Como guardar
+
+| Opção | Custo | Eficácia |
+|---|---|---|
+| Saco com zíper + sílica | Baixo | Boa para poucos rolos |
+| Saco a vácuo + sílica | Baixo | Muito boa |
+| Caixa plástica vedada + sílica + higrômetro | Médio | Muito boa para vários rolos |
+| Caixa seca com saída para a impressora (dry box) | Médio | Imprime direto dela |
+| Secador de filamento | Médio | Seca e pode alimentar a impressora |
+
+<Callout tipo="dica" titulo="Higrômetro barato vale ouro">
+  <p>Um higrômetro digital dentro da caixa mostra quando a sílica saturou. Quando a umidade sobe, troque ou regenere a sílica (conforme a embalagem) ou seque os rolos.</p>
+</Callout>
+
+## Rotina prática
+
+1. **Ao abrir** um rolo novo, guarde o saco e a sílica que vieram com ele.
+2. **Depois de imprimir**, devolva o rolo ao saco ou à caixa.
+3. **Nylon, TPU e PETG:** imprima direto do secador ou de uma caixa seca.
+4. **Rolo esquecido aberto?** Seque antes de usar: [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Seca e alimenta" descricao="Secador Sunlu S2: seca o rolo e permite imprimir direto dele." />
+
+<Produto id="i23" selo="Alternativa" descricao="Secador Creality Space Pi." />
+
+## Sistemas multicolor
+
+O AMS Lite é **aberto** e não protege da umidade. Sistemas **fechados** com sílica ajudam; sistemas com **secagem** (como o ACE da Kobra S1 e o AMS 2 Pro da P2S) secam durante a impressão: veja [melhor impressora 3D multicolor](/comparativos/melhor-impressora-3d-multicolor/).
+
+<Callout tipo="perigo">
+  <p>Não seque filamento no forno doméstico nem no micro-ondas: a temperatura é irregular, o carretel pode derreter e há risco de incêndio. Use secadores próprios, longe de materiais inflamáveis. Sílica gel não deve ser ingerida: guarde longe de crianças e animais.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: secagem e armazenamento de filamentos (não usar forno ou micro-ondas).
+- Prusa Knowledge Base: umidade e armazenamento de filamentos.
+- Elegoo Wiki: recomendações de secagem.

@@ -104,3 +104,10 @@ Próximas ideias: creality hi ou ender 3 v3 ke, caneta 3D (sem anúncio de catá
 - Produtos novos: i44 PLA-CF Masterprint, i45 PLA-CF Elegoo.
 
 Próximas ideias: velocidade de impressão, como trocar o bico, PETG ou TPU para capinhas, impressão 3D para escola/educação, Bambu Lab H2D/X1 (se houver no ML), Elegoo Saturn x Mars, resina ABS-like, pausar impressão para trocar cor, ímã e porca embutidos, tolerâncias e encaixes.
+
+## Lote 8 (publicado)
+
+- quanto-tempo-demora-imprimir-3d, velocidade-de-impressao-3d, como-trocar-bico-impressora-3d, tolerancia-encaixe-impressao-3d, pausar-impressao-3d-trocar-cor
+- elegoo-mars-5-ultra-ou-saturn-4-ultra, capinha-de-celular-impressao-3d, impressora-3d-para-criancas, como-guardar-filamento, impressora-3d-barulho
+
+Próximas ideias: resina ABS-like/tough, Bambu Lab H2D (se houver no ML), impressão 3D em PETG para comida (segurança alimentar), modelagem 3D para iniciantes (Tinkercad, Fusion), escanear objetos em 3D, peças de reposição para casa, impressão 3D para RPG, vasos e modo vaso, emissões e ventilação.

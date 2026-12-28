@@ -1,0 +1,102 @@
+---
+title: "Tolerância e encaixes na impressão 3D: folgas para peças que se encaixam"
+seoTitle: "Tolerância na impressão 3D: folga para encaixe e rosca"
+description: "Qual folga usar em peças que se encaixam na impressão 3D? Tolerâncias para encaixe justo e deslizante, furos menores, roscas e teste de tolerância."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "tolerância impressão 3d"
+palavrasSecundarias: ["folga encaixe impressão 3d", "furo menor impressão 3d", "encaixe por pressão 3d", "rosca impressão 3d", "teste de tolerância", "elephant foot"]
+tags: ["tolerância", "encaixe", "folga", "furos", "rosca", "projeto"]
+imagem: "/img/capas/tolerancia-encaixe-impressao-3d.webp"
+imagemAlt: "Ilustração de um pino entrando em um furo"
+tipo: guia
+popular: 62
+respostaCurta: "Peças impressas saem um pouco diferentes do desenho: furos tendem a sair menores e bordas da base, maiores ('pé de elefante'). Para peças que se encaixam, deixe folga no projeto. Como ponto de partida em impressoras bem calibradas com bico de 0,4 mm, muitos projetistas usam algo em torno de 0,1–0,2 mm para encaixe justo e 0,2–0,4 mm para encaixe que desliza; depois confirme com um teste de tolerância na sua impressora e filamento. Em roscas, prefira passos grandes ou insertos metálicos."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Furos saem <strong>menores</strong>; base sai <strong>maior</strong>."
+  - "Deixe <strong>folga</strong> no projeto."
+  - "Ponto de partida: <strong>0,1–0,2 mm</strong> justo, <strong>0,2–0,4 mm</strong> deslizante."
+  - "Confirme com um <strong>teste de tolerância</strong>."
+  - "Roscas: <strong>passo grande</strong> ou <strong>inserto metálico</strong>."
+faq:
+  - q: "Por que os furos saem menores na impressão 3D?"
+    a: "O plástico se espalha um pouco ao ser depositado, e o caminho do bico em curvas pequenas tende a fechar o furo. Muitos fatiadores têm compensação de furos (hole compensation ou XY compensation) para corrigir."
+  - q: "Qual folga usar para encaixe?"
+    a: "Depende da impressora, do filamento e do tipo de encaixe. Valores em torno de 0,1–0,2 mm costumam servir como ponto de partida para encaixe justo e 0,2–0,4 mm para encaixe deslizante, mas confirme com um teste na sua máquina."
+  - q: "Dá para imprimir rosca?"
+    a: "Dá, especialmente roscas grandes. Para parafusos pequenos e montagem repetida, insertos metálicos (aplicados com ferro de solda) ou porcas embutidas são mais duráveis."
+  - q: "O que é pé de elefante?"
+    a: "É o alargamento das primeiras camadas, causado por primeira camada esmagada ou mesa quente demais. Atrapalha encaixes na base. O fatiador tem compensação de pé de elefante."
+relacionados:
+  - impressao-3d-articulada
+  - pausar-impressao-3d-trocar-cor
+  - primeira-camada-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Você desenha um pino de 10 mm e um furo de 10 mm, imprime, e... não entra. Na impressão 3D, **medida desenhada não é medida impressa**. Para peças que se encaixam (tampas, caixas, pinos, dobradiças) é preciso projetar **folga** e conhecer o comportamento da sua impressora.
+
+## Por que as medidas mudam
+
+| Efeito | O que acontece |
+|---|---|
+| Furos menores | O plástico se espalha e curvas pequenas "fecham" |
+| Pé de elefante | Primeiras camadas mais largas |
+| Contração | Alguns materiais (ABS, ASA, nylon) encolhem ao esfriar |
+| Excesso de fluxo | Paredes mais grossas que o desenho |
+
+## Folgas de ponto de partida
+
+| Tipo de encaixe | Folga aproximada (por lado ou no diâmetro, conforme o projeto) |
+|---|---|
+| Por pressão (não sai mais) | 0 a 0,1 mm |
+| Justo (sai com força) | cerca de 0,1–0,2 mm |
+| Deslizante (move livre) | cerca de 0,2–0,4 mm |
+| Peças articuladas impressas montadas | Definida pelo autor do modelo |
+
+São referências comuns para impressoras bem calibradas com bico de 0,4 mm. **Confirme sempre com um teste** na sua impressora e com o seu filamento.
+
+## Teste de tolerância
+
+1. Baixe um **teste de tolerância** (pinos e furos com folgas diferentes) em sites de modelos: [modelos 3D grátis](/primeiros-passos/modelos-3d-gratis-para-imprimir/).
+2. Imprima com o filamento e o perfil que vai usar.
+3. Veja qual folga encaixa como você quer e use no projeto.
+
+## Ajustes no fatiador
+
+- **Compensação de furos / XY:** corrige furos menores.
+- **Compensação de pé de elefante:** reduz o alargamento da base.
+- **Calibração de fluxo:** evita paredes mais grossas: [calibrar filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+- **Primeira camada certa:** [primeira camada perfeita](/problemas/primeira-camada-impressao-3d/).
+
+<Callout tipo="dica" titulo="Furo vertical, não horizontal">
+  <p>Furos impressos na vertical (eixo do furo apontando para cima) saem redondos. Furos horizontais saem levemente achatados no topo e podem precisar de suporte ou de formato em gota.</p>
+</Callout>
+
+## Roscas, porcas e insertos
+
+| Opção | Quando usar |
+|---|---|
+| Rosca impressa | Roscas grandes, tampas de pote, pouca montagem |
+| Porca embutida | Parafusos que apertam com força; pausa na impressão |
+| Inserto metálico (heat-set) | Montagem repetida, peças funcionais |
+| Parafuso autoatarraxante | Fixação simples em furo um pouco menor |
+
+Para embutir porca ou ímã no meio da peça, veja [como pausar a impressão](/primeiros-passos/pausar-impressao-3d-trocar-cor/).
+
+<Callout tipo="perigo">
+  <p>Insertos metálicos são aplicados com ferro de solda quente: use suporte para o ferro, superfície resistente ao calor e não toque na ponta. Peças com encaixe não devem ser usadas para sustentar pessoas ou cargas perigosas.</p>
+</Callout>
+
+<Produto id="i19" selo="Peças funcionais" descricao="PETG Masterprint: mais tenaz que o PLA para encaixes que abrem e fecham." />
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: tolerâncias, compensação de pé de elefante e furos.
+- Bambu Lab Wiki: compensação XY e de furos no Bambu Studio.
+- OrcaSlicer Wiki: compensação de furos e contornos.

@@ -1,0 +1,98 @@
+---
+title: "Capinha de celular na impressora 3D: TPU, configuração e modelos"
+seoTitle: "Capinha de celular impressa em 3D: TPU e configuração"
+description: "Como imprimir capinha de celular em 3D: por que usar TPU, dureza 95A, configurações (velocidade, retração, temperatura), onde achar o modelo certo e cuidados."
+categoria: filamentos
+subcategoria: "Usos"
+palavraChave: "capinha de celular impressão 3d"
+palavrasSecundarias: ["capinha tpu impressão 3d", "case celular impressora 3d", "capa celular 3d", "tpu 95a capinha", "imprimir capinha"]
+tags: ["capinha", "tpu", "flexível", "celular", "projeto"]
+imagem: "/img/capas/capinha-de-celular-impressao-3d.webp"
+imagemAlt: "Ilustração de um celular com capinha flexível"
+tipo: guia
+popular: 62
+respostaCurta: "Capinha de celular se imprime em TPU, o filamento flexível: ele dobra para encaixar o aparelho e amortece quedas leves. TPU 95A é o mais comum e o mais fácil de imprimir. Use um modelo feito exatamente para o seu celular (as medidas mudam entre versões), imprima devagar, com pouca ou nenhuma retração, filamento seco e sem passar pelo sistema multicolor se o fabricante não permitir. PLA e PETG ficam rígidos demais e podem rachar ao encaixar."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Use <strong>TPU</strong> (95A é o mais fácil)."
+  - "Modelo <strong>exato</strong> para o seu aparelho."
+  - "Imprima <strong>devagar</strong> e com <strong>pouca retração</strong>."
+  - "<strong>Seque</strong> o TPU antes."
+  - "PLA e PETG são <strong>rígidos demais</strong>."
+faq:
+  - q: "Qual filamento usar para capinha de celular?"
+    a: "TPU, que é flexível. A dureza 95A é a mais comum: firme o bastante para proteger e flexível o suficiente para encaixar."
+  - q: "Dá para fazer capinha de PLA?"
+    a: "Dá para fazer capas rígidas em duas partes, mas uma capa de PLA inteiriça tende a rachar ao encaixar e protege pouco em quedas. TPU é a escolha certa."
+  - q: "Onde acho o modelo da capinha?"
+    a: "Em sites de modelos 3D grátis, procurando pelo modelo exato do celular. Confira as fotos de quem já imprimiu e os comentários sobre encaixe."
+  - q: "A capinha impressa protege em quedas?"
+    a: "Protege contra arranhões e quedas leves, mas não substitui capas certificadas para queda. O resultado depende do modelo, da espessura e da impressão."
+relacionados:
+  - como-imprimir-tpu
+  - tolerancia-encaixe-impressao-3d
+  - como-secar-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const tpu = filamento('tpu');
+
+Imprimir a própria **capinha de celular** é um projeto rápido, barato e personalizável: cores, texturas, nome, suporte embutido. O segredo é usar o **material certo**, o **TPU flexível**, e um modelo feito para o seu aparelho.
+
+## Por que TPU
+
+| Material | Encaixe | Proteção | Resultado |
+|---|---|---|---|
+| TPU (flexível) | Dobra e encaixa | Amortece | Ideal |
+| PETG | Rígido | Médio | Racha ao encaixar se for inteiriça |
+| PLA | Rígido | Baixo | Racha e protege pouco |
+
+## Configuração de referência (TPU)
+
+| Item | Valor |
+|---|---|
+| Bico | {fmtFaixa(tpu.bico)} |
+| Mesa | {fmtFaixa(tpu.mesa)} |
+| Secagem | {fmtFaixa(tpu.secagem)}, {fmtFaixa(tpu.horas, ' h')} |
+| Velocidade | Baixa (use o perfil de TPU do fabricante) |
+| Retração | Pouca ou nenhuma |
+
+Siga a faixa do rolo. Guia completo: [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+<Produto id="i20" selo="TPU 95A" descricao="Filamento TPU 95A Elegoo: a dureza mais comum para capinhas." />
+
+<Produto id="i21" selo="Alternativa" descricao="Filamento TPU Multfila 1 kg." />
+
+## Passo a passo
+
+1. **Baixe um modelo** feito para o seu celular exato (modelo e versão): [modelos 3D grátis](/primeiros-passos/modelos-3d-gratis-para-imprimir/).
+2. **Seque o TPU**: ele absorve umidade rápido: [como secar filamento](/filamentos/como-secar-filamento/).
+3. Use o **perfil de TPU** do fabricante, com velocidade baixa.
+4. **Alimente direto**: em muitas impressoras, o TPU não deve passar pelo sistema multicolor (AMS, ACE); confira o manual.
+5. Imprima com a **parte de trás na mesa**, geralmente sem suporte.
+6. Remova com a mesa fria e teste o encaixe.
+
+<Callout tipo="dica" titulo="Encaixe apertado ou frouxo?">
+  <p>Se ficar apertada, aumente a escala só no comprimento e na largura em 1–2%; se ficar frouxa, reduza. Antes, confira se o modelo é da versão certa do aparelho. Mais em <a href="/primeiros-passos/tolerancia-encaixe-impressao-3d/">tolerância e encaixes</a>.</p>
+</Callout>
+
+## Personalize
+
+- **Duas cores** com pausa por camada (nome em relevo): [pausar para trocar de cor](/primeiros-passos/pausar-impressao-3d-trocar-cor/).
+- **Texturas** e padrões vazados.
+- **Suporte** ou porta-cartão embutido.
+
+<Callout tipo="perigo">
+  <p>Não deixe o celular com capa de TPU em locais muito quentes (painel do carro ao sol): o material amolece. Uma capinha impressa não substitui capas certificadas contra quedas. Bico e mesa ficam quentes durante a impressão: não encoste.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Guia de materiais da Prusa (TPU/flexíveis).
+- Bambu Lab Wiki: impressão de TPU e compatibilidade com o AMS.
+- Polymaker: ficha técnica de TPU (densidade).

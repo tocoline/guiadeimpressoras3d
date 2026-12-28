@@ -1,0 +1,97 @@
+---
+title: "Como pausar a impressão 3D para trocar de cor ou embutir ímã e porca"
+seoTitle: "Pausar impressão 3D: trocar cor e embutir ímãs e porcas"
+description: "Como programar uma pausa na impressão 3D numa camada específica para trocar o filamento de cor ou embutir ímãs, porcas e moedas, no Bambu Studio, OrcaSlicer e Cura."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "pausar impressão 3d trocar cor"
+palavrasSecundarias: ["trocar cor impressão 3d sem ams", "pausa por camada", "embutir ímã impressão 3d", "porca embutida impressão 3d", "duas cores sem multicolor"]
+tags: ["pausa", "troca de cor", "ímã", "porca", "fatiador", "projeto"]
+imagem: "/img/capas/pausar-impressao-3d-trocar-cor.webp"
+imagemAlt: "Ilustração de uma peça com camadas de duas cores e um ímã"
+tipo: tutorial
+popular: 64
+respostaCurta: "No fatiador (Bambu Studio, OrcaSlicer, Cura, Creality Print), dá para inserir uma pausa ou uma troca de filamento numa camada específica. Para mudar de cor: na prévia, escolha a camada, adicione 'troca de filamento' ou 'pausa', imprima e, quando a impressora parar, troque o rolo. Para embutir ímã ou porca: desenhe um vão com folga, pause na camada logo antes de o vão ser fechado, coloque a peça e retome. É a forma mais barata de fazer duas cores sem impressora multicolor."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Pausa ou troca de filamento <strong>numa camada</strong> escolhida."
+  - "<strong>Duas cores</strong> sem impressora multicolor."
+  - "Embutir <strong>ímãs, porcas e moedas</strong>."
+  - "Pause <strong>antes de fechar</strong> o vão."
+  - "Não encoste no bico e na mesa quentes."
+faq:
+  - q: "Como trocar de cor no meio da impressão sem AMS?"
+    a: "Na prévia do fatiador, selecione a camada onde quer a cor nova e adicione uma troca de filamento ou pausa. Quando a impressora parar, descarregue o filamento atual, carregue o novo, limpe o excesso e retome."
+  - q: "Em qual camada pausar para embutir um ímã?"
+    a: "Na camada imediatamente anterior àquela que começa a fechar o vão do ímã. Na prévia do fatiador, é a última camada em que o vão ainda aparece aberto."
+  - q: "O ímã atrapalha a impressão?"
+    a: "Ímãs fortes podem ser atraídos pelo bico metálico ou pela mesa magnética. Coloque o ímã com o topo abaixo da superfície da camada e, se preciso, prenda com uma gota de cola."
+  - q: "A peça pode descolar durante a pausa?"
+    a: "Pode, se a pausa for longa e a mesa esfriar. Muitas impressoras mantêm a mesa aquecida durante a pausa; faça a troca rapidamente."
+relacionados:
+  - tolerancia-encaixe-impressao-3d
+  - chaveiros-impressao-3d-para-vender
+  - melhor-impressora-3d-multicolor
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+A **pausa por camada** é um dos truques mais úteis da impressão 3D. Com ela você faz **peças de duas ou mais cores** sem impressora multicolor e **embute objetos** dentro da peça: ímãs, porcas, moedas, pesos ou etiquetas NFC.
+
+## Onde fica no fatiador
+
+| Fatiador | Como fazer |
+|---|---|
+| Bambu Studio | Na prévia, clique com o botão direito no controle de camadas → adicionar pausa ou troca de filamento |
+| OrcaSlicer | Na prévia, botão "+" no controle de camadas → pausa ou troca de filamento |
+| Cura | Extensões → Pós-processamento → "Pause at height" (pausar na altura) |
+| Creality Print | Na prévia, adicionar pausa ou troca de cor na camada |
+
+Comparação dos programas em [melhor fatiador](/primeiros-passos/melhor-fatiador-impressao-3d/).
+
+## Trocar de cor
+
+1. Na **prévia**, escolha a camada onde a cor deve mudar (ex.: onde começa o texto em relevo).
+2. Adicione **troca de filamento** (ou pausa).
+3. Imprima. Quando a impressora parar, **descarregue** o filamento pelo menu.
+4. **Carregue** a nova cor e deixe sair um pouco de plástico até a cor ficar pura.
+5. Remova o excesso do bico com pinça (com cuidado) e **retome**.
+
+Ótimo para chaveiros com nome, placas e logos: [chaveiros para vender](/custos-e-renda/chaveiros-impressao-3d-para-vender/).
+
+## Embutir ímã, porca ou moeda
+
+1. **Desenhe o vão** com folga (algo como 0,1–0,2 mm a mais no diâmetro como ponto de partida): [tolerância e encaixes](/primeiros-passos/tolerancia-encaixe-impressao-3d/).
+2. O topo do objeto deve ficar **abaixo** da superfície da camada da pausa.
+3. Na prévia, pause na **última camada com o vão ainda aberto**.
+4. Quando pausar, coloque o objeto (uma gota de cola ajuda a segurar ímãs).
+5. Retome: as camadas seguintes fecham o vão.
+
+<Callout tipo="dica" titulo="Ímã e porca não podem bater no bico">
+  <p>Se o objeto ficar mais alto que a camada, o bico bate nele ao retomar. Ímãs fortes também podem ser atraídos pelo bico: use cola e deixe uma margem.</p>
+</Callout>
+
+## Pausa ou impressora multicolor?
+
+| Situação | Melhor opção |
+|---|---|
+| Cores separadas por camada (texto em relevo, placas) | Pausa resolve |
+| Cores na mesma camada (desenhos, figuras coloridas) | Impressora multicolor |
+| Muitas peças coloridas para vender | Multicolor economiza seu tempo |
+
+Veja as opções em [melhor impressora 3D multicolor](/comparativos/melhor-impressora-3d-multicolor/).
+
+<Produto id="i36" selo="Segunda cor" descricao="PLA Silk Masterprint: brilho perolado para destacar textos e logos na troca de cor." />
+
+<Callout tipo="perigo">
+  <p>Durante a pausa, o bico continua quente (acima de 200 °C) e a mesa também: não encoste. Ímãs de neodímio são perigosos se engolidos: mantenha fora do alcance de crianças e animais, e não faça brinquedos com ímãs que possam se soltar.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: pausa e troca de filamento no Bambu Studio.
+- OrcaSlicer Wiki: pausa e troca de filamento por camada.
+- UltiMaker: script de pós-processamento "Pause at height" no Cura.
