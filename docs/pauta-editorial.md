@@ -134,3 +134,10 @@ Próximas ideias de filamentos: policarbonato (adicionar a filamentos.ts com fon
 - Produtos novos: i53 PETG-CF Sunlu, i54 TPU 85A Bambu Lab. PC e PVA sem anúncio de catálogo nacional bem avaliado: artigos sem link de produto desses materiais.
 
 Próximas ideias de filamentos: PLA alta temperatura (HTPLA), filamento reciclado, PETG ou ABS para peças de moto, filamento para chaveiro, cores de filamento que mais vendem, filamento com glitter, ASA ou PC.
+
+## Snapmaker U1 (publicado)
+
+- snapmaker-u1-vale-a-pena, snapmaker-u1-ou-bambu-lab-p2s, snapmaker-u1-ou-bambu-lab-a1-combo, impressora-3d-toolchanger-ou-ams, snapmaker-u1-filamentos-e-configuracao
+- Produtos: i55 Snapmaker U1 (MLB74741413), i56 U1 + 2 kg filamento (MLB69558944). ProdutoRanking: "Multicolor: Sim (4 cores)".
+
+Próximas ideias U1: U1 ou Flashforge Creator 5 Pro, tampa superior vale a pena, U1 ou Kobra S1, impressão multimaterial PLA + TPU.

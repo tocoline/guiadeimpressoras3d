@@ -19,7 +19,7 @@ if (!p) throw new Error(`ProdutoRanking: produto ${id} não encontrado em produt
 const specs: [string, string][] = [
   ...(p.tipo ? [['Tecnologia', nomeTipo(p.tipo)] as [string, string]] : []),
   ...(p.larguraArea && p.alturaArea ? [['Área de impressão (anúncio)', `${fmtNum(p.larguraArea)} cm de largura × ${fmtNum(p.alturaArea)} cm de altura`] as [string, string]] : []),
-  ...(p.tipo === 'fdm' ? [['Multicolor', p.multicor ? 'Sim (sistema de troca de filamento incluso)' : 'Não'] as [string, string]] : []),
+  ...(p.tipo === 'fdm' ? [['Multicolor', p.multicor ? 'Sim (4 cores)' : 'Não'] as [string, string]] : []),
   ...(p.fechada != null && p.tipo === 'fdm' ? [['Estrutura', p.fechada ? 'Fechada' : 'Aberta'] as [string, string]] : []),
   ...(p.material ? [['Material', p.material] as [string, string]] : []),
   ...extras,
