@@ -1,0 +1,128 @@
+---
+title: "Filamento nylon (PA): para que serve, temperatura e como imprimir"
+seoTitle: "Filamento nylon: temperatura, secagem e como imprimir"
+description: "Filamento nylon (PA) é resistente ao atrito e ao impacto, mas absorve umidade e empena. Veja temperatura, secagem, mesa, impressora fechada e quando vale usar."
+categoria: filamentos
+subcategoria: "Tipos de filamento"
+palavraChave: "filamento nylon"
+palavrasSecundarias: ["filamento nylon impressora 3d", "nylon temperatura impressão 3d", "pa6 filamento", "easy nylon", "nylon com fibra de carbono", "como imprimir nylon"]
+tags: ["nylon", "pa", "pa6", "filamento técnico", "secagem", "engrenagens"]
+imagem: "/img/capas/filamento-nylon.webp"
+imagemAlt: "Ilustração de um rolo de filamento e uma engrenagem"
+tipo: guia
+popular: 66
+respostaCurta: "O nylon (poliamida, PA) é o filamento para peças que sofrem atrito, impacto e flexão: engrenagens, dobradiças, buchas e presilhas. É difícil de imprimir: absorve umidade do ar em poucas horas, precisa de bico quente (na faixa de 250 a 290 °C, conforme o tipo), mesa com cola e, de preferência, impressora fechada. Seque o rolo antes (cerca de 70 a 85 °C por 8 a 12 horas) e imprima direto do secador. Versões 'easy nylon' imprimem mais fácil; versões com fibra de carbono pedem bico endurecido."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Ótimo para <strong>engrenagens, dobradiças e peças de atrito</strong>."
+  - "Absorve umidade <strong>muito rápido</strong>: seque sempre."
+  - "Bico na faixa de <strong>250 a 290 °C</strong>, conforme o tipo."
+  - "Empena: <strong>impressora fechada</strong>, borda e cola."
+  - "Com fibra (PA-CF): <strong>bico endurecido</strong>."
+faq:
+  - q: "Para que serve o filamento nylon?"
+    a: "Para peças funcionais que sofrem atrito, impacto e flexão: engrenagens, buchas, dobradiças vivas, presilhas, ganchos e peças mecânicas. Ele é tenaz (dobra antes de quebrar) e desliza bem."
+  - q: "Qual a temperatura do nylon?"
+    a: "Varia muito com o tipo. Nylons 'easy' imprimem a partir de cerca de 250 °C; PA6 e PA puro costumam pedir 260 a 290 °C. A Prusa recomenda cerca de 285 °C no bico e 110 °C na mesa para nylon comum. Siga sempre a faixa impressa no rolo."
+  - q: "Precisa secar o nylon?"
+    a: "Sim, sempre. É o filamento mais sensível à umidade: pode absorver água do ar em poucas horas. Seque a cerca de 70 a 85 °C por 8 a 12 horas, conforme o fabricante, e imprima direto de uma caixa seca ou do secador."
+  - q: "Dá para imprimir nylon numa impressora aberta?"
+    a: "Os nylons 'easy' foram feitos para isso e imprimem em impressoras abertas com mesa baixa. Nylon comum e PA6 empenam bastante: impressora fechada ajuda muito."
+  - q: "Nylon ou PETG?"
+    a: "Para a maioria das peças funcionais, PETG basta e é muito mais fácil. Use nylon quando precisar de resistência ao desgaste (engrenagens), tenacidade e flexão repetida."
+relacionados:
+  - filamento-mais-resistente
+  - como-secar-filamento
+  - tipos-de-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const ny = filamento('nylon');
+export const petg = filamento('petg');
+export const abs = filamento('abs');
+
+O **nylon** (poliamida, sigla **PA**) é o filamento dos engenheiros: resistente ao **atrito**, ao **impacto** e à **flexão repetida**. É o material de engrenagens, buchas e dobradiças. Em troca, é um dos mais difíceis de imprimir, principalmente por causa da **umidade**.
+
+## Resumo técnico
+
+| Item | Nylon (referência) |
+|---|---|
+| Bico | {fmtFaixa(ny.bico)} |
+| Mesa | {fmtFaixa(ny.mesa)} |
+| Secagem | {fmtFaixa(ny.secagem)}, {fmtFaixa(ny.horas, ' h')} |
+| Impressora fechada | {ny.fechada} |
+| Dificuldade | {ny.dificuldade} |
+
+As faixas são largas porque **há vários tipos de nylon**: os "easy nylon" imprimem com mesa baixa e bico perto de 250 °C; PA6 e nylon puro pedem bico perto de 290 °C e mesa quente. **Siga sempre o que está no rolo.**
+
+## Tipos de nylon
+
+| Tipo | Como é | Para quem |
+|---|---|---|
+| Easy nylon / CoPA | Formulado para imprimir mais fácil, empena menos | Primeira experiência com nylon |
+| PA6 / PA12 | Nylon "de verdade", mais resistente ao calor | Peças técnicas, impressora fechada |
+| PA-CF / PA6-CF | Com fibra de carbono: rígido e estável | Peças estruturais; bico endurecido |
+| PA-GF | Com fibra de vidro | Peças rígidas; bico endurecido |
+
+## Nylon x outros filamentos
+
+| Item | PETG | ABS | Nylon |
+|---|---|---|---|
+| Bico | {fmtFaixa(petg.bico)} | {fmtFaixa(abs.bico)} | {fmtFaixa(ny.bico)} |
+| Resistência ao atrito | Média | Média | Alta |
+| Tenacidade (não quebra) | Boa | Boa | Muito alta |
+| Absorve umidade | Moderado | Pouco | Muito |
+| Facilidade | Média | Difícil | Difícil |
+
+Comparação geral em [filamento mais resistente](/filamentos/filamento-mais-resistente/) e [tipos de filamento](/filamentos/tipos-de-filamento/).
+
+## Como imprimir nylon
+
+### 1. Seque antes, sempre
+
+Mesmo rolo lacrado pode vir úmido. Nylon úmido estala no bico, faz bolhas, fios e peças fracas. Seque e **imprima direto do secador** ou de uma caixa seca com sílica. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Indispensável para nylon" descricao="Secador Sunlu S2: confira se a temperatura máxima atende à faixa do seu nylon; dá para imprimir direto dele." />
+
+### 2. Mesa e aderência
+
+- Use **cola em bastão** na placa (nylon gruda mal em PEI liso sem cola).
+- **Borda (brim)** larga contra empenamento.
+- Temperatura de mesa conforme o rolo.
+
+### 3. Impressora fechada
+
+Para PA6 e nylon puro, a câmara fechada reduz muito o empenamento: veja [melhor impressora 3D fechada](/comparativos/melhor-impressora-3d-fechada/). Os "easy nylon" imprimem em impressoras abertas.
+
+### 4. Ventoinha baixa e velocidade moderada
+
+Pouco resfriamento melhora a união das camadas. Imprima mais devagar que o PLA.
+
+### 5. Bico endurecido para versões com fibra
+
+PA-CF e PA-GF desgastam bico de latão rapidamente. Use **bico de aço endurecido**, como os das [Centauri Carbon 2, K1C e P2S](/comparativos/melhor-impressora-3d-fechada/).
+
+<Produto id="i42" selo="Nylon mais fácil" descricao="Sunlu Easy Nylon: o anúncio informa bico de 250 a 280 °C e mesa de 30 a 50 °C, para impressoras comuns." />
+
+<Callout tipo="perigo">
+  <p>O nylon é impresso em temperaturas altas e libera odor e partículas finas: imprima em local <strong>bem ventilado</strong> ou em impressora fechada com filtro, longe de quartos, crianças e animais. Não toque no bico (perto de 300 °C) nem na mesa quente. Filamentos com fibra liberam poeira ao lixar: use máscara.</p>
+</Callout>
+
+## Quando não usar nylon
+
+- Peças decorativas: PLA basta.
+- Peças funcionais comuns: PETG é mais fácil e suficiente.
+- Peças ao sol: ASA resiste melhor a UV.
+- Ambientes muito úmidos onde a peça precisa manter medida exata: o nylon absorve água e pode mudar levemente de dimensão.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: guia de materiais, Polyamide (Nylon) (bico em torno de 285 °C, mesa 110 °C, câmara).
+- Bambu Lab: guia de filamentos e dicas de PA-CF (bico 260–290 °C no PA6, secagem a 80 °C por 8–12 h).
+- Anúncio Sunlu Easy Nylon no Mercado Livre (faixas de bico e mesa).
+- Polymaker: ficha técnica de nylon CoPA (densidade).

@@ -1,0 +1,95 @@
+---
+title: "Como lixar e dar acabamento em peça impressa em 3D (PLA, PETG, ABS)"
+seoTitle: "Como lixar peça impressa em 3D: acabamento passo a passo"
+description: "Como tirar as linhas de camada da peça impressa em 3D: lixas em sequência, lixar molhado, massa e primer, e cuidados com o PLA, que amolece com o calor do atrito."
+categoria: primeiros-passos
+subcategoria: "Acabamento"
+palavraChave: "como lixar peça impressa em 3d"
+palavrasSecundarias: ["acabamento impressão 3d", "tirar linhas de camada", "lixar pla", "massa para impressão 3d", "pós-processamento impressão 3d"]
+tags: ["acabamento", "lixar", "pla", "pós-processamento", "primer", "massa"]
+imagem: "/img/capas/como-lixar-peca-impressa-3d.webp"
+imagemAlt: "Ilustração de uma peça e uma lixa"
+tipo: guia
+popular: 66
+respostaCurta: "Para tirar as linhas de camada, lixe em sequência de grãos (de 120–220 para começar até 400–800 e, para brilho, 1.000 ou mais), sem pular etapas. Lixe molhado (com lixa d'água) para não esquentar o plástico: o PLA amolece com o calor do atrito e 'embola'. Para acabamento de pintura, aplique primer de enchimento ou massa, lixe de novo e repita até a superfície ficar lisa. Use máscara e evite respirar o pó."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Lixe em <strong>sequência de grãos</strong>, sem pular."
+  - "<strong>Lixe molhado</strong>: o PLA amolece com o calor."
+  - "<strong>Primer de enchimento</strong> esconde as linhas."
+  - "Comece por <strong>camadas finas</strong> e boa orientação."
+  - "Use <strong>máscara</strong> e evite o pó."
+faq:
+  - q: "Qual lixa usar em peça impressa em 3D?"
+    a: "Comece com grão 120 a 220 para tirar marcas de suporte e linhas fortes, passe por 400 e 600 a 800 para alisar e, se quiser brilho, 1.000 a 2.000. Lixa d'água é a mais prática, porque dá para usar molhada."
+  - q: "Por que o PLA embola quando eu lixo?"
+    a: "O atrito esquenta a superfície, e o PLA amolece perto de 55 °C. Lixe molhado, com pouca pressão e sem pressa, e não use lixadeiras rápidas."
+  - q: "Como esconder as linhas de camada sem lixar muito?"
+    a: "Imprima com camadas mais finas, oriente a peça para que as linhas fiquem nas faces menos visíveis e use primer de enchimento (filler primer) antes de lixar."
+  - q: "Dá para alisar ABS com acetona?"
+    a: "O vapor de acetona alisa o ABS, mas é um processo perigoso: a acetona é muito inflamável e os vapores fazem mal. Não recomendamos fazer em casa sem equipamento e ventilação adequados."
+relacionados:
+  - como-pintar-peca-impressa-3d
+  - altura-de-camada-impressao-3d
+  - suporte-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+
+As **linhas de camada** são a marca registrada da impressão FDM. Para peças de exibição, cosplay ou pintura, dá para eliminá-las com **lixa, primer e paciência**. O segredo é seguir a sequência e não esquentar o plástico.
+
+## Antes de lixar: imprima pensando no acabamento
+
+- **Camadas mais finas** deixam menos degrau: veja [altura de camada](/primeiros-passos/altura-de-camada-impressao-3d/).
+- **Oriente a peça** para que as faces mais visíveis fiquem verticais ou com curvas suaves.
+- Use **suporte em árvore** com boa distância Z para deixar menos marcas: [suporte na impressão 3D](/primeiros-passos/suporte-impressao-3d/).
+- Aumente as **paredes** (3 ou 4) para ter material para lixar sem furar a peça.
+
+## Sequência de lixas
+
+| Etapa | Grão | Para quê |
+|---|---|---|
+| 1 | 120–220 | Tirar marcas de suporte e degraus fortes |
+| 2 | 320–400 | Alisar as linhas de camada |
+| 3 | 600–800 | Superfície lisa para pintura |
+| 4 (opcional) | 1.000–2.000 | Brilho e polimento |
+
+Não pule etapas: cada lixa tira os riscos da anterior.
+
+## Passo a passo
+
+1. **Remova o suporte** e as rebarbas com alicate de corte e estilete.
+2. **Lixe molhado** com lixa d'água, em movimentos circulares, com pouca pressão.
+3. **Lave e seque** a peça entre as etapas para ver o resultado.
+4. **Aplique primer de enchimento** (filler primer) em camadas finas: ele preenche as linhas.
+5. **Lixe o primer** com 400 a 600.
+6. **Repita** primer e lixa até ficar liso.
+7. Para defeitos maiores, use **massa** (de modelismo ou massa rápida automotiva), lixando depois de seca.
+
+## Por material
+
+| Material | Como lixa | Cuidado |
+|---|---|---|
+| PLA | Bem, se molhado | Amolece com o calor do atrito |
+| PETG | Mais difícil, "pega" a lixa | Use lixa molhada e mais paciência |
+| ABS / ASA | Lixa bem | Pó fino: máscara |
+| TPU | Não lixa bem | Melhor acertar na impressão |
+| Resina | Lixa bem, depois de curada | Só lixe peça totalmente curada |
+
+<Callout tipo="dica" titulo="Ferramentas rotativas">
+  <p>Micro retíficas aceleram o trabalho em ABS e ASA, mas no PLA a rotação alta derrete a superfície. Se usar, escolha a velocidade mais baixa e não insista no mesmo ponto.</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>O pó de plástico e de primer não deve ser respirado: lixe molhado sempre que possível e use máscara (PFF2) e óculos. Primer spray e massa liberam vapores: aplique ao ar livre ou em local bem ventilado, longe de chamas, com luvas, e siga o rótulo. Peças de resina só podem ser lixadas depois de totalmente curadas. Não alise ABS com acetona em casa: é inflamável e os vapores fazem mal.</p>
+</Callout>
+
+## Depois do acabamento
+
+Com a peça lisa e com primer, ela está pronta para pintar: veja [como pintar peça impressa em 3D](/primeiros-passos/como-pintar-peca-impressa-3d/). Para peças translúcidas, siga para polimento e verniz, como em [filamento transparente](/filamentos/filamento-transparente/).
+
+## Fontes
+
+- Prusa Knowledge Base: pós-processamento de impressões FDM.
+- Formlabs: guias de acabamento e segurança no lixamento.
+- Fichas de segurança de primers e massas (rótulos dos fabricantes).

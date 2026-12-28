@@ -87,3 +87,12 @@ Temas escolhidos pelo autocomplete do Google (pt-BR) em 28/12/2026. Marque [x] q
 - Correção: área da A2L (330 × 320 × 325 mm) em produtos.json e textos.
 
 Próximas ideias: a1 ou flashforge ad5x, creality hi ou ender 3 v3 ke, nylon (adicionar dados em filamentos.ts com fonte), filamento transparente, caneta 3D, preenchimento (infill), primeira camada perfeita, como pintar peça 3D, pós-processamento de PLA.
+
+## Lote 6 (publicado)
+
+- bambu-lab-a1-ou-flashforge-ad5x, ender-3-v3-se-ou-ke, melhor-impressora-3d-multicolor, melhor-impressora-3d-ate-3000-reais
+- filamento-nylon (nylon adicionado a filamentos.ts com fontes), filamento-transparente
+- preenchimento-impressao-3d, primeira-camada-impressao-3d, como-lixar-peca-impressa-3d, como-pintar-peca-impressa-3d
+- Produtos novos: i40 AD5X, i41 Ender-3 V3 KE, i42 Sunlu Easy Nylon, i43 PETG Masterprint Transparente. A vitrine ABS/ASA passou a incluir nylon.
+
+Próximas ideias: creality hi ou ender 3 v3 ke, caneta 3D (sem anúncio de catálogo elegível hoje), PLA-CF e filamentos com fibra, retração, velocidade de impressão, chaveiros para vender, peças para carro (ASA), impressão 3D para cosplay, Bambu Studio para iniciantes, OrcaSlicer.

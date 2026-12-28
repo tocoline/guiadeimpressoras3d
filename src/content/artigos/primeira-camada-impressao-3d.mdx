@@ -1,0 +1,106 @@
+---
+title: "Primeira camada perfeita na impressão 3D: como diagnosticar e corrigir"
+seoTitle: "Primeira camada na impressão 3D: como deixar perfeita"
+description: "Primeira camada com falhas, linhas separadas, esmagada ou soltando? Veja como ler a primeira camada, ajustar o Z, limpar a mesa e acertar temperatura e velocidade."
+categoria: problemas
+subcategoria: "Aderência"
+palavraChave: "primeira camada impressão 3d"
+palavrasSecundarias: ["primeira camada não gruda", "ajustar z offset", "primeira camada esmagada", "primeira camada com falhas", "nivelamento da mesa impressora 3d"]
+tags: ["primeira camada", "z offset", "nivelamento", "aderência", "mesa", "problemas"]
+imagem: "/img/capas/primeira-camada-impressao-3d.webp"
+imagemAlt: "Ilustração de linhas da primeira camada sobre a mesa"
+tipo: guia
+popular: 76
+respostaCurta: "A primeira camada decide se a impressão vai dar certo. Ela deve ficar lisa, com linhas levemente achatadas e encostadas umas nas outras, sem vãos e sem raspar. Linhas redondas e separadas: bico alto demais (abaixe o Z offset). Camada transparente, com ondas ou raspada: bico baixo demais (suba o Z). Falhas só de um lado: mesa desnivelada. Antes de mexer no Z, limpe a mesa, use a temperatura certa e reduza a velocidade da primeira camada."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Linhas redondas e separadas:</strong> bico alto."
+  - "<strong>Ondas, transparente, raspando:</strong> bico baixo."
+  - "<strong>Falha só de um lado:</strong> mesa desnivelada."
+  - "<strong>Mesa limpa</strong> antes de qualquer ajuste."
+  - "Primeira camada <strong>mais lenta</strong> gruda melhor."
+faq:
+  - q: "Como saber se a primeira camada está boa?"
+    a: "Ela fica lisa e uniforme, com as linhas achatadas e encostadas, sem vãos entre elas. Passando o dedo, quase não se sentem as linhas. Não deve ficar transparente nem com ondas."
+  - q: "O que é Z offset?"
+    a: "É o ajuste fino da distância entre o bico e a mesa na primeira camada. Diminuir o Z offset aproxima o bico (camada mais esmagada); aumentar afasta."
+  - q: "Minha impressora tem nivelamento automático. Preciso ajustar algo?"
+    a: "O nivelamento automático mede a mesa, mas ainda pode precisar de ajuste fino do Z offset em algumas impressoras ou placas. Nas da Bambu Lab, a calibração automática costuma resolver; se a camada estiver ruim, limpe a placa e rode a calibração de novo."
+  - q: "A primeira camada descola no meio da impressão. Por quê?"
+    a: "As causas mais comuns são mesa engordurada, temperatura de mesa baixa, corrente de ar e, no ABS e ASA, empenamento. Veja os artigos sobre peça soltando da mesa e warping."
+relacionados:
+  - impressao-3d-soltando-da-mesa
+  - warping-impressao-3d
+  - como-limpar-mesa-da-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quase toda impressão que falha, falha na **primeira camada**. Se ela não gruda direito, a peça solta, empena ou sai torta; se ela é esmagada demais, as bordas ganham "pé de elefante" e peças articuladas travam. Aprender a **ler a primeira camada** resolve metade dos problemas da impressão 3D.
+
+## Como ler a primeira camada
+
+| O que você vê | Causa provável | O que fazer |
+|---|---|---|
+| Linhas redondas, separadas, com vãos | Bico alto demais | Abaixar o Z offset |
+| Linhas não grudam e arrastam | Bico alto ou mesa suja | Limpar a mesa, abaixar o Z |
+| Camada fina, transparente, com ondas | Bico baixo demais | Subir o Z offset |
+| Bico raspando, marcas na placa | Bico muito baixo | Subir o Z offset |
+| Boa de um lado, ruim do outro | Mesa desnivelada ou placa torta | Nivelamento / calibração |
+| Falhas aleatórias | Mesa suja, filamento úmido | Limpar a mesa, secar o filamento |
+| Bordas largas na base ("pé de elefante") | Camada esmagada ou mesa quente demais | Subir o Z levemente, ajustar a mesa |
+
+## Passo a passo para corrigir
+
+### 1. Limpe a mesa
+
+Gordura dos dedos é o vilão número um. Lave a placa ou limpe com álcool isopropílico, conforme o tipo: [como limpar a mesa da impressora 3D](/manutencao/como-limpar-mesa-da-impressora-3d/).
+
+### 2. Confira a temperatura
+
+Use a temperatura de mesa e de bico do rolo. Tabela de referência em [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+### 3. Rode a calibração ou o nivelamento
+
+Impressoras com calibração automática (Bambu Lab, Creality Hi, Ender-3 V3, AD5X) medem a mesa sozinhas. Rode de novo depois de trocar a placa ou mover a impressora.
+
+### 4. Ajuste o Z offset
+
+Imprima um quadrado de teste de uma camada e ajuste em passos pequenos (0,01 a 0,02 mm), observando a tabela acima. Muitas impressoras permitem ajustar o Z durante a impressão da primeira camada.
+
+### 5. Primeira camada mais lenta
+
+Reduzir a velocidade da primeira camada aumenta a aderência. Os perfis dos fabricantes já fazem isso; não acelere sem motivo.
+
+### 6. Corte correntes de ar
+
+Ventilador, janela ou ar-condicionado batendo na mesa esfriam a primeira camada de forma desigual.
+
+<Callout tipo="dica" titulo="Teste rápido">
+  <p>Muitos sites de modelos têm "first layer test" ou "bed level test": um quadrado grande ou vários pequenos espalhados pela mesa, com uma camada só. Em poucos minutos você vê se o problema é geral (Z) ou localizado (nivelamento).</p>
+</Callout>
+
+## Aderência demais também é problema
+
+O **PETG** gruda tanto em PEI liso que pode arrancar pedaços da placa. Use **cola em bastão** como separador ou uma placa texturizada. Em placas texturizadas, deixe a peça esfriar e flexione a placa para soltar.
+
+## Quando o problema não é a primeira camada
+
+- **Cantos levantando depois de várias camadas:** é empenamento, veja [warping](/problemas/warping-impressao-3d/).
+- **Peça inteira soltou no meio:** veja [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+- **Falhas de extrusão em qualquer camada:** pode ser [bico entupido](/problemas/bico-entupido-impressora-3d/).
+
+<Produto id="i33" selo="Manutenção" descricao="Kit com 10 agulhas para desentupir bico: falhas na primeira camada às vezes são entupimento parcial." />
+
+<Callout tipo="perigo">
+  <p>Não encoste os dedos na mesa nem no bico durante o ajuste da primeira camada: o bico passa de 200 °C e a mesa pode passar de 60 °C (ou 100 °C no ABS). Mantenha as mãos longe das partes em movimento e use uma espátula para remover testes com a mesa fria.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: calibração da primeira camada e Z offset.
+- Bambu Lab Wiki: calibração automática e cuidados com as placas.
+- Creality Wiki: nivelamento e ajuste de Z offset.

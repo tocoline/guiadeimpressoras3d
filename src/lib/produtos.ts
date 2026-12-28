@@ -94,7 +94,7 @@ const REGRAS: [RegExp, string][] = [
   [/impressora (3d )?de resina|resina|miniatura|joia|sla|msla|lcd/i, 'impressoras-3d-resina'],
   [/secador|secadora|secar|umidade|dry ?box/i, 'secadores-de-filamento'],
   [/\bams\b|ams lite|bico|hotend|nozzle|agulha|entupid|pe[çc]as? de reposi/i, 'pecas-e-acessorios'],
-  [/\babs\b|\basa\b/i, 'filamento-abs-e-asa'],
+  [/\babs\b|\basa\b|nylon/i, 'filamento-abs-e-asa'],
   [/tpu|flex[ií]vel/i, 'filamento-tpu'],
   [/petg/i, 'filamento-petg'],
   [/filamento|pla\b|rolo/i, 'filamento-pla'],

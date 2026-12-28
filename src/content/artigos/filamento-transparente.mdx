@@ -1,0 +1,108 @@
+---
+title: "Filamento transparente: como imprimir peças realmente translúcidas"
+seoTitle: "Filamento transparente: PETG ou PLA e como imprimir"
+description: "Como imprimir com filamento transparente: PETG ou PLA, por que a peça sai leitosa, configurações certas e acabamento para mais transparência."
+categoria: filamentos
+subcategoria: "Tipos de filamento"
+palavraChave: "filamento transparente"
+palavrasSecundarias: ["filamento petg transparente", "pla transparente", "impressão 3d transparente", "como imprimir transparente", "peça translúcida impressão 3d"]
+tags: ["transparente", "petg", "pla", "translúcido", "luminária", "configuração"]
+imagem: "/img/capas/filamento-transparente.webp"
+imagemAlt: "Ilustração de um rolo de filamento translúcido e uma lâmpada"
+tipo: guia
+popular: 62
+respostaCurta: "Peças FDM quase nunca saem cristalinas: as camadas e as bordas entre linhas espalham a luz, e o resultado é translúcido (leitoso). Para chegar mais perto do transparente, use PETG transparente (costuma ficar mais claro que o PLA), filamento bem seco, temperatura no alto da faixa, velocidade baixa, fluxo levemente maior, ventoinha baixa e, se a peça permitir, 100% de preenchimento ou uma só parede grossa (modo vaso). Para luminárias e difusores, translúcido já é o ideal."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "FDM dá <strong>translúcido</strong>, não cristalino."
+  - "<strong>PETG</strong> costuma ficar mais claro que PLA."
+  - "Filamento <strong>seco</strong> e temperatura no alto da faixa."
+  - "<strong>100% sólido</strong> ou <strong>modo vaso</strong>."
+  - "Translúcido é ótimo para <strong>luminárias e difusores</strong>."
+faq:
+  - q: "Por que a peça transparente sai leitosa?"
+    a: "Porque a luz se espalha nas divisões entre camadas e linhas e no ar preso dentro da peça. Quanto mais 'emendas' e ar, mais opaca. Preenchimento parcial e várias paredes deixam tudo mais branco."
+  - q: "PETG ou PLA transparente?"
+    a: "O PETG transparente costuma ficar mais claro e brilhante. O PLA transparente também funciona, especialmente para luminárias, mas tende a ficar mais leitoso."
+  - q: "Dá para deixar a peça cristalina?"
+    a: "Totalmente cristalina, raramente. Com peça sólida bem impressa, lixamento progressivo e verniz transparente ou resina de acabamento, dá para chegar perto em peças simples."
+  - q: "O que é modo vaso?"
+    a: "É um modo do fatiador (spiral vase) que imprime uma única parede contínua, sem tampo nem preenchimento. Com filamento transparente, gera vasos e cúpulas bem translúcidos."
+relacionados:
+  - melhor-filamento-petg
+  - litofania-impressao-3d
+  - tipos-de-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const petg = filamento('petg');
+export const pla = filamento('pla');
+
+O rolo parece vidro, mas a peça sai **branca e leitosa**. É a frustração mais comum com **filamento transparente**. A explicação é física, e dá para melhorar bastante com as configurações certas.
+
+## Por que não fica cristalino
+
+Uma peça FDM é feita de **linhas e camadas** de plástico. Cada divisa entre elas e cada bolha de ar **espalha a luz**. O resultado é **translúcido**: deixa passar luz, mas não dá para ver com nitidez através dela.
+
+Quanto menos divisas e ar, mais clara a peça.
+
+## PETG ou PLA transparente?
+
+| Item | PETG transparente | PLA transparente |
+|---|---|---|
+| Transparência | Costuma ficar mais clara | Mais leitosa |
+| Brilho | Alto | Médio |
+| Bico (referência) | {fmtFaixa(petg.bico)} | {fmtFaixa(pla.bico)} |
+| Facilidade | Média (faz fios) | Fácil |
+| Melhor uso | Cúpulas, peças "de vidro", recipientes | Luminárias, difusores, litofanias claras |
+
+<Produto id="i43" selo="PETG transparente" descricao="Filamento PETG Masterprint Transparente 1 kg, com centenas de avaliações no Mercado Livre." />
+
+## Configurações para mais transparência
+
+| Configuração | Ajuste | Por quê |
+|---|---|---|
+| Secagem | Seque antes | Umidade cria bolhas e névoa |
+| Temperatura | No alto da faixa do rolo | Camadas se fundem melhor |
+| Velocidade | Mais baixa | Menos ar preso |
+| Fluxo | Levemente maior (teste) | Fecha os vãos entre linhas |
+| Ventoinha | Baixa | Camadas mais quentes se unem melhor |
+| Preenchimento | 100% ou nenhum (modo vaso) | Preenchimento parcial espalha luz |
+| Padrão do sólido | Concêntrico ou linhas alinhadas | Menos cruzamentos |
+| Altura de camada | Mais grossa ajuda em algumas peças | Menos divisas |
+
+Mude **uma coisa por vez** e faça peças de teste pequenas. Altura de camada em [altura de camada na impressão 3D](/primeiros-passos/altura-de-camada-impressao-3d/); secagem em [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Callout tipo="dica" titulo="Modo vaso é o atalho">
+  <p>Para cúpulas, vasos e abajures, use o <strong>modo vaso</strong> (spiral vase): uma só parede contínua, sem costura nem preenchimento. Com PETG transparente, fica muito mais claro que uma peça com várias paredes.</p>
+</Callout>
+
+## Acabamento para chegar perto do vidro
+
+1. **Lixe** em etapas (400 → 800 → 1.200 → 2.000) com lixa d'água molhada.
+2. **Polimento** com massa de polir plásticos.
+3. **Verniz transparente** ou resina epóxi de acabamento para preencher riscos.
+
+Detalhes em [como lixar e dar acabamento](/primeiros-passos/como-lixar-peca-impressa-3d/).
+
+<Callout tipo="perigo">
+  <p>Ao lixar, use lixa molhada e máscara para não respirar o pó de plástico. Verniz e resina epóxi liberam vapores: aplique em local ventilado, com luvas, e siga o rótulo. Em luminárias, use só LED: o PLA amolece perto de 55 °C e o PETG pouco acima disso.</p>
+</Callout>
+
+## Onde o translúcido brilha
+
+- **Luminárias e cúpulas** (difunde a luz sem mostrar o LED).
+- **Difusores** de fita de LED.
+- **Litofanias** em filamento claro ([litofania](/primeiros-passos/litofania-impressao-3d/)).
+- **Caixas** onde se quer ver o conteúdo de forma aproximada.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: guia de materiais (PETG e PLA) e modo vaso.
+- Bambu Lab Wiki: perfis de filamento e secagem.
+- Anúncios do Mercado Livre (nota, avaliações e preço).

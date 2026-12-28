@@ -100,6 +100,16 @@ function arte(slug, cat) {
   if (s === 'resina-lavavel-em-agua') return resinaImp(1020, 0.8) + garrafa(1360, 560) + gota(1460, 250, 0.7);
   if (s === 'altura-de-camada-impressao-3d') return `<g transform="translate(1100 500)">${Array.from({ length: 10 }, (_, i) => `<rect x="-260" y="${-200 + i * 40}" width="220" height="32" rx="6" fill="#FB923C"/>`).join('')}${Array.from({ length: 20 }, (_, i) => `<rect x="40" y="${-200 + i * 20}" width="220" height="15" rx="4" fill="#38BDF8"/>`).join('')}</g>` + placa(1460, 240, true);
   if (s === 'warping-impressao-3d') return curvo(1120, 620) + termometro(1450, 380) + `<rect x="880" y="690" width="460" height="22" rx="8" fill="#CFC9E0"/>`;
+  if (s === 'bambu-lab-a1-ou-flashforge-ad5x') return fdm(960, 0.75, '#F472B6') + fdm(1360, 0.72, '#38BDF8') + ams(1160, 170);
+  if (s === 'ender-3-v3-se-ou-ke') return fdm(960, 0.75, '#94A3B8') + fdm(1360, 0.75, '#FB923C');
+  if (s === 'filamento-nylon') return rolo(1060, 480, 170, '#E2E8F0') + engrenagem(1420, 600, 70) + gota(1440, 240, 0.6);
+  if (s === 'filamento-transparente') return `<g opacity=".55">${rolo(1080, 480, 180, '#E0F2FE')}</g>` + lampada(1440, 260);
+  if (s === 'melhor-impressora-3d-multicolor') return fdm(1040, 0.85, '#F472B6') + ams(1300, 200) + trofeu(1460, 640);
+  if (s === 'melhor-impressora-3d-ate-3000-reais') return fdm(1060, 0.85, '#86EFAC') + moeda(1440, 250, 0.85) + trofeu(1450, 620);
+  if (s === 'preenchimento-impressao-3d') return `<g transform="translate(1110 480)"><rect x="-230" y="-230" width="460" height="460" rx="30" fill="none" stroke="#FB923C" stroke-width="26"/>${Array.from({ length: 5 }, (_, i) => `<path d="M-200 ${-160 + i * 80} q50 -40 100 0 t100 0 t100 0 t100 0" stroke="#C4B5FD" stroke-width="12" fill="none"/>`).join('')}</g>` + placa(1460, 240, true);
+  if (s === 'primeira-camada-impressao-3d') return `<g transform="translate(1110 560)">${Array.from({ length: 8 }, (_, i) => `<rect x="-260" y="${-140 + i * 34}" width="520" height="24" rx="12" fill="${i % 2 ? '#FB923C' : '#FDBA74'}"/>`).join('')}<rect x="-300" y="150" width="600" height="26" rx="8" fill="#CFC9E0"/></g>` + lampada(1450, 240);
+  if (s === 'como-lixar-peca-impressa-3d') return `<g transform="translate(1080 480)"><rect x="-170" y="-200" width="340" height="400" rx="40" fill="#FB923C"/>${Array.from({ length: 9 }, (_, i) => `<path d="M-170 ${-170 + i * 40} h340" stroke="#EA580C" stroke-width="6"/>`).join('')}</g><g transform="translate(1420 560) rotate(-20)"><rect x="-110" y="-60" width="220" height="120" rx="14" fill="#D6C7A1"/></g>` + gota(1450, 240, 0.6);
+  if (s === 'como-pintar-peca-impressa-3d') return `<g transform="translate(1060 500)"><circle r="190" fill="#C4B5FD"/><circle cx="-60" cy="-40" r="30" fill="#1B1640"/><circle cx="60" cy="-40" r="30" fill="#1B1640"/></g><g transform="translate(1420 480) rotate(30)"><rect x="-16" y="-200" width="32" height="300" rx="12" fill="#D6C7A1"/><path d="M-26 100 h52 l-10 80 h-32 z" fill="#F472B6"/></g>` + garrafa(1460, 220, '#38BDF8');
   if (s === 'elegoo-centauri-carbon-2-vale-a-pena') return fechada(1060, 0.85, '#F472B6') + placa(1450, 240, true);
   if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
   if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');

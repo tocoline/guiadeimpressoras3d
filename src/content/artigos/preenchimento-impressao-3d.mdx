@@ -1,0 +1,102 @@
+---
+title: "Preenchimento (infill) na impressão 3D: quanto usar e qual padrão"
+seoTitle: "Preenchimento (infill) na impressão 3D: quanto usar"
+description: "Quanto preenchimento usar na impressão 3D? 10%, 15%, 20% ou 100%, padrões giroide, grade e cúbico, e por que as paredes pesam mais na resistência que o infill."
+categoria: primeiros-passos
+subcategoria: "Fatiamento"
+palavraChave: "preenchimento impressão 3d"
+palavrasSecundarias: ["infill impressão 3d", "quanto de preenchimento usar", "giroide", "padrão de preenchimento", "infill 100%", "paredes impressão 3d"]
+tags: ["preenchimento", "infill", "giroide", "paredes", "fatiamento", "resistência"]
+imagem: "/img/capas/preenchimento-impressao-3d.webp"
+imagemAlt: "Ilustração de uma peça cortada mostrando preenchimento em favo"
+tipo: guia
+popular: 74
+respostaCurta: "O preenchimento (infill) é a estrutura interna da peça. Para peças decorativas, 10 a 15% basta; para peças de uso geral, 15 a 25%; para peças funcionais que levam carga, 30 a 50% com mais paredes. 100% raramente compensa: gasta muito filamento e tempo. Para resistência, aumentar o número de paredes (perímetros) costuma ajudar mais que aumentar o preenchimento. Giroide é um bom padrão geral; grade e linhas são rápidos; cúbico é equilibrado."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Decorativas:</strong> 10–15%."
+  - "<strong>Uso geral:</strong> 15–25%."
+  - "<strong>Funcionais:</strong> 30–50% e mais paredes."
+  - "<strong>Paredes</strong> pesam mais que o infill na resistência."
+  - "<strong>Giroide</strong> é um bom padrão para quase tudo."
+faq:
+  - q: "Qual a porcentagem de preenchimento ideal?"
+    a: "Depende do uso: 10 a 15% para peças decorativas, 15 a 25% para uso geral e 30 a 50% para peças que levam esforço. Os perfis padrão dos fatiadores costumam usar 15%."
+  - q: "Preenchimento 100% deixa a peça mais forte?"
+    a: "Deixa mais pesada e um pouco mais forte, mas gasta muito mais filamento e tempo. Na maioria dos casos, mais paredes e 30 a 50% de preenchimento chegam perto da resistência com bem menos material."
+  - q: "Qual o melhor padrão de preenchimento?"
+    a: "Giroide é um ótimo padrão geral: resistente em todas as direções e sem cruzamentos que fazem o bico bater. Grade e linhas são rápidos; cúbico e triângulos são equilibrados; favo de mel é forte, mas lento."
+  - q: "O que são paredes (perímetros)?"
+    a: "São as linhas do contorno da peça. Duas paredes é o padrão comum; para peças funcionais, 3 a 4 paredes aumentam muito a resistência."
+relacionados:
+  - altura-de-camada-impressao-3d
+  - filamento-mais-resistente
+  - quanto-custa-imprimir-em-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quase nenhuma peça impressa em 3D é maciça por dentro. O **preenchimento** (infill) é a estrutura interna, em forma de grade, favo ou ondas, que dá sustentação à peça usando bem menos plástico. Escolher a porcentagem e o padrão certos economiza **filamento** e **horas** sem perder resistência.
+
+## Quanto usar
+
+| Uso da peça | Preenchimento | Paredes |
+|---|---|---|
+| Decorativa, figura, vaso | 10–15% | 2 |
+| Uso geral (organizadores, suportes leves) | 15–25% | 2–3 |
+| Funcional com carga (ganchos, suportes) | 30–50% | 3–4 |
+| Peça pequena que precisa ser maciça | 100% | — |
+| Vaso ou cúpula de parede única | 0% (modo vaso) | 1 |
+
+## Paredes importam mais
+
+A maior parte da resistência de uma peça FDM vem das **paredes** (perímetros) e das **camadas de topo e base**, não do miolo. Na prática:
+
+- Passar de **2 para 4 paredes** costuma aumentar mais a resistência que passar de 20% para 40% de preenchimento.
+- Furos de parafuso ficam muito mais firmes com mais paredes.
+
+Combine com o material certo: [filamento mais resistente](/filamentos/filamento-mais-resistente/).
+
+## Padrões de preenchimento
+
+| Padrão | Força | Velocidade | Observação |
+|---|---|---|---|
+| Linhas / grade | Média | Rápido | Bom para peças decorativas |
+| Giroide | Boa em todas as direções | Médio | Ótimo padrão geral |
+| Cúbico | Boa | Médio | Equilibrado |
+| Triângulos | Boa no plano | Médio | Rígido |
+| Favo de mel | Alta | Lento | Para peças exigentes |
+| Relâmpago (lightning) | Baixa | Muito rápido | Só segura o topo; peças decorativas |
+
+<Callout tipo="dica" titulo="Use o relâmpago em peças decorativas">
+  <p>O padrão <strong>relâmpago</strong> (lightning), disponível no Bambu Studio, OrcaSlicer e Cura, cria só o mínimo para sustentar o topo. Em figuras e peças de exibição, economiza muito filamento e tempo.</p>
+</Callout>
+
+## Quanto o preenchimento pesa no custo
+
+Mais preenchimento significa mais **gramas** de filamento e mais **horas** de impressão. O fatiador mostra o peso e o tempo de cada configuração: compare 15% e 40% antes de imprimir. Para transformar em reais, use a [calculadora de custo de impressão](/calculadoras/custo-de-impressao/) e veja [quanto custa imprimir em 3D](/custos-e-renda/quanto-custa-imprimir-em-3d/).
+
+## Camadas de topo e base
+
+Com pouco preenchimento, o topo pode ficar com **buracos ou ondulações** ("pillowing"). Solução: aumentar o número de **camadas de topo** (por exemplo, de 3 para 5) em vez de aumentar o preenchimento.
+
+## Resumo prático
+
+- **Figura:** 10–15%, giroide ou relâmpago, 2 paredes.
+- **Peça de casa:** 15–20%, giroide, 3 paredes.
+- **Suporte que leva peso:** 40%, giroide ou cúbico, 4 paredes, material adequado.
+
+<Produto id="i19" selo="Para peças funcionais" descricao="PETG Masterprint: mais resistente e flexível que o PLA para suportes e peças de uso." />
+
+<Callout tipo="perigo">
+  <p>Peças impressas em 3D podem quebrar sem aviso sob carga. Não use peças impressas para segurar pessoas, em itens de segurança, em peças de veículos que afetam a direção ou os freios, nem para pendurar objetos pesados sobre locais onde há pessoas.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: padrões e porcentagem de preenchimento, perímetros.
+- UltiMaker: configurações de preenchimento e padrão relâmpago no Cura.
+- Bambu Lab Wiki: configurações de força no Bambu Studio.
