@@ -1,0 +1,92 @@
+---
+title: "PLA+ (PLA Plus) vale a pena? Diferença para o PLA comum"
+seoTitle: "PLA+ vale a pena? Diferença entre PLA Plus e PLA comum"
+description: "O que é PLA+ (PLA Plus), a diferença para o PLA comum, se é mais resistente, temperatura e quando vale pagar mais. Cada marca faz o seu PLA+."
+categoria: filamentos
+subcategoria: "Tipos de PLA"
+palavraChave: "pla+ vale a pena"
+palavrasSecundarias: ["pla plus", "diferença pla e pla+", "pla+ é mais resistente", "pla+ temperatura", "esun pla+", "pla pro"]
+tags: ["pla", "pla+", "pla plus", "resistência", "filamento"]
+imagem: "/img/capas/pla-plus-vale-a-pena.webp"
+imagemAlt: "Ilustração de um rolo de filamento com sinal de mais"
+tipo: comparativo
+popular: 68
+respostaCurta: "PLA+ (PLA Plus, PLA Pro) é um PLA com aditivos que, em geral, deixam o material menos quebradiço e com melhor resistência a impacto, às vezes com acabamento mais bonito. Não existe uma norma: cada marca define o seu PLA+, então as propriedades variam. Costuma imprimir alguns graus acima do PLA comum. Vale a pena para peças que precisam dobrar um pouco sem quebrar (presilhas, encaixes); para decoração, o PLA comum resolve por menos."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "PLA com <strong>aditivos</strong>: menos quebradiço."
+  - "<strong>Sem norma</strong>: cada marca faz o seu."
+  - "Imprime <strong>alguns graus acima</strong> do PLA."
+  - "Vale para <strong>encaixes e presilhas</strong>."
+  - "Para decoração, <strong>PLA comum</strong> basta."
+faq:
+  - q: "Qual a diferença entre PLA e PLA+?"
+    a: "O PLA+ tem aditivos que costumam aumentar a tenacidade (resistência a impacto e a dobrar sem quebrar) e às vezes melhorar o acabamento. Como não há padrão, a diferença real depende da marca."
+  - q: "PLA+ é mais resistente que PETG?"
+    a: "Em tenacidade e calor, o PETG costuma ser superior. O PLA+ é mais fácil de imprimir e mais rígido. Para peças funcionais expostas a calor ou umidade, prefira PETG."
+  - q: "Qual a temperatura do PLA+?"
+    a: "Normalmente alguns graus acima do PLA comum. Os anúncios do eSun PLA+ HS no levantamento informam bico de 210 a 230 °C. Siga sempre o rolo."
+  - q: "PLA+ aguenta mais calor?"
+    a: "Em geral, não muito mais que o PLA comum. Para calor, use PETG, ASA ou ABS."
+relacionados:
+  - tipos-de-pla
+  - pla-ou-petg
+  - filamento-mais-resistente
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+
+**PLA+**, **PLA Plus**, **PLA Pro**, **Tough PLA**: o nome varia, a promessa é a mesma: um PLA **menos quebradiço**. Mas como **não existe norma** para o que é "PLA+", vale entender o que esperar antes de pagar mais.
+
+## PLA x PLA+ x PETG
+
+| Item | PLA | PLA+ | PETG |
+|---|---|---|---|
+| Facilidade | Muito fácil | Muito fácil | Média |
+| Tenacidade (não quebra) | Baixa | Média | Alta |
+| Rigidez | Alta | Alta | Média |
+| Calor | Amolece perto de 55 °C | Parecido com o PLA | Melhor |
+| Bico (referência) | {fmtFaixa(pla.bico)} | Alguns graus acima do PLA (siga o rolo) | {fmtFaixa(petg.bico)} |
+| Preço | Menor | Um pouco maior | Parecido com PLA |
+
+## Quando vale pagar mais
+
+- **Presilhas, clipes e encaixes** que dobram um pouco.
+- **Peças que caem** (brinquedos para crianças maiores, controles, suportes de mesa).
+- **Quem quer um PLA "para tudo"** com menos quebras.
+
+## Quando não vale
+
+- **Decoração, figuras, vasos:** PLA comum, [Matte](/filamentos/pla-matte-fosco/) ou [Silk](/filamentos/pla-silk/).
+- **Calor, sol, carro:** PETG, ASA ou ABS: [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/).
+- **Peças funcionais exigentes:** PETG ou nylon: [filamento mais resistente](/filamentos/filamento-mais-resistente/).
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i51", "i17", "i16", "i19"]} titulo="PLA+ x PLA x PETG" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<Produto id="i51" selo="PLA+" descricao="eSun PLA+ HS: PLA+ para alta velocidade; o anúncio informa bico de 210 a 230 °C." />
+
+<Produto id="i17" selo="PLA comum" descricao="eSun PLA Basic: para comparar com o PLA+ da mesma marca." />
+
+<Callout tipo="dica" titulo="Teste com a sua peça">
+  <p>Como cada marca faz um PLA+ diferente, imprima a mesma peça com PLA comum e com PLA+ e compare. Para resistência, mais <a href="/primeiros-passos/preenchimento-impressao-3d/">paredes</a> costumam fazer mais diferença que o "+".</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>Peças de PLA+ continuam amolecendo com calor: não use no carro ao sol nem perto de fontes de calor. Peças impressas não devem sustentar pessoas ou cargas perigosas.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- eSun: fichas técnicas do PLA+ e do PLA+ HS.
+- Prusa Knowledge Base: PLA e variações.
+- Anúncios do Mercado Livre (faixas de temperatura, nota, avaliações e preço).

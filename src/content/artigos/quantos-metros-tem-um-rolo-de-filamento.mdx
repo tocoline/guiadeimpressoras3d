@@ -1,0 +1,95 @@
+---
+title: "Quantos metros tem um rolo de filamento de 1 kg? E quanto ele rende"
+seoTitle: "Quantos metros tem um rolo de filamento de 1 kg?"
+description: "Quantos metros tem 1 kg de filamento PLA, PETG, ABS, TPU e nylon em 1,75 mm, quanto pesa 1 metro e quantas peças um rolo rende. Com a conta e calculadora."
+categoria: filamentos
+subcategoria: "Cuidados"
+palavraChave: "quantos metros tem um rolo de filamento"
+palavrasSecundarias: ["1kg de filamento quantos metros", "quanto rende um rolo de filamento", "quanto pesa 1 metro de filamento", "metros de filamento pla", "quantas peças faz 1kg de filamento"]
+tags: ["metros", "rolo", "rendimento", "densidade", "custo", "calculadora"]
+imagem: "/img/capas/quantos-metros-tem-um-rolo-de-filamento.webp"
+imagemAlt: "Ilustração de um rolo de filamento com uma fita métrica"
+tipo: guia
+popular: 74
+respostaCurta: "Um rolo de 1 kg de PLA em 1,75 mm tem cerca de 335 metros; o PETG, um pouco menos (por ser mais denso); o ABS, cerca de 400 metros (é mais leve). A conta é: metros = massa ÷ (densidade × área do fio). Quanto o rolo rende depende das peças: o fatiador mostra os gramas de cada uma. Um chaveiro usa poucos gramas; uma peça média, dezenas; um capacete, algumas centenas."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "1 kg de PLA 1,75 mm: <strong>cerca de 335 m</strong>."
+  - "ABS é mais leve: <strong>mais metros</strong> por kg."
+  - "Conta: <strong>massa ÷ (densidade × área)</strong>."
+  - "Rendimento: veja os <strong>gramas no fatiador</strong>."
+  - "Use a <strong>calculadora de metros</strong>."
+faq:
+  - q: "Quantos metros tem 1 kg de filamento PLA?"
+    a: "Cerca de 335 metros em 1,75 mm, considerando densidade de 1,24 g/cm³."
+  - q: "Quanto pesa 1 metro de filamento?"
+    a: "Em 1,75 mm, cerca de 3 gramas para PLA. Varia com a densidade do material."
+  - q: "Quantas peças faz um rolo de 1 kg?"
+    a: "Depende do tamanho: centenas de chaveiros pequenos, dezenas de peças médias ou poucas peças grandes. O fatiador mostra o peso de cada peça; divida 1.000 g por esse valor (com uma margem para testes e falhas)."
+  - q: "Como saber quanto filamento sobra no rolo?"
+    a: "Pese o rolo e desconte o peso do carretel vazio (varia por marca). A calculadora de filamento restante do site faz a conta."
+relacionados:
+  - quanto-custa-imprimir-em-3d
+  - filamento-mais-barato
+  - tipos-de-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, gramasPorMetro, metrosPorRolo } from '../../data/filamentos';
+
+export const M = Object.fromEntries(['pla','petg','tpu','abs','asa','nylon'].map((k) => [k, filamento(k)]));
+export const m = (k) => Math.round(metrosPorRolo(M[k].densidade)).toLocaleString('pt-BR');
+export const g = (k) => gramasPorMetro(M[k].densidade).toFixed(2).replace('.', ',');
+export const d = (k) => M[k].densidade.toString().replace('.', ',');
+
+"O rolo tem 1 kg, mas quantos metros é isso?" A resposta depende da **densidade** do material e do **diâmetro** do fio. Em 1,75 mm, a conta é simples, e a tabela abaixo já traz os valores dos principais filamentos.
+
+## Metros por rolo de 1 kg (1,75 mm)
+
+| Material | Densidade (g/cm³) | Gramas por metro | Metros por kg |
+|---|---|---|---|
+| {M.pla.nome} | {d('pla')} | {g('pla')} g | cerca de {m('pla')} m |
+| {M.petg.nome} | {d('petg')} | {g('petg')} g | cerca de {m('petg')} m |
+| {M.tpu.nome} | {d('tpu')} | {g('tpu')} g | cerca de {m('tpu')} m |
+| {M.abs.nome} | {d('abs')} | {g('abs')} g | cerca de {m('abs')} m |
+| {M.asa.nome} | {d('asa')} | {g('asa')} g | cerca de {m('asa')} m |
+| {M.nylon.nome} | {d('nylon')} | {g('nylon')} g | cerca de {m('nylon')} m |
+
+Densidades de referência; a do seu rolo pode variar um pouco (aditivos, cores, cargas como madeira ou fibra).
+
+## A conta
+
+**Metros = massa ÷ (densidade × área da seção do fio)**
+
+Em 1,75 mm, a área do fio é cerca de 2,405 mm². Para o PLA (1,24 g/cm³), cada metro pesa cerca de {g('pla')} g, e 1.000 g dão cerca de {m('pla')} m. Faça a conta para qualquer material na [calculadora de metros de filamento](/calculadoras/metros-de-filamento/).
+
+## Quanto um rolo rende
+
+O fatiador mostra o **peso** (gramas) de cada peça. Divida 1.000 g por esse peso e deixe uma margem de 5–10% para testes, purga e falhas.
+
+| Peça | Peso típico | Ordem de grandeza por rolo |
+|---|---|---|
+| Chaveiro pequeno | Poucos gramas | Centenas |
+| Suporte de celular | Algumas dezenas de gramas | Dezenas |
+| Vaso médio | Dezenas a centenas de gramas | Algumas a dezenas |
+| Capacete de cosplay | Centenas de gramas | Poucos |
+
+Valores variam muito com tamanho, preenchimento e paredes: [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+
+<Callout tipo="dica" titulo="Quanto sobrou no rolo?">
+  <p>Pese o rolo numa balança de cozinha e desconte o peso do carretel vazio (varia por marca). A <a href="/calculadoras/filamento-restante/">calculadora de filamento restante</a> faz a conta e diz se dá para terminar a peça.</p>
+</Callout>
+
+## E o custo?
+
+Com o preço do rolo, o custo por grama é preço ÷ 1.000. Veja [quanto custa imprimir em 3D](/custos-e-renda/quanto-custa-imprimir-em-3d/) e a [calculadora de custo](/calculadoras/custo-de-impressao/).
+
+<Produto id="i16" selo="Custo por grama baixo" descricao="PLA Masterprint 1 kg: um dos PLAs mais baratos com milhares de avaliações." />
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Tabela de densidades de referência do site (fichas técnicas de fabricantes como Prusament, Polymaker e Fillamentum).
+- Cálculo geométrico do volume do filamento de 1,75 mm.

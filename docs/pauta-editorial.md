@@ -118,3 +118,11 @@ Próximas ideias: resina ABS-like/tough, Bambu Lab H2D (se houver no ML), impres
 - impressora-3d-ventilacao-emissoes, escanear-objeto-3d, pecas-de-reposicao-impressao-3d, tipos-de-resina-3d, camadas-deslocadas-impressao-3d
 
 Próximas ideias: Bambu Studio passo a passo, MakerWorld, sub-extrusão, bolhas/zits, impressão 3D em tecido, organizadores (Gridfinity), multicolor sem desperdício, quanto ganha quem vende impressão 3D, impressora 3D usada vale a pena.
+
+## Lote 10 — filamentos (publicado)
+
+- melhor-marca-de-filamento, pla-silk, filamento-brilha-no-escuro, filamento-madeira, pla-matte-fosco, pla-plus-vale-a-pena
+- quantos-metros-tem-um-rolo-de-filamento (valores calculados de filamentos.ts), filamento-quebrando, pla-e-biodegradavel, filamento-1-75-ou-2-85
+- Produtos novos: i46–i51 (PLA Wood Polimus e Sunlu, PLA fosforescente Masterprint e Sunlu, PLA Matte Elegoo, eSun PLA+ HS).
+
+Próximas ideias de filamentos: policarbonato (adicionar a filamentos.ts com fonte), PVA/BVOH solúvel, PETG-CF, filamento metálico, filamento reciclado, TPU 85A x 95A, PLA alta temperatura (HTPLA), filamento para Bambu Lab AMS (carretel de papelão).

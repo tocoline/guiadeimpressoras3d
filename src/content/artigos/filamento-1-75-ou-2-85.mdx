@@ -1,0 +1,75 @@
+---
+title: "Filamento 1,75 mm ou 2,85 mm: qual comprar?"
+seoTitle: "Filamento 1,75 ou 2,85 mm: diferença e qual usar"
+description: "Qual a diferença entre filamento 1,75 mm e 2,85 mm (3 mm)? Por que quase todas as impressoras usam 1,75 mm, quando aparece o 2,85 e por que não dá para trocar."
+categoria: filamentos
+subcategoria: "Básico"
+palavraChave: "filamento 1.75 ou 2.85"
+palavrasSecundarias: ["filamento 1,75 mm", "filamento 3mm", "diferença 1.75 e 2.85", "qual diâmetro de filamento", "filamento 2,85 ultimaker"]
+tags: ["diâmetro", "1,75 mm", "2,85 mm", "básico", "filamento"]
+imagem: "/img/capas/filamento-1-75-ou-2-85.webp"
+imagemAlt: "Ilustração de dois fios de filamento de espessuras diferentes"
+tipo: comparativo
+popular: 58
+respostaCurta: "Use o diâmetro que a sua impressora pede: quase todas as impressoras domésticas atuais (Bambu Lab, Creality, Elegoo, Anycubic, Flashforge, Prusa) usam 1,75 mm, que é também o padrão com mais marcas, cores e preços no Brasil. O 2,85 mm (às vezes vendido como 3 mm) aparece em algumas impressoras como as Ultimaker e máquinas antigas. Os dois não são intercambiáveis: o filamento errado não passa pela extrusora."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Use o diâmetro da <strong>sua impressora</strong>."
+  - "<strong>1,75 mm</strong> é o padrão atual."
+  - "<strong>2,85 mm</strong>: Ultimaker e máquinas antigas."
+  - "<strong>Não são intercambiáveis</strong>."
+  - "1,75 mm tem <strong>mais opções</strong> no Brasil."
+faq:
+  - q: "Qual o diâmetro de filamento mais comum?"
+    a: "1,75 mm. É o padrão das impressoras domésticas atuais e o diâmetro com mais marcas e cores à venda."
+  - q: "Posso usar 2,85 mm numa impressora de 1,75 mm?"
+    a: "Não. O filamento mais grosso não entra na extrusora. O contrário (1,75 em impressora de 2,85) também não funciona direito."
+  - q: "2,85 mm e 3 mm são a mesma coisa?"
+    a: "Na prática, sim: o filamento vendido como '3 mm' costuma ter diâmetro real de cerca de 2,85 mm. Confira no manual da impressora."
+  - q: "O diâmetro muda a quantidade de metros?"
+    a: "Sim. Um rolo de 1 kg em 2,85 mm tem bem menos metros que em 1,75 mm, porque o fio é mais grosso."
+relacionados:
+  - tipos-de-filamento
+  - quantos-metros-tem-um-rolo-de-filamento
+  - melhor-marca-de-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, metrosPorRolo } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const m175 = Math.round(metrosPorRolo(pla.densidade, 1000, 1.75));
+export const m285 = Math.round(metrosPorRolo(pla.densidade, 1000, 2.85));
+
+Na hora de comprar o primeiro rolo, aparece a dúvida: **1,75 mm ou 2,85 mm?** A resposta é simples: **o que a sua impressora pede**, e quase certamente é **1,75 mm**.
+
+## Comparação
+
+| Item | 1,75 mm | 2,85 mm (3 mm) |
+|---|---|---|
+| Impressoras | Quase todas as atuais (Bambu Lab, Creality, Elegoo, Anycubic, Flashforge, Prusa) | Ultimaker e algumas antigas |
+| Oferta no Brasil | Enorme | Pequena |
+| Metros por kg (PLA) | cerca de {m175} m | cerca de {m285} m |
+| Sistemas multicolor | Compatíveis | Raros |
+
+Conta completa em [quantos metros tem um rolo de filamento](/filamentos/quantos-metros-tem-um-rolo-de-filamento/).
+
+## Não são intercambiáveis
+
+A extrusora e o hotend são feitos para um diâmetro. O filamento errado **não passa** ou **não extruda direito**. Confira no **manual** ou na etiqueta da impressora.
+
+<Callout tipo="dica" titulo="Tolerância importa mais que a marca">
+  <p>Mais importante que a marca é a <strong>tolerância do diâmetro</strong> (por exemplo, ±0,02 mm), informada no rolo. Diâmetro irregular causa falhas de extrusão. Veja <a href="/comparativos/melhor-marca-de-filamento/">melhor marca de filamento</a>.</p>
+</Callout>
+
+<Produto id="i16" selo="1,75 mm" descricao="PLA Masterprint 1,75 mm: compatível com praticamente todas as impressoras domésticas atuais." />
+
+Tipos de material em [tipos de filamento](/filamentos/tipos-de-filamento/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Manuais e especificações de Bambu Lab, Creality, Elegoo, Anycubic, Prusa e UltiMaker (diâmetro de filamento).
+- Tabela de densidades de referência do site.

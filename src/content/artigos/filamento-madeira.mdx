@@ -1,0 +1,95 @@
+---
+title: "Filamento de madeira (PLA Wood): como imprimir, lixar e envernizar"
+seoTitle: "Filamento de madeira (PLA Wood): como imprimir e dar acabamento"
+description: "Filamento de madeira (PLA Wood) é PLA com fibras de madeira: textura e cheiro de madeira, lixa e aceita verniz. Veja bico, temperatura, entupimento e ideias."
+categoria: filamentos
+subcategoria: "Tipos de PLA"
+palavraChave: "filamento de madeira"
+palavrasSecundarias: ["pla wood", "filamento madeira impressão 3d", "pla madeira", "wood filament", "filamento madeira entope"]
+tags: ["madeira", "pla wood", "acabamento", "verniz", "decoração"]
+imagem: "/img/capas/filamento-madeira.webp"
+imagemAlt: "Ilustração de um rolo de filamento marrom com veios de madeira"
+tipo: guia
+popular: 62
+respostaCurta: "O filamento de madeira (PLA Wood) é PLA misturado com fibras ou pó de madeira. A peça fica com aparência, textura e até cheiro de madeira, e pode ser lixada, tingida e envernizada. Para não entupir, use bico de 0,5–0,6 mm ou maior, filamento seco e evite deixar o bico quente parado. Variar um pouco a temperatura muda o tom (mais quente escurece). É mais quebradiço que o PLA comum e indicado para decoração, não para peças que levam esforço."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "PLA com <strong>fibras de madeira</strong>."
+  - "Lixa, tinge e <strong>enverniza</strong>."
+  - "<strong>Bico maior</strong> (0,5–0,6 mm) evita entupir."
+  - "<strong>Temperatura</strong> muda o tom."
+  - "Mais <strong>quebradiço</strong>: decoração."
+faq:
+  - q: "Filamento de madeira entope o bico?"
+    a: "Pode entupir, principalmente em bicos de 0,4 mm ou menores. Use bico de 0,5–0,6 mm ou maior, mantenha o filamento seco e não deixe o bico quente parado com o filamento dentro."
+  - q: "Precisa de bico endurecido?"
+    a: "As fibras de madeira são pouco abrasivas comparadas às de carbono, mas o bico maior é o mais importante para evitar entupimento."
+  - q: "Dá para envernizar peça de PLA Wood?"
+    a: "Sim. Lixe, aplique seladora ou verniz próprio para madeira em local ventilado. Tingidores à base de solvente devem ser testados antes numa peça pequena."
+  - q: "PLA Wood é resistente?"
+    a: "É mais quebradiço que o PLA comum. Use para decoração, porta-retratos, vasos e objetos que não levam esforço."
+relacionados:
+  - tipos-de-pla
+  - como-lixar-peca-impressa-3d
+  - como-trocar-bico-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+
+O **filamento de madeira** (PLA Wood) faz peças que parecem **esculpidas em madeira**: textura, tom, cheiro e a possibilidade de lixar e envernizar. É ótimo para decoração, porta-retratos, vasos e presentes.
+
+## O que é
+
+PLA misturado com **fibras ou pó de madeira** (a proporção varia por marca). A base continua sendo PLA, então a faixa de temperatura fica próxima da do PLA ({fmtFaixa(pla.bico)}): siga o rolo.
+
+| Item | PLA comum | PLA Wood |
+|---|---|---|
+| Aparência | Plástico | Madeira |
+| Pós-processamento | Lixa e pintura | Lixa, tingimento, verniz |
+| Resistência | Boa | Menor (quebradiço) |
+| Entupimento | Raro | Mais comum em bico fino |
+| Bico recomendado | 0,4 mm | 0,5–0,6 mm ou maior |
+
+## Como imprimir sem entupir
+
+1. **Bico maior** (0,5–0,6 mm): [como trocar o bico](/manutencao/como-trocar-bico-impressora-3d/).
+2. **Seque** o filamento: [como secar](/filamentos/como-secar-filamento/).
+3. **Não deixe o bico quente parado** com filamento dentro (as fibras queimam e entopem).
+4. **Retração moderada**: [retração](/problemas/retracao-impressao-3d/).
+5. Se entupir: [bico entupido](/problemas/bico-entupido-impressora-3d/).
+
+<Callout tipo="dica" titulo="Truque dos veios">
+  <p>Variar a temperatura ao longo da altura (por exemplo, com torre de temperatura ou mudanças por camada) muda o tom: mais quente escurece, mais frio clareia. O resultado lembra veios de madeira. Faça um teste antes.</p>
+</Callout>
+
+## Acabamento
+
+1. **Lixe** (220 → 400) em seco ou levemente úmido: [como lixar](/primeiros-passos/como-lixar-peca-impressa-3d/).
+2. **Tinja** com tingidor para madeira (teste antes).
+3. **Envernize** com verniz ou seladora.
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i46", "i47"]} titulo="Filamentos de madeira" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<Produto id="i46" selo="Nacional" descricao="PLA Wood Polimus 3D: filamento com aspecto de madeira, bem avaliado." />
+
+<Produto id="i47" selo="Alternativa" descricao="PLA Wood Sunlu (marrom claro): o anúncio informa bico de 195 a 260 °C." />
+
+<Callout tipo="perigo">
+  <p>Vernizes, seladoras e tingidores liberam vapores e podem ser inflamáveis: aplique em local ventilado, longe de chamas, com luvas. Lixe com máscara. Bico entupido com fibras queimadas pode soltar fumaça: desligue o aquecimento e siga o manual.</p>
+</Callout>
+
+Mais variações de PLA em [tipos de PLA](/filamentos/tipos-de-pla/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: filamentos compostos (wood-fill).
+- Anúncios do Mercado Livre (faixas de temperatura, nota, avaliações e preço).

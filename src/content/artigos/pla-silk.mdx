@@ -1,0 +1,99 @@
+---
+title: "PLA Silk: o filamento brilhante vale a pena? Como imprimir bem"
+seoTitle: "PLA Silk vale a pena? Como imprimir o filamento brilhante"
+description: "PLA Silk (seda) tem brilho metálico ou perolado e esconde linhas de camada, mas é mais fraco entre camadas. Veja temperatura, velocidade, cores e quando usar."
+categoria: filamentos
+subcategoria: "Tipos de PLA"
+palavraChave: "pla silk"
+palavrasSecundarias: ["filamento silk", "pla seda", "pla silk vale a pena", "temperatura pla silk", "pla silk dourado", "silk dual color"]
+tags: ["pla", "silk", "brilho", "decoração", "filamento"]
+imagem: "/img/capas/pla-silk.webp"
+imagemAlt: "Ilustração de um rolo de filamento brilhante dourado"
+tipo: guia
+popular: 66
+respostaCurta: "O PLA Silk é um PLA com aditivos que dão brilho sedoso, metálico ou perolado, e existe em versões de duas e três cores. Fica lindo em vasos, troféus, dragões articulados e decoração, e esconde bem as linhas de camada. Em troca, costuma ser mais fraco entre camadas, faz mais 'bolhas' na superfície se úmido e pede temperatura um pouco mais alta e velocidade menor que o PLA comum para manter o brilho. Não é indicado para peças funcionais."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Brilho</strong> metálico ou perolado."
+  - "Esconde <strong>linhas de camada</strong>."
+  - "Mais <strong>fraco entre camadas</strong>."
+  - "Temperatura <strong>um pouco maior</strong>, velocidade <strong>menor</strong>."
+  - "Para <strong>decoração</strong>, não para peças funcionais."
+faq:
+  - q: "PLA Silk é mais fraco?"
+    a: "Em geral, sim: a adesão entre camadas costuma ser menor que a do PLA comum. Funciona bem em peças decorativas, mas não é indicado para peças que levam esforço."
+  - q: "Qual a temperatura do PLA Silk?"
+    a: "Costuma ficar na parte alta da faixa do PLA. Siga o rolo; aumentar um pouco a temperatura e reduzir a velocidade geralmente melhora o brilho."
+  - q: "Por que meu PLA Silk ficou sem brilho?"
+    a: "Velocidade alta, temperatura baixa e filamento úmido reduzem o brilho. Imprima mais devagar, suba alguns graus e seque o rolo."
+  - q: "O que é Silk dual color ou tricolor?"
+    a: "É um filamento com duas ou três cores lado a lado no mesmo fio. Dependendo do ângulo, a peça mostra cores diferentes, sem precisar de impressora multicolor."
+relacionados:
+  - tipos-de-pla
+  - impressao-3d-articulada
+  - melhor-filamento-pla
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+
+O **PLA Silk** (seda) é o filamento que faz as pessoas perguntarem "isso foi impresso?". O brilho sedoso, metálico ou perolado transforma vasos, troféus e dragões articulados. Mas ele tem limitações que vale conhecer antes de comprar.
+
+## PLA Silk x PLA comum
+
+| Item | PLA comum | PLA Silk |
+|---|---|---|
+| Acabamento | Fosco a semibrilho | Brilho sedoso/metálico |
+| Linhas de camada | Visíveis | Disfarçadas pelo brilho |
+| Resistência entre camadas | Boa | Menor |
+| Temperatura | {fmtFaixa(pla.bico)} | Parte alta da faixa (siga o rolo) |
+| Velocidade | Normal | Menor para manter o brilho |
+| Uso | Geral | Decoração |
+
+## Como imprimir bem
+
+1. **Seque** o rolo: umidade tira o brilho e cria bolhas: [como secar filamento](/filamentos/como-secar-filamento/).
+2. Use a **parte alta da faixa** de temperatura do rolo.
+3. **Reduza a velocidade** das paredes externas.
+4. **Ventoinha** normal de PLA.
+5. **Mais paredes** se a peça precisar de alguma resistência.
+
+<Callout tipo="dica" titulo="Silk em modo vaso">
+  <p>Vasos em <a href="/primeiros-passos/modo-vaso-impressao-3d/">modo vaso</a> com PLA Silk ficam espetaculares: a parede única contínua realça o brilho e não tem costura.</p>
+</Callout>
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i35", "i36", "i16"]} titulo="PLA Silk x PLA comum" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<Produto id="i35" selo="Mais avaliado" descricao="Voolt3D V-Silk: brilho sedoso, com dezenas de milhares de avaliações na linha." />
+
+<Produto id="i36" selo="Alternativa" descricao="PLA Silk Masterprint: brilho perolado com preço competitivo." />
+
+## Onde o Silk brilha
+
+- Vasos e luminárias (com LED).
+- Dragões e peixes articulados: [impressão 3D articulada](/primeiros-passos/impressao-3d-articulada/).
+- Troféus, medalhas e presentes.
+- Peças de armadura de cosplay sem pintura: [cosplay](/primeiros-passos/impressao-3d-para-cosplay/).
+- Chaveiros: [chaveiros para vender](/custos-e-renda/chaveiros-impressao-3d-para-vender/).
+
+## Onde evitar
+
+Peças funcionais, encaixes que levam força, suportes e engrenagens: use PLA comum, PETG ou outros: [filamento mais resistente](/filamentos/filamento-mais-resistente/). Outras variações de PLA em [tipos de PLA](/filamentos/tipos-de-pla/).
+
+<Callout tipo="perigo">
+  <p>O PLA Silk amolece perto de 55 °C, como o PLA comum: em luminárias, use só LED. Bico e mesa ficam quentes durante a impressão: não encoste.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab e fabricantes de filamento: fichas de PLA Silk.
+- Prusa Knowledge Base: PLA e variações.
+- Anúncios do Mercado Livre (nota, avaliações e preço).
