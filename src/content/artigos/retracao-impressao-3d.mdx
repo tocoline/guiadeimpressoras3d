@@ -1,0 +1,103 @@
+---
+title: "Retração na impressão 3D: como configurar e acabar com fios e bolhas"
+seoTitle: "Retração na impressão 3D: distância, velocidade e teste"
+description: "O que é retração na impressão 3D e como configurar distância e velocidade em extrusora direta e Bowden. Teste de retração, sinais de excesso e como evitar fios."
+categoria: problemas
+subcategoria: "Qualidade"
+palavraChave: "retração impressão 3d"
+palavrasSecundarias: ["configurar retração", "retração extrusora direta", "retração bowden", "teste de retração", "stringing", "distância de retração"]
+tags: ["retração", "fios", "stringing", "fatiamento", "extrusora", "qualidade"]
+imagem: "/img/capas/retracao-impressao-3d.webp"
+imagemAlt: "Ilustração de um bico recolhendo o filamento"
+tipo: guia
+popular: 70
+respostaCurta: "Retração é quando a extrusora puxa o filamento um pouco para trás antes de o bico se mover sem imprimir, para não escorrer plástico e formar fios. Extrusoras diretas usam distâncias curtas (normalmente abaixo de 1–2 mm); sistemas Bowden precisam de mais (alguns milímetros). Comece pelo perfil do fabricante, seque o filamento e ajuste a temperatura antes de mexer na retração. Retração demais pode causar entupimento e falhas no início das linhas."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Retração <strong>puxa o filamento</strong> antes de deslocamentos."
+  - "<strong>Direta:</strong> distâncias curtas. <strong>Bowden:</strong> maiores."
+  - "Antes, <strong>seque o filamento</strong> e ajuste a temperatura."
+  - "Use um <strong>teste de retração</strong> (torres)."
+  - "Retração demais <strong>entope</strong> e falha."
+faq:
+  - q: "Qual a distância de retração ideal?"
+    a: "Depende da extrusora. Extrusoras diretas (A1, P1S, Ender-3 V3, Hi) costumam usar menos de 1 a 2 mm; sistemas Bowden, alguns milímetros. Comece pelo perfil do fabricante e ajuste em passos pequenos com um teste de retração."
+  - q: "Por que continuo com fios mesmo aumentando a retração?"
+    a: "As causas mais comuns são filamento úmido e temperatura alta demais. PETG e TPU também tendem a fazer mais fios. Seque o filamento e reduza a temperatura em passos de 5 °C antes de aumentar mais a retração."
+  - q: "Retração demais faz mal?"
+    a: "Sim. Pode puxar plástico derretido para a parte fria do bico e causar entupimento, além de falhas no começo das linhas (sub-extrusão) e desgaste do filamento na engrenagem."
+  - q: "O que é retração no TPU?"
+    a: "O TPU é flexível e se comprime: use pouca ou nenhuma retração e velocidade baixa. Veja o guia de TPU."
+relacionados:
+  - impressao-3d-com-fios
+  - bico-entupido-impressora-3d
+  - calibrar-filamento-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quando o bico viaja de um ponto a outro sem imprimir, o plástico derretido tende a **escorrer** e deixar **fios** (stringing) parecidos com teia. A **retração** resolve isso: a extrusora puxa o filamento um pouco para trás antes do deslocamento, aliviando a pressão no bico.
+
+## As duas configurações principais
+
+| Configuração | O que faz | Efeito de aumentar |
+|---|---|---|
+| Distância de retração | Quanto o filamento recua | Menos fios, mais risco de entupir |
+| Velocidade de retração | Quão rápido recua | Recuo mais limpo, mais risco de "morder" o filamento |
+
+Outras que ajudam: **deslocamento sem cruzar perímetros** (combing/avoid crossing walls), **limpeza (wipe)** e **Z hop** (o bico sobe um pouco ao viajar; ajuda contra raspar, mas pode aumentar fios).
+
+## Extrusora direta x Bowden
+
+| Tipo | Onde fica o motor | Retração típica |
+|---|---|---|
+| Direta (direct drive) | No cabeçote | Curta, normalmente abaixo de 1–2 mm |
+| Bowden | No chassi, com tubo até o cabeçote | Maior, alguns milímetros |
+
+A maioria das impressoras atuais (Bambu Lab A1 e P1S, Creality Hi e Ender-3 V3, AD5X) usa **extrusora direta**. Os perfis de fábrica já vêm com valores adequados.
+
+## Antes de mexer na retração
+
+A retração costuma ser culpada por problemas que vêm de outro lugar:
+
+1. **Filamento úmido** é a causa número um de fios, especialmente no PETG e TPU: [como secar filamento](/filamentos/como-secar-filamento/).
+2. **Temperatura alta demais**: reduza em passos de 5 °C dentro da faixa do rolo.
+3. **Perfil errado**: use o perfil do fabricante do filamento ou da impressora.
+
+## Teste de retração
+
+1. Baixe ou gere um **teste de retração** (duas ou mais torres separadas). Bambu Studio e OrcaSlicer têm calibrações prontas.
+2. Imprima variando a distância em passos pequenos.
+3. Escolha o **menor valor** que deixa as torres sem fios.
+4. Depois, ajuste a velocidade se ainda houver fios finos.
+
+<Callout tipo="dica" titulo="Fios finos que somem com ar quente">
+  <p>Fios muito finos, tipo "cabelo de anjo", podem ser removidos com uma passada rápida de soprador térmico em baixa temperatura, de longe. Cuidado: o PLA amolece perto de 55 °C e deforma fácil.</p>
+</Callout>
+
+## Sinais de retração errada
+
+| Sinal | Provável causa |
+|---|---|
+| Teia de fios entre partes | Pouca retração, umidade, temperatura alta |
+| Bolinhas (zits) na costura | Retração/limpeza mal ajustadas |
+| Falha no começo das linhas | Retração demais |
+| Entupimento após muitas retrações | Retração demais em distância |
+| Pó de filamento perto da engrenagem | Velocidade ou distância excessivas |
+
+Problemas relacionados: [impressão 3D com fios](/problemas/impressao-3d-com-fios/) e [bico entupido](/problemas/bico-entupido-impressora-3d/).
+
+<Produto id="i22" selo="Contra fios" descricao="Secador Sunlu S2: filamento seco resolve boa parte dos fios antes de mexer na retração." />
+
+<Callout tipo="perigo">
+  <p>Soprador térmico e bico quente queimam: use com cuidado, longe de materiais inflamáveis, e não aponte para pessoas. Desentupir e trocar o bico só com a impressora esfriada ou seguindo o procedimento do fabricante.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: stringing e configurações de retração.
+- Bambu Lab Wiki: calibrações no Bambu Studio.
+- UltiMaker: configurações de retração no Cura.

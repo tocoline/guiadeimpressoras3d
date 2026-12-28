@@ -1,0 +1,102 @@
+---
+title: "Como calibrar filamento novo: temperatura, fluxo e pressure advance"
+seoTitle: "Como calibrar filamento na impressão 3D: passo a passo"
+description: "Como calibrar um filamento novo: torre de temperatura, fluxo (flow rate), pressure advance e retração no Bambu Studio e no OrcaSlicer, na ordem certa."
+categoria: primeiros-passos
+subcategoria: "Fatiamento"
+palavraChave: "calibrar filamento impressão 3d"
+palavrasSecundarias: ["calibração de fluxo", "flow rate", "pressure advance", "torre de temperatura", "calibração orcaslicer", "calibrar filamento bambu studio"]
+tags: ["calibração", "fluxo", "pressure advance", "temperatura", "orcaslicer", "bambu studio"]
+imagem: "/img/capas/calibrar-filamento-impressao-3d.webp"
+imagemAlt: "Ilustração de uma torre de calibração ao lado de um rolo"
+tipo: guia
+popular: 64
+respostaCurta: "Para calibrar um filamento novo, siga esta ordem: seque o rolo, faça uma torre de temperatura (escolha o valor com melhor acabamento e pontes), calibre o fluxo (flow rate), depois o pressure advance (ou linear advance) e, por último, a retração. O OrcaSlicer e o Bambu Studio têm esses testes prontos no menu de calibração. Salve tudo como um perfil próprio do filamento. Impressoras com calibração automática fazem parte disso sozinhas."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Ordem: <strong>secar → temperatura → fluxo → pressure advance → retração</strong>."
+  - "Testes prontos no <strong>OrcaSlicer</strong> e no <strong>Bambu Studio</strong>."
+  - "<strong>Salve um perfil</strong> por marca e cor."
+  - "Mude <strong>uma coisa por vez</strong>."
+  - "Muitas impressoras já <strong>calibram sozinhas</strong> parte disso."
+faq:
+  - q: "Preciso calibrar todo filamento novo?"
+    a: "Não necessariamente. Com perfis do fabricante, a maioria dos PLAs imprime bem. Calibrar vale para marcas novas, PETG, TPU, materiais técnicos ou quando aparecem fios, bolhas ou superfície irregular."
+  - q: "O que é fluxo (flow rate)?"
+    a: "É um multiplicador da quantidade de plástico que sai. Fluxo alto demais deixa a superfície com excesso e bordas grossas; baixo demais deixa vãos e paredes fracas."
+  - q: "O que é pressure advance?"
+    a: "É uma compensação da pressão dentro do bico nas acelerações e frenagens. Bem ajustado, deixa cantos mais nítidos e evita excesso de material nas curvas e falta nas retas."
+  - q: "A Bambu Lab calibra sozinha?"
+    a: "As impressoras Bambu Lab fazem calibrações automáticas, e algumas medem a dinâmica de fluxo. Ainda assim, o Bambu Studio permite rodar testes manuais para filamentos de outras marcas."
+relacionados:
+  - temperatura-do-filamento
+  - retracao-impressao-3d
+  - melhor-fatiador-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Cada marca, e às vezes cada cor, de filamento se comporta um pouco diferente. **Calibrar** é ajustar o perfil do fatiador para aquele rolo. Parece técnico, mas os fatiadores modernos trazem os testes prontos: basta imprimir e escolher o melhor resultado.
+
+## A ordem certa
+
+| Passo | Teste | O que escolher |
+|---|---|---|
+| 1 | Secar o filamento | — |
+| 2 | Torre de temperatura | Andar com melhor acabamento, pontes e sem fios |
+| 3 | Fluxo (flow rate) | Superfície de topo mais lisa, sem vãos nem excesso |
+| 4 | Pressure advance | Cantos nítidos, linhas uniformes |
+| 5 | Retração | Menor valor sem fios |
+| 6 (opcional) | Velocidade volumétrica máx. | Maior velocidade sem falhas |
+
+A ordem importa: a temperatura muda o fluxo, e o fluxo muda o pressure advance.
+
+## 1. Seque o filamento
+
+Filamento úmido estraga qualquer calibração. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+
+## 2. Torre de temperatura
+
+Uma torre com andares em temperaturas diferentes. Escolha o andar com **melhor acabamento**, **pontes bem esticadas** e **menos fios**. Use a faixa do rolo como limite; referências em [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## 3. Fluxo
+
+Imprime blocos com fluxos diferentes. Escolha o de **topo mais liso**, sem vãos e sem excesso nas bordas. No OrcaSlicer, a calibração tem duas etapas (grossa e fina).
+
+## 4. Pressure advance
+
+Imprime linhas ou um padrão com valores diferentes. Escolha o que deixa as linhas **uniformes**, sem engrossar no início nem afinar no fim.
+
+## 5. Retração
+
+Torres separadas com distâncias diferentes. Escolha o **menor valor sem fios**. Detalhes em [retração](/problemas/retracao-impressao-3d/).
+
+## Onde ficam os testes
+
+| Fatiador | Onde |
+|---|---|
+| OrcaSlicer | Menu "Calibração" (temperatura, fluxo, pressure advance, retração, velocidade máx.) |
+| Bambu Studio | Menu "Calibração" (temperatura, fluxo, dinâmica de fluxo, retração) |
+| Cura | Plugins e modelos de calibração baixados |
+| Creality Print | Menu de calibração (varia por versão) |
+
+Comparação dos programas em [melhor fatiador para impressão 3D](/primeiros-passos/melhor-fatiador-impressao-3d/).
+
+<Callout tipo="dica" titulo="Salve um perfil por filamento">
+  <p>Depois de calibrar, salve como perfil próprio, com o nome da marca e do tipo (ex.: "Masterprint PETG transparente"). Na próxima compra do mesmo filamento, é só escolher o perfil.</p>
+</Callout>
+
+<Produto id="i16" selo="PLA para começar" descricao="PLA Masterprint: bom para aprender a calibrar antes de partir para PETG e TPU." />
+
+<Callout tipo="perigo">
+  <p>Durante os testes, o bico passa de 200 °C e a mesa fica quente: retire as peças de teste só com a mesa fria ou com a placa removida. Não deixe a impressora sem supervisão nas primeiras impressões de um filamento novo.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- OrcaSlicer Wiki: guia de calibração (temperatura, fluxo, pressure advance, retração, velocidade volumétrica).
+- Bambu Lab Wiki: calibração de filamento no Bambu Studio.
+- Klipper: documentação de pressure advance.

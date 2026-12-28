@@ -1,0 +1,107 @@
+---
+title: "Manutenção da impressora 3D: checklist semanal, mensal e anual"
+seoTitle: "Manutenção da impressora 3D: checklist completo"
+description: "Checklist de manutenção da impressora 3D: limpar mesa e bico, conferir correias e parafusos, lubrificar eixos, limpar ventoinhas e trocar peças de desgaste."
+categoria: manutencao
+subcategoria: "Rotina"
+palavraChave: "manutenção impressora 3d"
+palavrasSecundarias: ["como fazer manutenção impressora 3d", "lubrificar impressora 3d", "esticar correia impressora 3d", "limpar impressora 3d", "manutenção bambu lab"]
+tags: ["manutenção", "limpeza", "lubrificação", "correia", "bico", "checklist"]
+imagem: "/img/capas/manutencao-impressora-3d.webp"
+imagemAlt: "Ilustração de impressora 3D com chave e engrenagem"
+tipo: guia
+popular: 66
+respostaCurta: "A maior parte da manutenção é simples: limpar a mesa sempre que tocar nela, tirar restos de plástico do bico e da área de purga, conferir correias e parafusos de tempos em tempos, limpar ventoinhas, lubrificar os eixos conforme o manual e trocar peças de desgaste (bico, tubo PTFE, placa) quando aparecerem sinais. Siga sempre o calendário e os produtos indicados pelo fabricante: a Bambu Lab, por exemplo, tem guias de manutenção específicos por modelo."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Sempre:</strong> mesa limpa e restos removidos."
+  - "<strong>Mensal:</strong> correias, parafusos, ventoinhas."
+  - "<strong>Lubrificação:</strong> conforme o manual."
+  - "<strong>Peças de desgaste:</strong> bico, PTFE, placa."
+  - "<strong>Desligue da tomada</strong> antes de mexer."
+faq:
+  - q: "De quanto em quanto tempo fazer manutenção na impressora 3D?"
+    a: "Limpeza da mesa a cada uso ou sempre que tocar nela; checagem de correias, parafusos e ventoinhas mais ou menos mensal ou a cada algumas centenas de horas; lubrificação conforme o manual do fabricante. Quem imprime muito deve encurtar os intervalos."
+  - q: "Qual óleo usar para lubrificar a impressora 3D?"
+    a: "O indicado no manual do fabricante. Muitas marcas recomendam graxa ou óleo específicos para fusos e guias lineares. Não use qualquer óleo de cozinha ou desengripante comum, que podem acumular sujeira ou danificar peças."
+  - q: "Como saber se a correia está frouxa?"
+    a: "Sinais comuns são camadas desalinhadas, círculos ovais e 'fantasmas' nas bordas. Algumas impressoras têm tensionadores automáticos ou procedimentos no menu; outras, ajuste manual conforme o manual."
+  - q: "Quando trocar o bico?"
+    a: "Quando aparece sub-extrusão persistente, o furo está visivelmente gasto (comum após filamentos com fibra) ou há entupimentos que não saem com limpeza."
+relacionados:
+  - como-limpar-mesa-da-impressora-3d
+  - bico-entupido-impressora-3d
+  - primeira-camada-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Impressoras 3D modernas precisam de pouca manutenção, mas **pouca não é nenhuma**. Alguns minutos por mês evitam a maioria das falhas: peças desalinhadas, primeira camada ruim, barulhos e entupimentos.
+
+<Callout tipo="perigo" titulo="Antes de mexer">
+  <p><strong>Desligue a impressora e tire da tomada</strong> antes de limpar, apertar parafusos ou lubrificar. Espere o bico (acima de 200 °C) e a mesa esfriarem. Não desmonte a fonte de alimentação. Siga o manual do fabricante: procedimentos variam entre modelos.</p>
+</Callout>
+
+## Checklist
+
+### A cada impressão ou sempre que tocar na mesa
+
+- **Limpar a mesa** (gordura dos dedos atrapalha a aderência): [como limpar a mesa](/manutencao/como-limpar-mesa-da-impressora-3d/).
+- **Retirar restos** de plástico da mesa, da área de purga e do limpador do bico.
+
+### Mensal (ou a cada algumas centenas de horas)
+
+| Item | O que fazer |
+|---|---|
+| Bico | Retirar plástico grudado por fora (com o bico morno, conforme o manual) |
+| Correias | Conferir tensão e desgaste |
+| Parafusos e polias | Conferir se nada está frouxo |
+| Ventoinhas | Tirar poeira e fios de filamento |
+| Eixos e guias | Limpar poeira; lubrificar se o manual indicar |
+| Sensores e câmera | Limpar lentes e sensores com pano seco |
+| Filtro de carvão (fechadas) | Verificar e trocar no prazo do fabricante |
+
+### Conforme o manual (semestral ou anual, ou por horas)
+
+- **Lubrificação** completa dos eixos e fusos.
+- Troca de peças de desgaste: **bico**, **tubos PTFE**, **placa de impressão**, **limpador do bico**.
+- Atualização de **firmware**.
+
+## Peças de desgaste e sinais
+
+| Peça | Sinal de troca |
+|---|---|
+| Bico | Sub-extrusão constante, furo gasto, entupimento que não sai |
+| Tubo PTFE | Filamento arrastando, marcas ou deformação no tubo |
+| Placa de impressão | Revestimento gasto ou riscado, peças não grudam mais |
+| Correias | Dentes gastos, fissuras |
+| Limpador do bico | Rasgado ou sujo demais |
+
+<Produto id="i32" selo="Reposição Bambu série A" descricao="Bico (hotend) original Bambu Lab série A 0,4 mm, para A1 e A1 Mini." />
+
+<Produto id="i33" selo="Desentupir" descricao="Kit com 10 agulhas para desentupir bico." />
+
+## Sinais de que algo precisa de atenção
+
+| Sinal | Possível causa |
+|---|---|
+| Camadas deslocadas | Correia frouxa, polia solta, cabeçote batendo |
+| Barulho novo | Ventoinha suja, eixo seco, parafuso solto |
+| Primeira camada ruim de repente | Mesa suja, placa gasta, calibração |
+| Falhas de extrusão | Bico parcialmente entupido, PTFE desgastado, filamento úmido |
+| Fantasmas nas bordas | Correias frouxas, vibração |
+
+Problemas específicos: [bico entupido](/problemas/bico-entupido-impressora-3d/), [primeira camada](/problemas/primeira-camada-impressao-3d/) e [fios](/problemas/impressao-3d-com-fios/).
+
+<Callout tipo="dica" titulo="Use o menu e o app">
+  <p>Bambu Lab, Creality e outras marcas avisam no app ou na tela quando uma manutenção está no prazo, e os wikis oficiais têm guias com vídeo para cada modelo. Use as peças originais ou compatíveis indicadas pelo fabricante.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: manutenção da A1, A1 Mini, P1S e P2S.
+- Creality Wiki: manutenção das séries Ender-3 V3, Hi e K1.
+- Prusa Knowledge Base: manutenção periódica.

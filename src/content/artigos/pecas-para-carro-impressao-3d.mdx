@@ -1,0 +1,105 @@
+---
+title: "Peças para carro na impressora 3D: qual filamento aguenta o calor?"
+seoTitle: "Peças para carro na impressão 3D: filamento e cuidados"
+description: "Dá para imprimir peças de carro em 3D? Por que PLA deforma no carro ao sol, por que ASA e ABS são indicados, o que imprimir e o que nunca imprimir por segurança."
+categoria: filamentos
+subcategoria: "Usos"
+palavraChave: "peças para carro impressão 3d"
+palavrasSecundarias: ["impressão 3d carro", "filamento para carro", "pla no carro derrete", "asa para carro", "suporte celular carro impressão 3d"]
+tags: ["carro", "asa", "abs", "petg", "calor", "uv", "segurança"]
+imagem: "/img/capas/pecas-para-carro-impressao-3d.webp"
+imagemAlt: "Ilustração de um carro com uma peça impressa e um sol"
+tipo: guia
+popular: 70
+respostaCurta: "Dentro de um carro parado ao sol, o painel esquenta muito, e o PLA, que amolece perto de 55 °C, deforma. Para peças que ficam no carro, use ASA (aguenta calor e resiste ao sol) ou ABS (aguenta calor, mas desbota e fica quebradiço com UV); PETG é um meio-termo para peças longe do sol direto. Imprima suportes de celular, organizadores, tampas, presilhas e acabamentos. Nunca imprima peças que afetam a segurança: freios, direção, suspensão, cintos, airbag, rodas ou fixação de cadeirinha."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PLA deforma</strong> no carro ao sol."
+  - "<strong>ASA:</strong> calor e sol. <strong>ABS:</strong> calor, sem sol direto."
+  - "<strong>PETG:</strong> meio-termo, longe do sol direto."
+  - "Imprima <strong>acessórios</strong>: suportes, organizadores, presilhas."
+  - "<strong>Nunca</strong> peças de segurança."
+faq:
+  - q: "PLA derrete no carro?"
+    a: "Pode deformar. O PLA amolece perto de 55 °C, e o interior de um carro fechado ao sol, especialmente perto do para-brisa e no painel, pode passar disso. Peças de PLA no painel costumam entortar."
+  - q: "Qual o melhor filamento para peças de carro?"
+    a: "ASA, para peças expostas ao sol e ao calor, dentro ou fora do carro. ABS aguenta o calor, mas sofre com UV. PETG serve para peças em locais sombreados, como porta-objetos e porta-malas."
+  - q: "Posso imprimir peças do motor?"
+    a: "Peças perto do motor enfrentam temperaturas, óleo e vibração que filamentos comuns não aguentam com segurança. Evite. Para tampas e presilhas internas sem função de segurança, avalie o material com cuidado."
+  - q: "Que peças de carro posso imprimir?"
+    a: "Suporte de celular, organizadores de console, porta-copos, ganchos, presilhas de acabamento quebradas (não estruturais), tampas de botões, adaptadores e porta-objetos."
+relacionados:
+  - filamento-resistente-ao-calor
+  - asa-ou-abs
+  - petg-ou-asa
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const asa = filamento('asa');
+export const abs = filamento('abs');
+export const petg = filamento('petg');
+
+Imprimir um suporte de celular ou uma presilha de acabamento para o carro é um dos usos mais úteis da impressora 3D. O problema: muita gente usa **PLA**, e a peça **entorta no primeiro dia de sol**. A escolha do material é o que faz a peça durar.
+
+<Callout tipo="perigo" titulo="Segurança em primeiro lugar">
+  <p><strong>Nunca</strong> imprima peças que afetam a segurança do veículo ou dos ocupantes: componentes de freio, direção, suspensão, rodas, cintos, airbag, fixação de cadeirinha infantil, pedais ou qualquer peça estrutural. Peças impressas podem falhar sem aviso. Também não instale nada que atrapalhe a visão do motorista, a abertura do airbag ou os pedais.</p>
+</Callout>
+
+## Por que o PLA não serve
+
+O **PLA amolece perto de 55 °C**. Num carro fechado ao sol, o painel e a área perto do para-brisa podem passar disso facilmente. Resultado: a peça empena, cai ou perde a forma.
+
+## Qual filamento usar
+
+| Material | Calor | Sol (UV) | Onde usar |
+|---|---|---|---|
+| ASA | Bom (por volta de 90 °C) | Resiste | Painel, parte externa, peças ao sol |
+| ABS | Bom (por volta de 90 °C) | Desbota e resseca | Interior, longe do sol direto |
+| PETG | Médio | Razoável | Porta-objetos, porta-malas, locais sombreados |
+| PLA | Fraco (perto de 55 °C) | Ruim | Evite no carro |
+
+Comparações detalhadas: [ASA ou ABS](/filamentos/asa-ou-abs/), [PETG ou ASA](/filamentos/petg-ou-asa/) e [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/).
+
+## Configuração de referência
+
+| Material | Bico | Mesa | Impressora fechada |
+|---|---|---|---|
+| ASA | {fmtFaixa(asa.bico)} | {fmtFaixa(asa.mesa)} | {asa.fechada} |
+| ABS | {fmtFaixa(abs.bico)} | {fmtFaixa(abs.mesa)} | {abs.fechada} |
+| PETG | {fmtFaixa(petg.bico)} | {fmtFaixa(petg.mesa)} | {petg.fechada} |
+
+Siga sempre a faixa do rolo. ASA e ABS empenam: veja [warping](/problemas/warping-impressao-3d/) e as [impressoras fechadas](/comparativos/melhor-impressora-3d-fechada/).
+
+<Produto id="i29" selo="Indicado para carro" descricao="Filamento ASA Masterprint: aguenta calor e resiste ao sol, ideal para peças de painel e externas." />
+
+<Produto id="i30" selo="Interior sem sol" descricao="Filamento ABS Polimus 3D: aguenta calor, mas prefira locais sem sol direto." />
+
+## Ideias de peças (não estruturais)
+
+- Suporte de celular para saída de ar ou painel.
+- Organizadores de console e porta-copos.
+- Ganchos para sacolas no porta-malas.
+- Presilhas de acabamento quebradas (que não seguram nada estrutural).
+- Tampas de botões e adaptadores.
+- Porta-moedas e porta-cartões.
+
+## Dicas para durar mais
+
+- **Mais paredes** (3 a 4) e preenchimento de 30 a 40%: [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+- **Cantos arredondados** e encaixes com folga.
+- **Teste no carro** antes de imprimir em lote.
+
+<Callout tipo="perigo">
+  <p>ASA e ABS liberam vapores ao imprimir: use impressora fechada e ambiente ventilado. Não deixe objetos soltos no painel que possam virar projéteis em uma freada e não prenda nada na área de abertura do airbag.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Guia de materiais da Prusa (faixas de temperatura de ASA, ABS, PETG e PLA).
+- Bambu Lab: guia de filamentos (temperatura de deflexão térmica).
+- Fichas técnicas dos fabricantes de filamento.

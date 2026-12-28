@@ -772,5 +772,37 @@
   "modelo": "PETG Transparente",
   "tituloML": "Filamento Impressora 3d Petg 1,75mm 1kg Masterprint Cor Transparente",
   "material": "PETG"
+ },
+ {
+  "id": "i44",
+  "cat": "filamento-pla",
+  "titulo": "Filamento PLA com fibra de carbono Masterprint 1 kg · 1,75 mm",
+  "marca": "Masterprint",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_940811-MLA106140645666_022026-O.webp",
+  "link": "https://meli.la/2wJ3NF6",
+  "url": "https://www.mercadolivre.com.br/p/MLB65385376",
+  "nota": 4.8,
+  "avaliacoes": 6100,
+  "preco": 123.34,
+  "conferido": "2026-12-28",
+  "modelo": "PLA-CF",
+  "tituloML": "Filamento PLA com Fibra de Carbono Masterprint para Impressora 3D 1.75mm",
+  "material": "PLA-CF"
+ },
+ {
+  "id": "i45",
+  "cat": "filamento-pla",
+  "titulo": "Filamento PLA-CF Elegoo 1 kg · 1,75 mm",
+  "marca": "Elegoo",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_957146-MLA99948365231_112025-O.webp",
+  "link": "https://meli.la/2tHNoLo",
+  "url": "https://www.mercadolivre.com.br/p/MLB54221608",
+  "nota": 5.0,
+  "avaliacoes": 50,
+  "preco": 161.85,
+  "conferido": "2026-12-28",
+  "modelo": "PLA-CF",
+  "tituloML": "Filamento PLA Fibra de Carbono Elegoo 1.75mm Preto 1kg Para Impressão 3D",
+  "material": "PLA-CF"
  }
 ]

@@ -96,3 +96,11 @@ Próximas ideias: a1 ou flashforge ad5x, creality hi ou ender 3 v3 ke, nylon (ad
 - Produtos novos: i40 AD5X, i41 Ender-3 V3 KE, i42 Sunlu Easy Nylon, i43 PETG Masterprint Transparente. A vitrine ABS/ASA passou a incluir nylon.
 
 Próximas ideias: creality hi ou ender 3 v3 ke, caneta 3D (sem anúncio de catálogo elegível hoje), PLA-CF e filamentos com fibra, retração, velocidade de impressão, chaveiros para vender, peças para carro (ASA), impressão 3D para cosplay, Bambu Studio para iniciantes, OrcaSlicer.
+
+## Lote 7 (publicado)
+
+- filamento-fibra-de-carbono, retracao-impressao-3d, calibrar-filamento-impressao-3d, pecas-para-carro-impressao-3d, impressao-3d-para-cosplay
+- melhor-fatiador-impressao-3d, chaveiros-impressao-3d-para-vender, creality-hi-ou-ender-3-v3-ke, manutencao-impressora-3d, lavagem-e-cura-resina
+- Produtos novos: i44 PLA-CF Masterprint, i45 PLA-CF Elegoo.
+
+Próximas ideias: velocidade de impressão, como trocar o bico, PETG ou TPU para capinhas, impressão 3D para escola/educação, Bambu Lab H2D/X1 (se houver no ML), Elegoo Saturn x Mars, resina ABS-like, pausar impressão para trocar cor, ímã e porca embutidos, tolerâncias e encaixes.
