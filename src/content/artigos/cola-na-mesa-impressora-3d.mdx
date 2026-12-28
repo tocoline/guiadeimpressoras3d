@@ -1,0 +1,99 @@
+---
+title: "Cola na mesa da impressora 3D: bastão, fixador ou laquê?"
+seoTitle: "Cola na mesa da impressora 3D: quando usar e qual"
+description: "Precisa passar cola na mesa da impressora 3D? Veja quando usar cola bastão, fixador líquido ou laquê, qual serve para PLA, PETG, ABS e TPU e como aplicar e limpar."
+categoria: primeiros-passos
+subcategoria: "Aderência"
+palavraChave: "cola mesa impressora 3d"
+palavrasSecundarias: ["cola bastão impressora 3d", "fixador mesa impressão 3d", "laquê impressora 3d", "cola para petg na mesa", "adesivo mesa aquecida"]
+tags: ["cola", "aderência", "mesa", "petg", "abs", "fixador"]
+imagem: "/img/capas/cola-na-mesa-impressora-3d.webp"
+imagemAlt: "Ilustração de bastão de cola ao lado de uma placa de impressão"
+tipo: guia
+popular: 62
+respostaCurta: "Na maioria das impressoras com placa PEI texturizada, PLA, PETG e TPU grudam sem cola. A cola entra em três casos: aumentar a aderência (ABS, ASA, nylon, peças grandes), proteger a placa lisa de PEI (PETG e TPU podem arrancar pedaços dela) e facilitar a remoção. Use cola bastão de PVP ou um fixador líquido próprio para impressão 3D, em camada fina e com a placa fria e fora da impressora. Laquê funciona, mas o spray é inflamável e suja a máquina."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "PEI texturizada: <strong>quase nunca</strong> precisa."
+  - "PEI lisa: cola para <strong>tudo que não for PLA</strong>."
+  - "<strong>ABS, ASA, nylon:</strong> cola ajuda a segurar."
+  - "Bastão ou <strong>fixador líquido</strong>, camada fina."
+  - "Aplique com a <strong>placa fora</strong> da impressora."
+faq:
+  - q: "Posso usar cola bastão comum de papelaria?"
+    a: "Pode, se for à base de PVP ou PVA, lavável. Muitas impressoras vêm com um bastão desse tipo. Evite colas com glitter, perfume ou corante."
+  - q: "PETG precisa de cola?"
+    a: "Na placa texturizada, normalmente não. Na placa lisa de PEI ou vidro, sim: o PETG gruda demais e pode arrancar o revestimento; a cola funciona como separador."
+  - q: "Como limpar a cola da placa?"
+    a: "Água morna e detergente, com a placa fria. A cola de PVP é solúvel em água."
+  - q: "Laquê funciona?"
+    a: "Funciona em várias mesas, mas o spray é inflamável, deixa resíduo nos eixos e pode ter aditivos. Se usar, aplique longe da impressora e com a placa fria."
+relacionados:
+  - impressao-3d-soltando-da-mesa
+  - como-limpar-mesa-da-impressora-3d
+  - placa-de-impressao-bambu-lab
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Passar **cola na mesa** era regra nas impressoras antigas com vidro. Hoje, com placas PEI, muita gente nunca usa. Mas em alguns materiais e placas ela continua sendo a diferença entre peça inteira e peça perdida.
+
+## Precisa ou não?
+
+| Material | PEI texturizada | PEI lisa | Vidro |
+|---|---|---|---|
+| PLA | Não | Não | Às vezes |
+| PETG | Não | Sim (separador) | Sim (separador) |
+| TPU | Não | Sim (separador) | Sim |
+| ABS / ASA | Às vezes | Sim | Sim |
+| Nylon / PC | Sim | Sim | Sim |
+
+Na placa lisa de PEI, a própria Bambu Lab orienta usar adesivo para materiais que não sejam PLA, para não danificar o filme. Detalhes em [placa de impressão Bambu Lab](/manutencao/placa-de-impressao-bambu-lab/).
+
+## Tipos de cola
+
+| Tipo | Vantagem | Desvantagem |
+|---|---|---|
+| Bastão de PVP/PVA | Barato, lava com água | Camada irregular se exagerar |
+| Fixador líquido para 3D | Camada fina e uniforme, dura várias impressões | Custa mais |
+| Laquê (spray) | Fácil de achar | Inflamável, suja os eixos |
+
+<Produto id="i68" selo="Fixador líquido" descricao="Adesivo fixador Printalot 150 ml para mesa de impressão 3D, com centenas de avaliações no anúncio." />
+
+## Como aplicar
+
+1. **Retire a placa** da impressora e espere esfriar.
+2. Limpe com água morna e detergente; seque bem.
+3. Passe a cola em **camada fina**, só na área onde a peça vai ficar.
+4. Com bastão: passe em linhas cruzadas e espalhe com um pano úmido.
+5. Espere secar, recoloque a placa e imprima.
+
+A camada pode durar algumas impressões. Quando a peça começar a soltar ou ficar marcada, lave e reaplique.
+
+## Cola como separador
+
+Com PETG e TPU, o problema às vezes é o contrário: a peça **gruda demais** e arranca pedaços da placa lisa ou do vidro. A cola cria uma camada entre o plástico e a superfície, e a peça solta inteira.
+
+## Quando a cola não resolve
+
+Se a peça solta mesmo com cola, o problema está antes:
+
+- nível e Z-offset: [nivelar a mesa](/problemas/nivelar-mesa-impressora-3d/);
+- mesa suja de gordura: [como limpar a mesa](/manutencao/como-limpar-mesa-da-impressora-3d/);
+- material que empena: [warping](/problemas/warping-impressao-3d/) e [brim](/primeiros-passos/brim-raft-skirt-impressao-3d/);
+- ventilação forte nas primeiras camadas.
+
+Roteiro completo em [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+<Callout tipo="perigo">
+  <p>Laquê e fixadores em spray são inflamáveis: nunca borrife com a mesa ou o bico quentes nem perto da impressora ligada. Aplique a cola sempre com a placa fria e fora da máquina, para não respingar nos eixos e na eletrônica. A mesa passa de 60 °C e, em ABS, de 100 °C.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: placas de impressão e uso de adesivos.
+- Prusa Knowledge Base: superfícies de impressão e separadores.
+- Anúncio do fixador no Mercado Livre (nota e avaliações).

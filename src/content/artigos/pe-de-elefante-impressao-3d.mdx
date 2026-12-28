@@ -1,0 +1,99 @@
+---
+title: "Pé de elefante na impressão 3D: por que a base alarga e como evitar"
+seoTitle: "Pé de elefante na impressão 3D: causa e solução"
+description: "Primeiras camadas mais largas que o resto da peça? Entenda o pé de elefante, o que causa (Z-offset, mesa quente, peso) e como corrigir no fatiador e na impressora."
+categoria: problemas
+subcategoria: "Primeira camada"
+palavraChave: "pé de elefante impressão 3d"
+palavrasSecundarias: ["elephant foot", "base da peça mais larga", "primeira camada larga", "compensação pé de elefante", "peça não encaixa base"]
+tags: ["pé de elefante", "primeira camada", "z-offset", "tolerância", "problemas"]
+imagem: "/img/capas/pe-de-elefante-impressao-3d.webp"
+imagemAlt: "Ilustração de peça impressa com a base mais larga que o corpo"
+tipo: diagnostico
+popular: 52
+respostaCurta: "Pé de elefante é quando as primeiras camadas ficam mais largas que o resto da peça, formando uma 'saia' na base. Acontece porque o bico está baixo demais na primeira camada, a mesa está quente demais ou o peso da peça amassa as camadas de baixo ainda moles. Corrija subindo um pouco o Z-offset, baixando a temperatura da mesa dentro da faixa do material e usando a compensação de pé de elefante do fatiador. Um chanfro pequeno na base do modelo também esconde o defeito."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Base <strong>mais larga</strong> que o corpo da peça."
+  - "Causas: <strong>bico baixo</strong>, mesa quente, peso."
+  - "Suba o <strong>Z-offset</strong> em passos pequenos."
+  - "Use a <strong>compensação</strong> do fatiador."
+  - "Chanfro de <strong>0,5 mm</strong> na base ajuda."
+faq:
+  - q: "Pé de elefante atrapalha?"
+    a: "Em peças decorativas, pouco. Em peças que encaixam, sim: a base mais larga impede o encaixe e muda a medida."
+  - q: "Onde fica a compensação no fatiador?"
+    a: "No Bambu Studio e OrcaSlicer, na aba de qualidade, como 'Elephant foot compensation'. No Cura, como 'Initial Layer Horizontal Expansion' com valor negativo. No PrusaSlicer, em 'Elephant foot compensation'."
+  - q: "Posso só lixar?"
+    a: "Pode, para poucas peças. Para produção ou encaixes precisos, corrija no fatiador."
+relacionados:
+  - primeira-camada-impressao-3d
+  - tolerancia-encaixe-impressao-3d
+  - nivelar-mesa-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+
+O **pé de elefante** é aquele "degrau" na base da peça: as primeiras camadas ficam mais largas que o resto. Em vaso decorativo passa despercebido; em peça de encaixe, impede a montagem.
+
+## Por que acontece
+
+| Causa | O que ocorre |
+|---|---|
+| Bico baixo demais na 1ª camada | O plástico é esmagado e espalha para os lados |
+| Mesa quente demais | As camadas de baixo ficam moles por mais tempo |
+| Peso da peça | Peças altas e pesadas amassam a base ainda mole |
+| Fluxo alto na 1ª camada | Sobra material que espalha |
+
+O bico propositalmente um pouco mais baixo na primeira camada ajuda a peça a grudar; o pé de elefante é o preço disso quando o ajuste passa do ponto.
+
+## Como corrigir
+
+### 1. Ajuste o Z-offset
+
+Suba o bico de **0,02 a 0,05 mm** por vez e imprima um teste. A primeira camada deve ficar achatada e unida, mas sem sobra nas bordas. Passo a passo em [nivelar a mesa](/problemas/nivelar-mesa-impressora-3d/).
+
+### 2. Baixe a temperatura da mesa
+
+Use o limite de baixo da faixa do material, desde que a peça continue grudando. Faixas em [temperatura do filamento](/calculadoras/temperatura-do-filamento/).
+
+### 3. Use a compensação do fatiador
+
+| Fatiador | Opção |
+|---|---|
+| Bambu Studio / OrcaSlicer | Elephant foot compensation (ex.: 0,1 a 0,2 mm) |
+| PrusaSlicer | Elephant foot compensation |
+| Cura | Initial Layer Horizontal Expansion (valor negativo) |
+
+A compensação encolhe só as primeiras camadas, deixando a base com a medida do projeto.
+
+### 4. Chanfro na base do modelo
+
+Se você modela a peça, faça um **chanfro de 0,5 mm** na borda inferior. O pé de elefante preenche o chanfro e a base fica reta. Aprenda o básico em [modelagem 3D para iniciantes](/primeiros-passos/modelagem-3d-para-iniciantes/).
+
+### 5. Mais ventilação nas camadas seguintes
+
+Em PLA, ligar o ventilador da peça a partir da 2ª ou 3ª camada ajuda as camadas de baixo a endurecerem.
+
+## Pé de elefante ou outro problema?
+
+| Aparência | Problema |
+|---|---|
+| Só a base mais larga | Pé de elefante |
+| Cantos da base levantados | [Warping](/problemas/warping-impressao-3d/) |
+| Linhas tortas no meio da peça | [Camadas deslocadas](/problemas/camadas-deslocadas-impressao-3d/) |
+| Base com buracos | Bico alto ou [subextrusão](/problemas/sub-extrusao-impressao-3d/) |
+
+## Para encaixes
+
+Se a peça precisa encaixar em outra, combine a compensação com a folga certa: veja [tolerância de encaixe](/primeiros-passos/tolerancia-encaixe-impressao-3d/).
+
+<Callout tipo="perigo">
+  <p>Para retirar ou lixar a peça, espere a mesa esfriar (ela passa de 60 °C). Ao lixar o degrau da base, use máscara se for lixa seca e não raspe com estilete em direção à mão.</p>
+</Callout>
+
+## Fontes
+
+- Prusa Knowledge Base: elephant foot.
+- Documentação do OrcaSlicer: elephant foot compensation.
+- Ultimaker (Cura): Initial Layer Horizontal Expansion.

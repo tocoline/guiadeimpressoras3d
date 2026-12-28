@@ -1,0 +1,96 @@
+---
+title: "STL, 3MF, OBJ e G-code: os arquivos da impressão 3D explicados"
+seoTitle: "STL, 3MF ou G-code? Arquivos de impressão 3D explicados"
+description: "O que é arquivo STL, 3MF, OBJ, STEP e G-code na impressão 3D, qual a diferença, qual usar, como abrir e como passar o arquivo para a impressora."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "arquivo stl"
+palavrasSecundarias: ["o que é stl", "stl ou 3mf", "o que é gcode", "como abrir arquivo stl", "arquivo para impressora 3d"]
+tags: ["stl", "3mf", "g-code", "obj", "step", "fatiador"]
+imagem: "/img/capas/arquivo-stl-3mf-gcode.webp"
+imagemAlt: "Ilustração de ícones de arquivo STL, 3MF e G-code"
+tipo: guia
+popular: 68
+respostaCurta: "STL é o formato mais comum de modelo 3D: guarda só a forma da peça em triângulos, sem cor nem unidade. 3MF é o formato mais moderno: guarda forma, cores, várias peças, configurações e até a placa pronta do fatiador. OBJ guarda forma e textura. STEP é o formato de CAD, preciso para editar. G-code (ou .gcode.3mf nas Bambu Lab) é o arquivo final que a impressora lê: as instruções de movimento geradas pelo fatiador. O caminho é sempre modelo (STL/3MF) → fatiador → G-code → impressora."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>STL:</strong> só a forma, o mais comum."
+  - "<strong>3MF:</strong> forma + cores + configurações."
+  - "<strong>STEP:</strong> CAD, bom para editar."
+  - "<strong>G-code:</strong> o que a impressora lê."
+  - "Modelo → <strong>fatiador</strong> → G-code."
+faq:
+  - q: "A impressora 3D lê arquivo STL?"
+    a: "Não diretamente. O STL precisa passar por um fatiador (Bambu Studio, OrcaSlicer, Cura, PrusaSlicer), que gera o G-code com as instruções para a impressora."
+  - q: "STL ou 3MF: qual baixar?"
+    a: "Se houver 3MF, prefira: ele pode trazer as cores, a orientação e as configurações que o autor usou. O STL funciona em qualquer fatiador."
+  - q: "Como abrir arquivo STL no celular ou PC?"
+    a: "No Windows, o Visualizador 3D abre STL. Qualquer fatiador gratuito também abre. No celular, os apps das fabricantes e alguns visualizadores gratuitos mostram o modelo."
+  - q: "Posso editar um STL?"
+    a: "Dá para fazer ajustes simples (escala, corte, furos) no fatiador ou no Tinkercad. Para mudanças precisas, o ideal é ter o arquivo original de CAD (STEP ou o projeto do programa)."
+relacionados:
+  - melhor-fatiador-impressao-3d
+  - modelos-3d-gratis-para-imprimir
+  - modelagem-3d-para-iniciantes
+---
+import Callout from '../../components/Callout.astro';
+
+Baixou um modelo e veio um **STL**, um **3MF** ou um **G-code**? Cada formato tem um papel. Entender isso evita o erro clássico de mandar o arquivo errado para a impressora.
+
+## O caminho do arquivo
+
+1. **Modelo 3D** (STL, 3MF, OBJ, STEP): a forma da peça.
+2. **Fatiador**: transforma o modelo em camadas e caminhos: [melhor fatiador](/primeiros-passos/melhor-fatiador-impressao-3d/).
+3. **G-code**: a lista de instruções (mover, aquecer, extrudar).
+4. **Impressora**: lê o G-code por cartão, pendrive, Wi-Fi ou nuvem.
+
+## Comparação dos formatos
+
+| Formato | Guarda | Uso principal | Abre em |
+|---|---|---|---|
+| STL | Só a forma (triângulos) | Baixar e compartilhar modelos | Qualquer fatiador |
+| 3MF | Forma, cores, várias peças, configurações | Projetos prontos para imprimir | Bambu Studio, OrcaSlicer, PrusaSlicer, Cura |
+| OBJ | Forma e textura/cor | Modelos de escaneamento e arte | Fatiadores e programas 3D |
+| STEP | Geometria exata de CAD | Editar com precisão | Fusion, FreeCAD, Onshape; alguns fatiadores |
+| G-code | Instruções da máquina | Enviar para a impressora | Impressora; visualizadores de G-code |
+
+## STL
+
+O formato mais antigo e mais comum. Descreve a superfície com triângulos. Não tem cor, não tem unidade (o fatiador assume milímetros) e não guarda configurações. Problema comum: STL com "buracos" na malha; os fatiadores costumam consertar sozinhos.
+
+## 3MF
+
+É o formato que os fatiadores modernos usam como projeto. Pode trazer:
+
+- várias peças e a posição de cada uma na mesa;
+- **cores** para impressão [multicolor](/comparativos/melhor-impressora-3d-multicolor/);
+- suportes pintados, alturas de camada e perfis de filamento.
+
+No MakerWorld e no Printables muitos modelos vêm em 3MF com a placa pronta: é abrir e imprimir. Veja onde baixar em [modelos 3D grátis](/primeiros-passos/modelos-3d-gratis-para-imprimir/).
+
+<Callout tipo="dica" titulo="Bambu Lab: .gcode.3mf">
+  <p>As impressoras Bambu Lab usam um 3MF que já contém o G-code fatiado (extensão .gcode.3mf). É esse arquivo que vai para o cartão ou é enviado pela rede.</p>
+</Callout>
+
+## STEP
+
+Formato de CAD com geometria exata (círculos são círculos, não polígonos). Ideal para quem quer **modificar** a peça com precisão. Alguns fatiadores abrem STEP diretamente. Para aprender a modelar: [modelagem 3D para iniciantes](/primeiros-passos/modelagem-3d-para-iniciantes/).
+
+## G-code
+
+É texto puro com comandos como "vá para X100 Y50", "aqueça o bico" e "extrude 2 mm". Cada G-code é feito **para uma impressora e um filamento específicos**.
+
+<Callout tipo="perigo">
+  <p>Nunca use um G-code feito para outra impressora ou baixado da internet sem fatiar de novo. Ele pode mandar temperaturas erradas, bater o bico na mesa ou mover além dos limites, danificando a máquina e deixando o bico quente funcionando sem controle de quem fatiou.</p>
+</Callout>
+
+## Escaneou um objeto?
+
+Escaneamentos costumam sair em OBJ ou STL com malha pesada. Simplifique antes de fatiar: [escanear objeto 3D](/primeiros-passos/escanear-objeto-3d/).
+
+## Fontes
+
+- 3MF Consortium: especificação do formato 3MF.
+- Bambu Lab Wiki: arquivos .gcode.3mf e envio para a impressora.
+- RepRap Wiki: G-code.

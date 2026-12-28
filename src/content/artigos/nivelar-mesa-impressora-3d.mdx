@@ -1,0 +1,123 @@
+---
+title: "Como nivelar a mesa da impressora 3D: manual, automático e Z-offset"
+seoTitle: "Como nivelar a mesa da impressora 3D (passo a passo)"
+description: "Como nivelar a mesa da impressora 3D: nivelamento manual com papel, nivelamento automático, Z-offset, malha da mesa e como saber se a primeira camada ficou certa."
+categoria: problemas
+subcategoria: "Primeira camada"
+palavraChave: "nivelar mesa impressora 3d"
+palavrasSecundarias: ["como nivelar impressora 3d", "nivelamento da mesa", "z offset", "nivelamento automático impressora 3d", "teste do papel impressora 3d"]
+tags: ["nivelamento", "mesa", "z-offset", "primeira camada", "calibração"]
+imagem: "/img/capas/nivelar-mesa-impressora-3d.webp"
+imagemAlt: "Ilustração de mesa de impressora 3D com nível de bolha"
+tipo: tutorial
+popular: 82
+respostaCurta: "Nivelar a mesa é deixar a distância entre bico e mesa igual em todos os pontos. No nivelamento manual, aqueça bico e mesa, leve o bico a cada canto e ajuste os parafusos até uma folha de papel passar com leve atrito. Nas impressoras com nivelamento automático, rode a calibração pelo menu ou app e ajuste só o Z-offset (a altura do bico na primeira camada). Depois, imprima um teste de primeira camada: linhas achatadas, sem buracos nem riscos, indicam acerto."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Mesa <strong>limpa e quente</strong> antes de nivelar."
+  - "Manual: <strong>papel</strong> com leve atrito nos 4 cantos e no centro."
+  - "Automático: rode a <strong>calibração</strong> e ajuste o <strong>Z-offset</strong>."
+  - "Confirme com um <strong>teste de primeira camada</strong>."
+  - "Repita se mover a impressora ou trocar a placa."
+faq:
+  - q: "Com que frequência nivelar a mesa?"
+    a: "Nas impressoras manuais, quando a primeira camada começar a falhar, depois de transportar a impressora ou trocar o bico. Nas automáticas, a maioria mede a mesa antes de cada impressão ou quando você pede."
+  - q: "O que é Z-offset?"
+    a: "É o ajuste fino da distância entre o bico e a mesa no início da impressão. Mesmo com nivelamento automático, um Z-offset errado deixa a primeira camada alta (não gruda) ou baixa (raspa e entope)."
+  - q: "Por que o teste do papel não funcionou?"
+    a: "O papel é só uma aproximação. Confirme sempre com um teste de primeira camada e ajuste o Z-offset em passos pequenos enquanto as linhas são impressas."
+  - q: "A Bambu Lab precisa nivelar a mesa?"
+    a: "As Bambu Lab fazem o nivelamento automático. O que você faz é manter a placa limpa, bem encaixada e, se preciso, rodar a calibração completa pelo menu."
+relacionados:
+  - primeira-camada-impressao-3d
+  - impressao-3d-soltando-da-mesa
+  - como-limpar-mesa-da-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quase todo problema de [primeira camada](/problemas/primeira-camada-impressao-3d/) começa no nivelamento: um canto alto não gruda, um canto baixo raspa e entope o bico. Nivelar bem é o passo mais importante para a peça sair inteira.
+
+<Callout tipo="perigo">
+  <p>O nivelamento é feito com bico e mesa quentes (o bico passa de 200 °C e a mesa de 60 °C). Mantenha os dedos longe do bico, não deixe crianças por perto e desligue a impressora antes de mexer em cabos ou parafusos por baixo da mesa.</p>
+</Callout>
+
+## Manual ou automático?
+
+| Tipo | Como funciona | Exemplos |
+|---|---|---|
+| Manual | Você gira os parafusos sob a mesa | Impressoras antigas e de entrada |
+| Assistido | A impressora mede e diz quanto girar cada parafuso | Alguns modelos Creality e Anycubic |
+| Automático com malha | Um sensor mede vários pontos e o software compensa | Bambu Lab, Ender-3 V3, Kobra, Neptune 4 |
+
+Mesmo nas automáticas, o **Z-offset** pode precisar de ajuste.
+
+## Antes de começar
+
+1. **Limpe a mesa:** gordura dos dedos atrapalha a aderência. Veja [como limpar a mesa](/manutencao/como-limpar-mesa-da-impressora-3d/).
+2. **Limpe o bico:** um fio de plástico na ponta engana a medição.
+3. **Aqueça** bico e mesa na temperatura que você usa. Metal dilata e a altura muda um pouco quando aquece.
+4. Confira se a **placa** está bem encaixada nos pinos e sem sujeira por baixo.
+
+## Nivelamento manual (teste do papel)
+
+1. Faça o *home* (Auto Home) e depois desative os motores pelo menu.
+2. Leve o bico até um canto, com a mão.
+3. Coloque uma folha de papel comum (sulfite) entre bico e mesa.
+4. Gire o parafuso daquele canto até o papel passar com **leve atrito**: o bico deve "arranhar" o papel, sem prender nem rasgar.
+5. Repita nos outros cantos e no centro.
+6. **Volte ao primeiro canto**: mexer em um parafuso altera os outros. Duas ou três voltas completas costumam bastar.
+
+## Nivelamento automático
+
+1. Rode a calibração pelo menu ou pelo app (o nome varia: *Auto Level*, *Bed Leveling*, *Calibration*).
+2. Espere a impressora medir os pontos da mesa.
+3. Salve a malha, se a impressora pedir.
+4. Imprima um teste de primeira camada e ajuste o **Z-offset** se precisar.
+
+Nas **Bambu Lab**, o nivelamento roda antes da impressão quando a opção está marcada no Bambu Studio e na calibração completa pelo menu.
+
+## Como ajustar o Z-offset
+
+| O que você vê | Bico está | Faça |
+|---|---|---|
+| Linhas redondas, separadas, que soltam | Alto | Desça o Z-offset (valor mais negativo) |
+| Linhas achatadas, unidas, lisas | Certo | Salve |
+| Superfície áspera, riscada, bico raspando | Baixo | Suba o Z-offset |
+| Material não sai e depois sai em bolha | Muito baixo | Suba bastante e limpe o bico |
+
+Ajuste em passos pequenos, de **0,02 a 0,05 mm**, enquanto a primeira camada é impressa (a maioria das impressoras permite o *babystep* durante a impressão).
+
+## Teste de primeira camada
+
+Imprima um quadrado fino ou o teste que vem no fatiador. Ele deve:
+
+- cobrir a área sem buracos;
+- ter linhas unidas, sem sulcos;
+- sair da mesa inteiro e firme, quando a mesa esfriar.
+
+Se o teste estiver bom num canto e ruim em outro, o problema é **nível**, não Z-offset.
+
+## Problemas comuns
+
+| Sintoma | Causa provável |
+|---|---|
+| Canto que nunca acerta | Mesa empenada, placa mal encaixada ou parafuso frouxo |
+| Nível muda toda impressão | Molas fracas; troque por espaçadores de silicone |
+| Automático e mesmo assim falha | Z-offset, sensor sujo ou placa errada no fatiador |
+| Peça solta no meio | Aderência: veja [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/) |
+
+Se a aderência ainda falhar com o nível certo, um fixador ajuda, principalmente em PETG e ABS: veja [cola na mesa da impressora 3D](/primeiros-passos/cola-na-mesa-impressora-3d/).
+
+<Produto id="i68" selo="Aderência" descricao="Adesivo fixador para mesa de impressão 3D, com centenas de avaliações. Aplique com a mesa fria e fora da impressora." />
+
+Placa gasta não segura a peça mesmo nivelada: veja [placa de impressão Bambu Lab](/manutencao/placa-de-impressao-bambu-lab/) e [peças de reposição](/primeiros-passos/pecas-de-reposicao-impressao-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: primeira camada e Live Adjust Z.
+- Bambu Lab Wiki: calibração e nivelamento automático.
+- Creality Wiki: nivelamento e Z-offset nas impressoras Ender.

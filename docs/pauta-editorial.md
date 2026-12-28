@@ -154,3 +154,8 @@ Próximas ideias U1: U1 ou Flashforge Creator 5 Pro, tampa superior vale a pena,
 - Sem anúncio de catálogo bom para tubo PTFE, kit de manutenção oficial e peças do AMS.
 
 Próximas ideias: manutenção da P1S, peças do AMS Lite, cortador de filamento, correias, ventoinhas.
+
+## Lote 12 (publicado)
+
+- melhor-impressora-3d-grande, nivelar-mesa-impressora-3d, sub-extrusao-impressao-3d, pe-de-elefante-impressao-3d, brim-raft-skirt-impressao-3d, como-colar-pecas-impressas-3d, arquivo-stl-3mf-gcode, cola-na-mesa-impressora-3d, impressao-resina-falhou, rosca-impressao-3d
+- Produtos: i65 Creality K2 Plus Combo, i66 Kobra 3 Max Combo, i67 Neptune 4 Max (só 2 avaliações), i68 fixador Printalot, i69 Super Bonder Power Flex Gel.

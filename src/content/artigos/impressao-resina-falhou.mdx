@@ -1,0 +1,102 @@
+---
+title: "Impressão de resina falhou: peça não gruda, solta ou fica na película"
+seoTitle: "Impressão de resina falhou? Causas e soluções"
+description: "Peça de resina não grudou na plataforma, ficou presa no FEP, rachou ou saiu com camadas separadas? Veja as causas mais comuns e como resolver cada uma."
+categoria: resina
+subcategoria: "Problemas"
+palavraChave: "impressão de resina falhou"
+palavrasSecundarias: ["resina não gruda na plataforma", "peça presa no fep", "impressão resina soltou", "resina camadas separadas", "falha impressora de resina"]
+tags: ["resina", "fep", "plataforma", "exposição", "problemas"]
+imagem: "/img/capas/impressao-resina-falhou.webp"
+imagemAlt: "Ilustração de impressora de resina com peça presa na película"
+tipo: diagnostico
+popular: 64
+respostaCurta: "As falhas mais comuns na resina são: peça que não gruda na plataforma (nivelamento, exposição das camadas de base curta ou plataforma lisa e suja), peça que fica presa na película FEP (suportes fracos, peça soltou no meio, exposição baixa), camadas separadas (resina fria, velocidade de subida alta) e rachaduras (cura em excesso ou peça maciça sem furos). Antes de imprimir de novo, retire os restos curados do tanque, senão a próxima peça falha e a tela pode ser danificada."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "1º: <strong>limpe o tanque</strong> de restos curados."
+  - "Não gruda: <strong>nível e exposição de base</strong>."
+  - "Presa no FEP: <strong>suportes e exposição</strong>."
+  - "Camadas separadas: <strong>resina fria</strong>, subida rápida."
+  - "Use <strong>luvas</strong> sempre."
+faq:
+  - q: "Por que a peça ficou presa no FEP?"
+    a: "A peça soltou da plataforma ou dos suportes no meio da impressão. As causas comuns são exposição baixa, suportes finos ou poucos, e peça grande demais com pouca área de base."
+  - q: "Como tirar resto curado do tanque?"
+    a: "Use uma espátula plástica com cuidado, ou rode a função de limpeza do tanque, que cura uma camada fina sobre toda a película para remover os pedaços. Nunca use espátula de metal na película."
+  - q: "Temperatura influencia?"
+    a: "Sim. Resina fria fica mais viscosa e falha mais. A maioria dos fabricantes recomenda imprimir em ambiente acima de 20 °C; siga a faixa da sua resina."
+relacionados:
+  - melhor-impressora-3d-de-resina
+  - tipos-de-resina-3d
+  - lavagem-e-cura-resina
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+<Callout tipo="perigo" titulo="Resina exige proteção">
+  <p>Resina não curada irrita a pele e pode causar alergia que se agrava com o tempo. Use sempre luvas nitrílicas e óculos, trabalhe em local ventilado, não use a pia da cozinha para lavar e descarte resíduos curados (deixe no sol até endurecer). Se cair na pele, lave com água e sabão; nos olhos, lave com água corrente e procure atendimento.</p>
+</Callout>
+
+Na impressão de **resina**, a falha aparece só no fim: você levanta a tampa e encontra a plataforma vazia, uma peça pela metade ou um pedaço grudado na película. Antes de tentar de novo, **limpe o tanque**: pedaços curados no fundo estragam a próxima impressão e podem pressionar a tela.
+
+## Diagnóstico rápido
+
+| O que você vê | Causa provável |
+|---|---|
+| Plataforma vazia, placa curada no fundo do tanque | Peça não grudou: nível, exposição de base, plataforma |
+| Peça pela metade presa na película | Suportes fracos, exposição baixa, sucção |
+| Camadas separadas (como folhas) | Resina fria, subida rápida, película frouxa |
+| Rachaduras dias depois | Cura em excesso, peça maciça |
+| Detalhes faltando | Exposição baixa ou película opaca |
+| Peça "gorda", sem detalhes | Exposição alta demais |
+
+## Peça não grudou na plataforma
+
+- **Nivelamento:** refaça conforme o manual (muitos modelos usam folha de papel com a plataforma solta).
+- **Exposição das camadas de base:** aumente um pouco o tempo das primeiras camadas.
+- **Plataforma lisa ou suja:** limpe com álcool isopropílico; algumas plataformas texturizadas seguram melhor.
+- **Resina fria:** aqueça o ambiente.
+
+## Peça presa no FEP
+
+1. Aumente o **número e a espessura dos suportes**, principalmente nas pontas.
+2. Incline a peça a cerca de 30° a 45° para reduzir a área de cada camada.
+3. Peças ocas precisam de **furos de drenagem** para evitar sucção.
+4. Confira o tempo de exposição com um teste de calibração da sua resina.
+
+## Camadas separadas
+
+- Resina abaixo da temperatura recomendada.
+- Velocidade de subida e descida alta demais.
+- Película **frouxa** ou gasta: troque.
+
+## Rachaduras e empenamento
+
+- Peças maciças acumulam tensão: deixe **ocas** com parede de 2 a 3 mm.
+- **Cura excessiva** na estação UV deixa a peça quebradiça. Veja [lavagem e cura](/resina/lavagem-e-cura-resina/).
+
+<Produto id="i26" selo="Lavar e curar" descricao="Estação de lavagem e cura Elegoo Mercury Plus V3." />
+
+## Resina velha ou errada
+
+Resina mal agitada separa pigmento; agite o frasco antes de usar. Resinas diferentes pedem tempos diferentes: veja [tipos de resina](/resina/tipos-de-resina-3d/) e [resina lavável em água](/resina/resina-lavavel-em-agua/).
+
+<Produto id="i24" selo="Resina standard" descricao="Resina Anycubic Standard 1 kg, cinza, boa para calibrar e imprimir miniaturas." />
+
+## Película (FEP) e tela
+
+- Película riscada ou opaca: troque.
+- Nunca raspe com metal.
+- Se a tela LCD tiver manchas ou pixels mortos, as peças saem com falhas no mesmo ponto.
+
+Escolhendo impressora? Veja [melhor impressora 3D de resina](/comparativos/melhor-impressora-3d-de-resina/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Elegoo e Anycubic: guias de solução de problemas de impressoras de resina.
+- Formlabs: segurança no manuseio de resinas.
+- Fichas de segurança (FDS) de resinas fotopolimerizáveis.

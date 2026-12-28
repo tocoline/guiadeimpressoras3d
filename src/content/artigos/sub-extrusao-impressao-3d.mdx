@@ -1,0 +1,116 @@
+---
+title: "Subextrusão na impressão 3D: causas e como resolver"
+seoTitle: "Subextrusão na impressão 3D: causas e soluções"
+description: "Peça com falhas, buracos e camadas finas? Veja as causas da subextrusão (filamento úmido, bico entupido, temperatura, velocidade, extrusora) e como resolver."
+categoria: problemas
+subcategoria: "Extrusão"
+palavraChave: "subextrusão impressão 3d"
+palavrasSecundarias: ["sub extrusão", "impressora 3d falhando", "falta de material impressão 3d", "camadas com buracos", "extrusora pulando"]
+tags: ["subextrusão", "extrusora", "bico entupido", "fluxo", "problemas"]
+imagem: "/img/capas/sub-extrusao-impressao-3d.webp"
+imagemAlt: "Ilustração de peça impressa com falhas entre as linhas"
+tipo: diagnostico
+popular: 70
+respostaCurta: "Subextrusão é quando sai menos plástico do que o necessário: a peça fica com buracos, linhas finas, paredes fracas e topo falhado. As causas mais comuns são filamento úmido, bico parcialmente entupido, temperatura baixa demais para a velocidade, tensão ou sujeira na extrusora, carretel travando e diâmetro ou fluxo errados no fatiador. Comece pelo mais simples: seque o filamento, limpe o bico, reduza a velocidade e confira se o carretel gira livre."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Sinais: <strong>buracos, linhas finas, topo falhado</strong>."
+  - "1º: <strong>filamento úmido</strong> e carretel travando."
+  - "2º: <strong>bico entupido</strong> ou gasto."
+  - "3º: <strong>velocidade alta</strong> para a temperatura."
+  - "Por último: <strong>fluxo e extrusora</strong>."
+faq:
+  - q: "Como saber se é subextrusão?"
+    a: "Linhas que não se encostam, buracos nas paredes e no topo, camadas que parecem esponjosas e peças fracas que quebram entre as camadas."
+  - q: "Aumentar o fluxo resolve?"
+    a: "Só se o fluxo estiver realmente errado. Se a causa for bico entupido ou filamento úmido, aumentar o fluxo esconde o problema e pode piorar."
+  - q: "A extrusora fazendo clique é subextrusão?"
+    a: "O estalo indica que a engrenagem está patinando porque o filamento não consegue passar: bico entupido, temperatura baixa ou velocidade alta demais."
+relacionados:
+  - bico-entupido-impressora-3d
+  - como-secar-filamento
+  - calibrar-filamento-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+**Subextrusão** é sair menos plástico do que o fatiador calculou. A peça fica com aspecto "esponjoso", paredes fracas e topo cheio de buracos. A boa notícia: quase sempre a causa é simples.
+
+## Como reconhecer
+
+| Sinal | Onde aparece |
+|---|---|
+| Linhas finas que não se tocam | Paredes e preenchimento |
+| Buracos no topo | Última camada |
+| Falhas aleatórias | Ao longo da peça |
+| Estalos na extrusora | Durante a impressão |
+| Peça quebra fácil entre camadas | Peças funcionais |
+
+O oposto, excesso de material, causa bolhas e cantos inchados; não confunda.
+
+## Causas em ordem de probabilidade
+
+### 1. Filamento úmido
+
+Filamento que absorveu umidade estala, solta fumaça de vapor e sai irregular. PETG, TPU e nylon são os mais sensíveis. Seque em secador ou forno adequado: [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Secador" descricao="Secador de filamento Sunlu S2, aquece até 70 °C." />
+
+### 2. Carretel travando
+
+Se o carretel não gira solto, a extrusora puxa com força e patina. Confira:
+
+- carretel enroscado (fio cruzado);
+- suporte com atrito;
+- tubo PTFE dobrado ou longo demais.
+
+### 3. Bico entupido ou gasto
+
+Entupimento parcial deixa passar pouco material. Bicos de latão gastam rápido com filamentos abrasivos (fibra de carbono, brilha no escuro). Veja [bico entupido](/problemas/bico-entupido-impressora-3d/) e [como trocar o bico](/manutencao/como-trocar-bico-impressora-3d/).
+
+<Produto id="i33" selo="Desentupir" descricao="Kit de agulhas para limpar o bico." />
+
+### 4. Temperatura baixa para a velocidade
+
+Quanto mais rápido, mais calor o hotend precisa fornecer. Se a temperatura está no limite de baixo da faixa e a velocidade alta, o plástico não derrete a tempo. Suba a temperatura dentro da faixa do fabricante ou reduza a velocidade. Faixas por material em [temperatura do filamento](/calculadoras/temperatura-do-filamento/), e limites de velocidade em [velocidade de impressão](/primeiros-passos/velocidade-de-impressao-3d/).
+
+<Callout tipo="dica" titulo="Fluxo volumétrico máximo">
+  <p>Os fatiadores modernos limitam o volume de plástico por segundo. Se o limite estiver alto demais para o seu filamento, aparece subextrusão nas partes rápidas. No Bambu Studio e no OrcaSlicer há um teste de fluxo volumétrico máximo.</p>
+</Callout>
+
+### 5. Extrusora suja ou com pouca pressão
+
+Pó de filamento acumula nas engrenagens e faz patinar. Limpe com escova. Em extrusoras com mola de ajuste, pressão baixa patina; alta demais amassa o filamento.
+
+### 6. Configuração errada no fatiador
+
+- **Diâmetro do filamento:** 1,75 mm na maioria das impressoras ([1,75 ou 2,85](/filamentos/filamento-1-75-ou-2-85/)).
+- **Fluxo (flow ratio):** calibre com o teste do fatiador: [calibrar filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+- **Diâmetro do bico:** se você trocou para 0,6 mm e o perfil ainda diz 0,4 mm (ou o contrário).
+- **Retração exagerada:** puxa demais e falta material no reinício: [retração](/problemas/retracao-impressao-3d/).
+
+### 7. Problemas mecânicos
+
+Tubo PTFE solto dentro do hotend, ventilador do dissipador parado (causa *heat creep*) ou termistor com leitura errada. Esses pedem manutenção: [manutenção da impressora 3D](/manutencao/manutencao-impressora-3d/).
+
+## Roteiro rápido
+
+1. Seque o filamento e confira se o carretel gira solto.
+2. Faça uma limpeza do bico (puxada a frio ou agulha).
+3. Reduza a velocidade em 30% e imprima um teste.
+4. Se melhorou, ajuste temperatura ou fluxo volumétrico.
+5. Se não, limpe a extrusora e confira o perfil.
+6. Persistiu? Troque o bico.
+
+<Callout tipo="perigo">
+  <p>Para limpar ou trocar o bico, ele precisa estar quente em alguns procedimentos (acima de 200 °C). Use pinça, siga o manual da sua impressora e não toque no bloco aquecedor. Desligue da tomada antes de desmontar a extrusora.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: subextrusão e entupimentos.
+- Simplify3D: guia de qualidade de impressão (under-extrusion).
+- Bambu Lab Wiki: calibração de fluxo volumétrico máximo.

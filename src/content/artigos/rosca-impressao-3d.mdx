@@ -1,0 +1,98 @@
+---
+title: "Rosca na impressão 3D: imprimir rosca, usar insertos ou parafusar direto"
+seoTitle: "Rosca na impressão 3D: rosca impressa, macho ou inserto"
+description: "Como fazer rosca em peça impressa em 3D: rosca impressa, abrir com macho, parafuso autoatarraxante e insertos de latão a quente. Qual é mais forte e como projetar."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "rosca impressão 3d"
+palavrasSecundarias: ["imprimir rosca 3d", "inserto de latão impressão 3d", "heat set insert", "parafuso em peça impressa 3d", "rosca m3 impressão 3d"]
+tags: ["rosca", "inserto", "parafuso", "projeto", "peças funcionais"]
+imagem: "/img/capas/rosca-impressao-3d.webp"
+imagemAlt: "Ilustração de parafuso e inserto de latão em peça impressa"
+tipo: guia
+popular: 55
+respostaCurta: "Há quatro jeitos de ter rosca em peça impressa: imprimir a rosca (funciona bem a partir de M8 e em tampas), imprimir o furo e abrir com macho, parafusar direto com parafuso autoatarraxante em furo um pouco menor, e instalar inserto de latão com ferro de solda (o mais forte e o que aguenta montar e desmontar muitas vezes). Para M3 e M4 em peças que serão desmontadas, use inserto; para fixar uma vez, parafuso autoatarraxante resolve."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Rosca impressa:</strong> boa a partir de M8."
+  - "<strong>Macho:</strong> abre rosca em furo impresso."
+  - "<strong>Autoatarraxante:</strong> simples, para fixar uma vez."
+  - "<strong>Inserto de latão:</strong> o mais forte."
+  - "Paredes <strong>grossas</strong> ao redor do furo."
+faq:
+  - q: "Dá para imprimir rosca M3?"
+    a: "Dá, mas fica frágil e imprecisa, porque o passo é muito pequeno para camadas de 0,2 mm. Para M3, prefira inserto de latão ou parafuso autoatarraxante."
+  - q: "O que é inserto de latão?"
+    a: "É uma bucha de latão com rosca interna e serrilhado externo. Você aquece com ferro de solda e ela afunda no furo, derretendo o plástico ao redor, que prende a bucha ao esfriar."
+  - q: "Qual filamento aguenta melhor rosca?"
+    a: "PETG e nylon aguentam melhor aperto repetido que PLA, que é mais quebradiço. Para peças sob calor, ABS, ASA ou PETG."
+relacionados:
+  - tolerancia-encaixe-impressao-3d
+  - modelagem-3d-para-iniciantes
+  - filamento-mais-resistente
+---
+import Callout from '../../components/Callout.astro';
+
+Peças funcionais quase sempre precisam de **parafuso**. Plástico impresso não segura rosca como metal, então vale escolher o método certo para cada caso.
+
+## Os quatro métodos
+
+| Método | Força | Desmonta muitas vezes? | Dificuldade |
+|---|---|---|---|
+| Rosca impressa | Média (boa em roscas grandes) | Sim, com cuidado | Baixa |
+| Furo + macho | Média | Pouco | Média |
+| Parafuso autoatarraxante | Média | Pouco | Baixa |
+| Inserto de latão a quente | Alta | Sim | Média |
+
+## 1. Rosca impressa
+
+Funciona bem em **roscas grandes**: tampas de pote, M8 para cima, roscas de garrafa. Em roscas pequenas o passo é menor que a precisão das camadas.
+
+Dicas:
+
+- Imprima com o eixo da rosca **na vertical** (de pé).
+- Camadas finas (0,12 a 0,16 mm) melhoram o perfil.
+- Deixe folga de 0,2 a 0,4 mm no diâmetro: veja [tolerância de encaixe](/primeiros-passos/tolerancia-encaixe-impressao-3d/).
+- Fusion, Onshape e FreeCAD geram rosca com um clique; o Tinkercad tem formas prontas. Básico em [modelagem 3D](/primeiros-passos/modelagem-3d-para-iniciantes/).
+
+## 2. Furo impresso + macho
+
+Imprima o furo no diâmetro de broca para a rosca (por exemplo, cerca de 2,5 mm para M3) e passe um **macho de rosca** devagar, com um pouco de óleo ou água. Fica mais preciso que a rosca impressa pequena.
+
+## 3. Parafuso autoatarraxante
+
+O mais simples: furo um pouco menor que o parafuso e o próprio parafuso abre caminho. Ótimo para fixar **uma vez**. Desmontar muitas vezes gasta o plástico e o furo espana.
+
+## 4. Inserto de latão (heat-set insert)
+
+A solução profissional: a bucha de latão fica presa no plástico e o parafuso trabalha em metal.
+
+1. Projete o furo com o diâmetro indicado pelo fabricante do inserto.
+2. Encaixe o inserto na boca do furo.
+3. Com ferro de solda (de preferência com ponta própria para insertos), aqueça e empurre **devagar e reto**, sem forçar.
+4. Pare quando ficar no nível da superfície e deixe esfriar sem mexer.
+
+<Callout tipo="perigo">
+  <p>O ferro de solda passa de 200 °C e o inserto fica quente por um tempo depois de instalado. Use suporte para o ferro, não segure o inserto com os dedos e trabalhe em local ventilado: o plástico derretido solta fumaça. Desligue o ferro ao terminar e mantenha crianças longe.</p>
+</Callout>
+
+## Projete o furo para aguentar
+
+- **Paredes:** pelo menos 3 a 4 perímetros ao redor do furo, ou aumente as paredes só ali.
+- **Preenchimento:** furos em área de preenchimento baixo espanam; aumente localmente. Veja [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+- **Orientação:** furo vertical fica mais redondo; furo horizontal pode precisar de topo em gota para não ceder.
+- **Material:** PETG e nylon aguentam aperto repetido melhor que PLA: [filamento mais resistente](/filamentos/filamento-mais-resistente/).
+
+## Qual escolher
+
+- **Tampa, rosca grande:** rosca impressa.
+- **Fixar uma vez:** autoatarraxante.
+- **Monta e desmonta (gabinetes, suportes, robótica):** inserto de latão.
+- **Peça de carro ou sob vibração:** inserto e trava-rosca: veja [peças para carro](/filamentos/pecas-para-carro-impressao-3d/).
+
+## Fontes
+
+- Prusa Knowledge Base: heat-set inserts e projeto de peças.
+- CNC Kitchen: testes de força de roscas impressas, autoatarraxantes e insertos.
+- Fabricantes de insertos (tabelas de diâmetro de furo).

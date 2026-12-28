@@ -1,0 +1,110 @@
+---
+title: "Brim, raft ou skirt? Quando usar cada um na impressão 3D"
+seoTitle: "Brim, raft ou skirt: quando usar na impressão 3D"
+description: "Diferença entre brim, raft e skirt na impressão 3D, quando usar cada um para evitar warping e peças soltando, configurações e como remover sem estragar a peça."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "brim raft skirt"
+palavrasSecundarias: ["o que é brim impressão 3d", "raft impressão 3d", "skirt impressão 3d", "borda impressão 3d", "mouse ears impressão 3d"]
+tags: ["brim", "raft", "skirt", "aderência", "fatiador", "warping"]
+imagem: "/img/capas/brim-raft-skirt-impressao-3d.webp"
+imagemAlt: "Ilustração de peça com borda (brim) ao redor da base"
+tipo: guia
+popular: 60
+respostaCurta: "Skirt é uma linha separada ao redor da peça que só prepara o bico (escorva) e mostra se o nível está bom. Brim é uma borda grudada na base da peça que aumenta a área de contato e evita que cantos levantem; use em peças altas e finas, bases pequenas e ABS/ASA. Raft é uma plataforma inteira por baixo da peça; hoje é pouco necessário em impressoras com mesa boa, mas ajuda em mesas irregulares e em algumas resinas e materiais difíceis."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Skirt:</strong> linha ao redor, só para escorvar."
+  - "<strong>Brim:</strong> borda grudada, contra warping."
+  - "<strong>Raft:</strong> plataforma por baixo, casos raros."
+  - "Brim para <strong>peças altas, finas e ABS</strong>."
+  - "Remova com a peça <strong>fria</strong>."
+faq:
+  - q: "Qual a diferença entre brim e skirt?"
+    a: "O skirt fica afastado da peça e não a segura; serve para preparar o bico. O brim encosta na peça e aumenta a base, ajudando a segurar na mesa."
+  - q: "Quando usar raft?"
+    a: "Quando a mesa é irregular, a base da peça é muito pequena e irregular, ou com materiais muito propensos a empenar sem câmara fechada. Na maioria dos casos, brim resolve com menos material."
+  - q: "O que é brim em orelhinhas (mouse ears)?"
+    a: "São discos de brim só nos cantos da peça. Seguram os pontos que mais empenam e deixam menos marca para limpar."
+relacionados:
+  - warping-impressao-3d
+  - impressao-3d-soltando-da-mesa
+  - suporte-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+
+**Skirt, brim e raft** são três opções do fatiador para a base da peça. Parecem parecidas, mas servem para coisas diferentes.
+
+## Comparação rápida
+
+| Opção | O que é | Para quê | Gasta material |
+|---|---|---|---|
+| Skirt (saia) | Linhas separadas ao redor | Escorvar o bico, conferir nível | Muito pouco |
+| Brim (borda) | Borda colada na base | Evitar warping e peça soltando | Pouco |
+| Raft (jangada) | Plataforma inteira por baixo | Mesa irregular, bases difíceis | Mais |
+
+## Skirt
+
+O skirt imprime uma ou mais voltas **afastadas** da peça antes de começar. Serve para:
+
+- empurrar o plástico até o bico ficar cheio (escorva);
+- ver se a primeira camada está boa antes da peça começar.
+
+Muitas impressoras modernas fazem uma linha de purga na frente da mesa, então o skirt é opcional.
+
+## Brim
+
+O brim é uma borda de várias linhas **coladas** na base da peça, como a aba de um chapéu. Ele aumenta a área de contato com a mesa.
+
+Use brim quando:
+
+- a peça é **alta e fina** (pode tombar);
+- a base é **pequena** em relação à altura;
+- tem **cantos vivos** em ABS, ASA, nylon ou PC (empenam);
+- a peça já soltou antes: [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+### Configurações comuns
+
+| Ajuste | Valor típico |
+|---|---|
+| Largura do brim | 3 a 8 mm |
+| Distância da peça | 0 mm (encostado) ou 0,1 mm para soltar fácil |
+| Tipo | Borda externa ou "orelhinhas" só nos cantos |
+
+No Bambu Studio e no OrcaSlicer existe o modo **Auto**, que decide sozinho onde colocar brim, e a ferramenta de **brim ears** para clicar nos cantos.
+
+## Raft
+
+O raft cria uma base de várias camadas e imprime a peça por cima, separada por uma pequena folga. Era comum quando as mesas eram tortas. Hoje, com nivelamento automático e placas PEI, quase não é necessário.
+
+Ainda faz sentido em:
+
+- mesas irregulares sem compensação;
+- peças com base minúscula e irregular;
+- alguns materiais difíceis sem câmara fechada.
+
+A desvantagem: a face de baixo fica áspera, gasta mais material e tempo.
+
+## Brim resolve warping?
+
+Ajuda muito, mas não sozinho. Combine com mesa limpa, temperatura certa e, para ABS/ASA, câmara fechada. Guia completo em [warping](/problemas/warping-impressao-3d/).
+
+## Como remover
+
+1. Espere a peça e a mesa **esfriarem**.
+2. Dobre o brim para cima com os dedos; ele costuma soltar em tiras.
+3. Acabe com estilete ou rebarbador, sempre cortando **para longe da mão**.
+4. Uma lixa fina deixa a borda lisa: [como lixar](/primeiros-passos/como-lixar-peca-impressa-3d/).
+
+<Callout tipo="perigo">
+  <p>Estilete e rebarbador cortam fácil em plástico e em dedo. Apoie a peça na bancada, corte sempre para longe do corpo e mantenha crianças longe. Não tente arrancar brim de peça ainda quente na mesa (acima de 60 °C).</p>
+</Callout>
+
+Também vale conhecer [suportes](/primeiros-passos/suporte-impressao-3d/), que resolvem partes no ar, não a base.
+
+## Fontes
+
+- Prusa Knowledge Base: skirt, brim e raft.
+- Documentação do OrcaSlicer e do Bambu Studio: brim automático e brim ears.
+- Ultimaker (Cura): build plate adhesion.
