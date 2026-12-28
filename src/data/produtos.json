@@ -900,5 +900,37 @@
   "modelo": "PLA+ HS",
   "tituloML": "Filamento Esun Pla+ Hs Light Brown 1.75mm 1kg Light Brown",
   "material": "PLA+"
+ },
+ {
+  "id": "i53",
+  "cat": "filamento-petg",
+  "titulo": "Filamento PETG-CF (fibra de carbono) Sunlu 1 kg · 1,75 mm",
+  "marca": "Sunlu",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_905878-MLA104646954269_012026-O.webp",
+  "link": "https://meli.la/2sUXETS",
+  "url": "https://www.mercadolivre.com.br/p/MLB64209704",
+  "nota": 4.9,
+  "avaliacoes": 18,
+  "preco": 168,
+  "conferido": "2026-12-28",
+  "modelo": "PETG-CF",
+  "tituloML": "Filamento Petg Cf Fibra Carbono Sunlu 1.75mm 1kg Reforçado Preto",
+  "material": "PETG-CF"
+ },
+ {
+  "id": "i54",
+  "cat": "filamento-tpu",
+  "titulo": "Filamento TPU 85A Bambu Lab 1 kg · 1,75 mm",
+  "marca": "Bambu Lab",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_770407-MLA89099926704_082025-O.webp",
+  "link": "https://meli.la/1nWyFjk",
+  "url": "https://www.mercadolivre.com.br/p/MLB53440045",
+  "nota": 5.0,
+  "avaliacoes": 5,
+  "preco": 430.89,
+  "conferido": "2026-12-28",
+  "modelo": "TPU 85A",
+  "tituloML": "Filamento 3d Bambu Lab Tpu 85a 1kg Carretel Diversas Cores Cor Ciano Claro",
+  "material": "TPU"
  }
 ]

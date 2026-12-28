@@ -1,0 +1,95 @@
+---
+title: "Qual filamento comprar primeiro? Guia rápido para iniciantes"
+seoTitle: "Qual filamento comprar primeiro? Guia para iniciantes"
+description: "Qual filamento comprar para começar na impressão 3D? PLA primeiro, quantos rolos, cores, quando partir para PETG e TPU, o que evitar no começo e quanto gastar."
+categoria: filamentos
+subcategoria: "Básico"
+palavraChave: "qual filamento comprar"
+palavrasSecundarias: ["primeiro filamento", "filamento para iniciante", "melhor filamento para começar", "qual filamento usar", "comprar filamento impressora 3d"]
+tags: ["iniciante", "pla", "petg", "compra", "filamento", "guia"]
+imagem: "/img/capas/qual-filamento-comprar.webp"
+imagemAlt: "Ilustração de um carrinho de compras com rolos de filamento"
+tipo: guia
+popular: 76
+respostaCurta: "Comece com PLA de 1,75 mm de uma marca bem avaliada: é o mais fácil, barato, imprime em qualquer impressora e serve para a maioria das peças. Compre 2 ou 3 rolos em cores neutras (branco, preto, cinza) e uma cor que goste. Depois de dominar o PLA, parta para PETG (peças funcionais, mais tolerante ao calor) e TPU (flexível). Deixe ABS, ASA, nylon, policarbonato e filamentos com fibra para quando tiver impressora fechada e experiência. Um secador de filamento é o melhor segundo acessório."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Comece com <strong>PLA 1,75 mm</strong>."
+  - "<strong>2 ou 3 rolos</strong> em cores neutras."
+  - "Depois: <strong>PETG</strong> e <strong>TPU</strong>."
+  - "Deixe <strong>ABS, ASA, nylon, PC</strong> para depois."
+  - "Segundo acessório: <strong>secador</strong>."
+faq:
+  - q: "Qual o melhor filamento para iniciante?"
+    a: "PLA. É o mais fácil de imprimir, tem pouco cheiro, não precisa de impressora fechada e é barato."
+  - q: "Quantos rolos comprar no começo?"
+    a: "Dois ou três rolos de 1 kg de PLA bastam para as primeiras semanas: um de cor neutra para testes e peças úteis e um ou dois de cores que você gosta."
+  - q: "Quando comprar PETG?"
+    a: "Quando precisar de peças funcionais mais tenazes ou que fiquem em locais mais quentes que o PLA aguenta, como ao ar livre sem sol forte."
+  - q: "Preciso de filamento da marca da impressora?"
+    a: "Não. Qualquer filamento de 1,75 mm de boa qualidade funciona. O da própria marca só traz perfis prontos e reconhecimento automático em alguns sistemas."
+relacionados:
+  - tipos-de-filamento
+  - melhor-marca-de-filamento
+  - como-comecar-na-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { FILAMENTOS } from '../../data/filamentos';
+
+export const f = Object.fromEntries(FILAMENTOS.map((x) => [x.slug, x]));
+
+Comprou a impressora e está na dúvida sobre o filamento? Este é o roteiro mais simples para não gastar à toa nem se frustrar nas primeiras impressões.
+
+## O roteiro
+
+| Etapa | Filamento | Dificuldade | Por quê |
+|---|---|---|---|
+| 1 | {f.pla.nome} | {f.pla.dificuldade} | Fácil, barato, serve para quase tudo |
+| 2 | {f.petg.nome} | {f.petg.dificuldade} | Peças funcionais, mais tenaz |
+| 3 | {f.tpu.nome} | {f.tpu.dificuldade} | Peças flexíveis |
+| 4 | {f.asa.nome} / {f.abs.nome} | {f.abs.dificuldade} | Calor e sol (impressora fechada) |
+| 5 | {f.nylon.nome}, {f.pc.nome} | {f.pc.dificuldade} | Peças técnicas, para quem tem experiência |
+
+Tabela completa com temperaturas em [tipos de filamento](/filamentos/tipos-de-filamento/) e [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## O primeiro pedido
+
+- **2 ou 3 rolos de PLA 1,75 mm** de marca bem avaliada: [melhor marca de filamento](/comparativos/melhor-marca-de-filamento/).
+- **Cores neutras** (branco, preto, cinza) para peças úteis e testes.
+- **Uma cor que você ama**, para motivar.
+- Confira o **diâmetro**: [1,75 ou 2,85 mm](/filamentos/filamento-1-75-ou-2-85/).
+
+<Produto id="i16" selo="Mais barato" descricao="PLA Masterprint: um dos mais baratos com milhares de avaliações." />
+
+<Produto id="i34" selo="Para impressoras rápidas" descricao="PLA High Speed Voolt3D: dezenas de milhares de avaliações na linha." />
+
+<Produto id="i15" selo="Para Bambu Lab" descricao="PLA Lite Bambu Lab: perfis prontos e reconhecimento no AMS." />
+
+## O que evitar no começo
+
+- **ABS e ASA** sem impressora fechada.
+- **Nylon e policarbonato**: difíceis e caros.
+- **Filamentos com fibra, metal ou que brilham no escuro**: gastam bico de latão.
+- **Silk** para peças funcionais: é mais fraco entre camadas.
+- **Rolos muito baratos sem avaliações**.
+
+## Segundo acessório: secador
+
+No clima úmido do Brasil, um **secador de filamento** evita a maior parte dos problemas com PETG e TPU: [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Secador" descricao="Secador Sunlu S2: seca e alimenta a impressora." />
+
+<Callout tipo="dica" titulo="Depois do PLA">
+  <p>Quer variar o visual sem dificuldade? Experimente <a href="/filamentos/pla-matte-fosco/">PLA Matte</a>, <a href="/filamentos/pla-silk/">PLA Silk</a> e <a href="/filamentos/filamento-madeira/">PLA de madeira</a>: imprimem quase como o PLA comum.</p>
+</Callout>
+
+Quanto custa cada peça? Veja [quanto custa imprimir em 3D](/custos-e-renda/quanto-custa-imprimir-em-3d/) e [quantos metros tem um rolo](/filamentos/quantos-metros-tem-um-rolo-de-filamento/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Tabela de filamentos do site (Prusa, Bambu Lab e fichas técnicas).
+- Anúncios do Mercado Livre (nota, avaliações e preço).

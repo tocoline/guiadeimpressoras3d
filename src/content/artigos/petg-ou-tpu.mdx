@@ -1,0 +1,88 @@
+---
+title: "PETG ou TPU: rígido-resistente ou flexível?"
+seoTitle: "PETG ou TPU: diferenças e qual usar em cada peça"
+description: "PETG ou TPU? O PETG é rígido, tenaz e aguenta mais calor; o TPU é flexível como borracha. Temperatura, facilidade e usos de cada um comparados."
+categoria: filamentos
+subcategoria: "Comparativos"
+palavraChave: "petg ou tpu"
+palavrasSecundarias: ["tpu ou petg", "diferença petg e tpu", "filamento flexível ou petg", "petg é flexível", "tpu para que serve"]
+tags: ["petg", "tpu", "flexível", "comparativo", "filamento"]
+imagem: "/img/capas/petg-ou-tpu.webp"
+imagemAlt: "Ilustração de uma peça rígida e uma peça flexível lado a lado"
+tipo: comparativo
+popular: 58
+respostaCurta: "São materiais para coisas diferentes. O PETG é rígido, tenaz (dobra um pouco antes de quebrar) e aguenta mais calor que o PLA: serve para suportes, peças funcionais e uso externo sem sol forte. O TPU é flexível como borracha: serve para capinhas, pés de móveis, vedações, pneus e peças que precisam amortecer. O PETG imprime mais rápido e com menos cuidados; o TPU pede velocidade baixa, pouca retração e filamento bem seco."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PETG:</strong> rígido e tenaz."
+  - "<strong>TPU:</strong> flexível como borracha."
+  - "PETG aguenta <strong>mais calor</strong>."
+  - "TPU imprime <strong>mais devagar</strong>."
+  - "Escolha pela <strong>função da peça</strong>."
+faq:
+  - q: "PETG é flexível?"
+    a: "É mais flexível que o PLA (dobra um pouco antes de quebrar), mas continua sendo um material rígido. Para peças que dobram de verdade, use TPU."
+  - q: "TPU é resistente?"
+    a: "É muito resistente a impacto e a desgaste, e quase não quebra, mas não serve para peças que precisam ser rígidas."
+  - q: "Qual é mais fácil de imprimir?"
+    a: "O PETG. O TPU exige velocidade baixa, pouca retração, filamento seco e, de preferência, extrusora direta."
+relacionados:
+  - pla-ou-petg
+  - tpu-85a-ou-95a
+  - como-imprimir-tpu
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const petg = filamento('petg');
+export const tpu = filamento('tpu');
+
+**PETG** e **TPU** aparecem juntos nas listas de "filamentos resistentes", mas resolvem problemas opostos: um é **rígido e tenaz**, o outro é **flexível como borracha**. A escolha vem da **função da peça**.
+
+## Comparação
+
+| Item | {petg.nome} | {tpu.nome} |
+|---|---|---|
+| Comportamento | Rígido, tenaz | Flexível, elástico |
+| Bico | {fmtFaixa(petg.bico)} | {fmtFaixa(tpu.bico)} |
+| Mesa | {fmtFaixa(petg.mesa)} | {fmtFaixa(tpu.mesa)} |
+| Secagem | {fmtFaixa(petg.secagem)}, {fmtFaixa(petg.horas, ' h')} | {fmtFaixa(tpu.secagem)}, {fmtFaixa(tpu.horas, ' h')} |
+| Velocidade | Normal | Baixa |
+| Dificuldade | {petg.dificuldade} | {tpu.dificuldade} |
+| Usos | {petg.uso} | {tpu.uso} |
+
+## Qual usar em cada peça
+
+| Peça | Material |
+|---|---|
+| Suporte de parede, prateleira leve | PETG |
+| Capinha de celular | TPU |
+| Pé de móvel, batente | TPU |
+| Organizador, caixa | PETG (ou PLA) |
+| Vedação, junta | TPU |
+| Peça externa sem sol forte | PETG |
+| Pneu de brinquedo | TPU |
+| Presilha que abre e fecha | PETG |
+
+## Os dois juntos
+
+Com impressora multicolor (ou pausa por camada), dá para combinar: corpo rígido em PETG com **detalhes antiderrapantes** em TPU. Lembre que o TPU geralmente não deve passar pelo sistema multicolor: confira o manual.
+
+<Produto id="i19" selo="PETG" descricao="PETG Masterprint: dezenas de milhares de avaliações e preço baixo." />
+
+<Produto id="i20" selo="TPU 95A" descricao="TPU 95A Elegoo: o flexível mais fácil de imprimir." />
+
+Guias: [como imprimir TPU](/filamentos/como-imprimir-tpu/), [TPU 85A ou 95A](/filamentos/tpu-85a-ou-95a/) e [PLA ou PETG](/filamentos/pla-ou-petg/).
+
+<Callout tipo="perigo">
+  <p>Nem PETG nem TPU devem ser usados em peças de segurança, vedações de gás ou contato prolongado com alimentos. Bico e mesa quentes durante a impressão: não encoste.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Tabela de filamentos do site (Prusa, Bambu Lab e fichas técnicas dos fabricantes).
+- Anúncios do Mercado Livre (nota, avaliações e preço).

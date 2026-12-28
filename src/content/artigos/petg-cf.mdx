@@ -1,0 +1,79 @@
+---
+title: "PETG-CF (PETG com fibra de carbono): vale a pena? Como imprimir"
+seoTitle: "PETG-CF vale a pena? PETG com fibra de carbono"
+description: "PETG-CF é PETG com fibra de carbono: mais rígido, fosco e estável, mas abrasivo. Temperatura, bico endurecido, AMS e quando usar no lugar do PETG."
+categoria: filamentos
+subcategoria: "Filamentos técnicos"
+palavraChave: "petg cf"
+palavrasSecundarias: ["petg fibra de carbono", "petg-cf vale a pena", "petg cf temperatura", "petg cf bico endurecido", "petg cf ou pla cf"]
+tags: ["petg-cf", "fibra de carbono", "petg", "bico endurecido", "filamento técnico"]
+imagem: "/img/capas/petg-cf.webp"
+imagemAlt: "Ilustração de um rolo de filamento preto fosco e uma engrenagem"
+tipo: guia
+popular: 58
+respostaCurta: "O PETG-CF é PETG com fibras curtas de carbono: fica mais rígido, mais estável (empena menos), com acabamento fosco bonito, e aguenta um pouco mais de calor que o PLA-CF. As fibras são abrasivas: use bico de aço endurecido. A Bambu Lab indica 240 a 270 °C para PETG-CF e bico endurecido; os anúncios do levantamento informam faixas parecidas. Vale para suportes, gabaritos, drones e peças técnicas; para peças que sofrem impacto, o PETG comum pode ser melhor."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "PETG + <strong>fibra de carbono</strong>."
+  - "Mais <strong>rígido e estável</strong>, fosco."
+  - "Fibras <strong>abrasivas</strong>: bico endurecido."
+  - "Bico na faixa de <strong>240 a 270 °C</strong>."
+  - "Impacto: <strong>PETG comum</strong> pode ser melhor."
+faq:
+  - q: "PETG-CF precisa de bico endurecido?"
+    a: "Sim, é recomendado. A Bambu Lab indica bico endurecido para PETG-CF, porque as fibras desgastam bicos de latão."
+  - q: "PETG-CF ou PLA-CF?"
+    a: "O PETG-CF aguenta um pouco mais de calor e é menos quebradiço; o PLA-CF é mais fácil de imprimir. Para peças técnicas expostas a calor moderado, PETG-CF."
+  - q: "PETG-CF é mais forte que PETG?"
+    a: "É mais rígido e estável, mas pode ser menos resistente a impacto e ter união entre camadas um pouco menor. Depende do que você precisa."
+  - q: "Funciona no AMS?"
+    a: "A Bambu Lab lista o PETG-CF como compatível com o AMS na tabela de filamentos, mas avisa que filamentos muito duros e abrasivos podem desgastar o funil de alimentação. Confira a tabela atual do fabricante."
+relacionados:
+  - filamento-fibra-de-carbono
+  - melhor-filamento-petg
+  - como-trocar-bico-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const petg = filamento('petg');
+
+O **PETG-CF** junta o PETG (mais tenaz e tolerante ao calor que o PLA) com **fibras de carbono picadas**. O resultado é um material **rígido**, **estável** e com **acabamento fosco** que esconde as camadas: muito usado em peças técnicas e drones.
+
+## PETG x PETG-CF x PLA-CF
+
+| Item | PETG | PETG-CF | PLA-CF |
+|---|---|---|---|
+| Bico | {fmtFaixa(petg.bico)} | 240 a 270 °C (Bambu Lab) | Faixa do PLA (siga o rolo) |
+| Rigidez | Média | Alta | Alta |
+| Impacto | Bom | Menor | Menor |
+| Calor | Médio | Médio | Baixo |
+| Bico endurecido | Não | Sim | Recomendado |
+| Acabamento | Brilhante | Fosco | Fosco |
+
+Mais sobre fibra em [filamento com fibra de carbono](/filamentos/filamento-fibra-de-carbono/).
+
+## Como imprimir
+
+1. **Bico de aço endurecido**, de preferência 0,4 mm ou maior: [como trocar o bico](/manutencao/como-trocar-bico-impressora-3d/).
+2. **Seque** o rolo: [como secar](/filamentos/como-secar-filamento/).
+3. **Cola em bastão** como separador em PEI liso (o PETG gruda demais).
+4. **Velocidade moderada** e **mais paredes** em peças que levam esforço.
+
+<Produto id="i53" selo="PETG-CF" descricao="PETG-CF Sunlu: o anúncio informa bico de 240 a 250 °C e mesa de 50 a 70 °C." />
+
+<TabelaComparativa ids={["i53", "i44", "i19"]} titulo="PETG-CF x PLA-CF x PETG" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<Callout tipo="perigo">
+  <p>Lixar ou cortar peças com fibra de carbono gera pó fino e irritante: lixe molhado, use máscara PFF2, óculos e luvas. O bico passa de 240 °C: espere esfriar antes de trocar.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: tabela de compatibilidade de filamentos (PETG-CF: 240–270 °C, bico endurecido, AMS).
+- Anúncios do Mercado Livre (faixas de temperatura, nota, avaliações e preço).

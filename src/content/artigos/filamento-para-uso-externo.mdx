@@ -1,0 +1,90 @@
+---
+title: "Filamento para uso externo: qual aguenta sol, chuva e calor?"
+seoTitle: "Filamento para uso externo: sol, chuva e calor"
+description: "Qual filamento usar em peças ao ar livre? Por que PLA não dura no sol, quando PETG serve, por que ASA é o mais indicado para sol forte e cuidados de projeto e cor."
+categoria: filamentos
+subcategoria: "Usos"
+palavraChave: "filamento para uso externo"
+palavrasSecundarias: ["filamento resistente ao sol", "filamento para área externa", "asa uso externo", "petg no sol", "pla no sol", "filamento uv"]
+tags: ["uso externo", "sol", "uv", "asa", "petg", "jardim"]
+imagem: "/img/capas/filamento-para-uso-externo.webp"
+imagemAlt: "Ilustração de um sol, nuvem e uma peça impressa no jardim"
+tipo: guia
+popular: 64
+respostaCurta: "Para peças ao ar livre no sol forte, o ASA é o mais indicado: aguenta calor e resiste aos raios UV. O PETG serve para áreas externas com sombra ou sol moderado, mas pode envelhecer com o tempo. O ABS aguenta calor, mas desbota e resseca no sol. O PLA amolece perto de 55 °C e não é indicado para sol direto no clima brasileiro. Cores claras esquentam menos; mais paredes e cantos arredondados aumentam a durabilidade."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Sol forte:</strong> ASA."
+  - "<strong>Sombra ou sol moderado:</strong> PETG."
+  - "<strong>ABS:</strong> calor sim, sol não."
+  - "<strong>PLA:</strong> evite no sol."
+  - "Cores <strong>claras</strong> esquentam menos."
+faq:
+  - q: "Qual o melhor filamento para usar no sol?"
+    a: "ASA: aguenta calor (por volta de 90 °C) e resiste à radiação UV, mantendo cor e resistência por mais tempo."
+  - q: "PETG aguenta sol?"
+    a: "Aguenta melhor que o PLA e serve para muitas peças externas, mas não é tão resistente ao UV quanto o ASA. Em sol forte e constante, pode envelhecer."
+  - q: "PLA aguenta chuva?"
+    a: "A chuva em si não é o problema; o sol e o calor são. O PLA amolece perto de 55 °C, o que superfícies ao sol podem atingir no Brasil."
+  - q: "Cor do filamento faz diferença?"
+    a: "Sim. Cores escuras absorvem mais calor e esquentam mais ao sol. Para peças externas, prefira cores claras."
+relacionados:
+  - petg-ou-asa
+  - asa-ou-abs
+  - filamento-resistente-ao-calor
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+export const abs = filamento('abs');
+export const asa = filamento('asa');
+
+Suporte de mangueira, peças de jardim, placas, caixas de sensores, acessórios de piscina: imprimir para **área externa** é útil, mas no **sol e calor do Brasil** o material errado deforma em poucos dias.
+
+## Qual filamento usar
+
+| Material | Calor | Sol (UV) | Indicado para |
+|---|---|---|---|
+| {asa.nome} | Bom | Resiste | Sol forte, peças permanentes |
+| {petg.nome} | Médio | Razoável | Sombra, sol moderado |
+| {abs.nome} | Bom | Desbota e resseca | Externo sem sol direto |
+| {pla.nome} | Fraco (perto de 55 °C) | Ruim | Evite ao sol |
+
+Comparações: [PETG ou ASA](/filamentos/petg-ou-asa/), [ASA ou ABS](/filamentos/asa-ou-abs/) e [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/).
+
+## Configuração de referência
+
+| Material | Bico | Mesa | Impressora fechada |
+|---|---|---|---|
+| ASA | {fmtFaixa(asa.bico)} | {fmtFaixa(asa.mesa)} | {asa.fechada} |
+| PETG | {fmtFaixa(petg.bico)} | {fmtFaixa(petg.mesa)} | {petg.fechada} |
+
+<Produto id="i29" selo="Sol forte" descricao="ASA Masterprint: aguenta calor e resiste ao sol." />
+
+<Produto id="i19" selo="Sombra" descricao="PETG Masterprint: bom para áreas externas com sombra ou sol moderado." />
+
+## Dicas de projeto
+
+- **Cores claras** (branco, cinza claro) esquentam menos.
+- **Mais paredes** (3 a 4) e preenchimento maior: [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+- **Cantos arredondados** e furos de drenagem para não acumular água.
+- **Parafusos de inox** para não enferrujar.
+- Peças em contato com **cloro** (piscina): teste antes e troque quando ressecar.
+
+<Callout tipo="perigo">
+  <p>ASA e ABS liberam vapores ao imprimir: use impressora fechada e ambiente ventilado. Não use peças impressas para sustentar pessoas, em itens de segurança ou em instalações elétricas e de gás ao ar livre.</p>
+</Callout>
+
+Para peças de carro, veja [peças para carro na impressão 3D](/filamentos/pecas-para-carro-impressao-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Tabela de filamentos do site (Prusa, Bambu Lab e fichas técnicas).
+- Prusa Knowledge Base: ASA e resistência a UV.
+- Anúncios do Mercado Livre (nota, avaliações e preço).

@@ -1,0 +1,88 @@
+---
+title: "Quais filamentos funcionam no AMS da Bambu Lab (e no CFS, ACE e IFS)?"
+seoTitle: "Quais filamentos funcionam no AMS? Compatibilidade"
+description: "Quais filamentos funcionam no AMS e em outros sistemas multicolor: PLA, PETG, ABS, TPU, fibra de carbono, carretel de papelão e rolo úmido."
+categoria: filamentos
+subcategoria: "Compatibilidade"
+palavraChave: "filamento compatível com ams"
+palavrasSecundarias: ["filamento no ams", "carretel de papelão ams", "tpu no ams", "ams lite filamento", "filamento de outra marca no ams"]
+tags: ["ams", "ams lite", "multicolor", "compatibilidade", "carretel", "bambu lab"]
+imagem: "/img/capas/filamento-para-ams.webp"
+imagemAlt: "Ilustração de um sistema de quatro rolos com sinais de verificação"
+tipo: guia
+popular: 64
+respostaCurta: "PLA, PETG, ABS e ASA da maioria das marcas funcionam no AMS e nos sistemas multicolor de outras marcas, desde que o carretel tenha o tamanho certo e o filamento esteja seco e sem fragilidade. Os pontos de atenção: TPU flexível em geral não deve passar pelo sistema; filamentos muito duros e abrasivos (com fibra) podem desgastar peças de alimentação, segundo a Bambu Lab; carretéis de papelão soltam fibras e podem escorregar; e PLA quebradiço parte no caminho. Sempre confira a tabela oficial do fabricante da sua impressora."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PLA, PETG, ABS, ASA</strong>: em geral, sim."
+  - "<strong>TPU flexível</strong>: em geral, não."
+  - "<strong>Fibra/abrasivos</strong>: podem desgastar a alimentação."
+  - "<strong>Carretel de papelão</strong>: use adaptador ou rebobine."
+  - "Confira a <strong>tabela do fabricante</strong>."
+faq:
+  - q: "Posso usar filamento de outra marca no AMS?"
+    a: "Sim. A etiqueta RFID dos filamentos Bambu Lab só facilita a configuração; filamentos de outras marcas funcionam escolhendo o tipo manualmente, desde que o carretel caiba e o filamento seja compatível."
+  - q: "Carretel de papelão funciona no AMS?"
+    a: "Pode funcionar, mas carretéis de papelão soltam fibras e podem patinar nos roletes. Muitos usuários usam anéis adaptadores impressos ou rebobinam em carretel plástico."
+  - q: "TPU funciona no AMS?"
+    a: "TPU flexível em geral não é recomendado no AMS; existem versões e acessórios específicos para TPU. Consulte a tabela de compatibilidade da Bambu Lab para o seu modelo."
+  - q: "Filamento com fibra de carbono pode no AMS?"
+    a: "Depende do material e da marca. A Bambu Lab avisa que filamentos muito duros e ásperos, como alguns PET-CF, PA-CF e PLA-CF, podem desgastar o funil de alimentação do AMS."
+relacionados:
+  - o-que-e-ams-bambu-lab
+  - melhor-filamento-para-bambu-lab-a1
+  - filamento-quebrando
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+O **AMS** (e os sistemas parecidos: **CFS** da Creality, **ACE** da Anycubic, **IFS** da Flashforge) puxa o filamento por roletes e tubos até a impressora. Quase todo filamento rígido funciona, mas há exceções que vale conhecer antes de travar o sistema.
+
+## Compatibilidade geral
+
+| Filamento | No sistema multicolor? | Observação |
+|---|---|---|
+| PLA (comum, Matte, Silk) | Sim | O mais tranquilo |
+| PETG | Sim | Seco, para não fazer fios |
+| ABS, ASA | Sim | Imprima em impressora fechada |
+| PLA-CF, PETG-CF, PA-CF | Depende | Abrasivos podem desgastar a alimentação |
+| TPU flexível | Em geral não | Use a entrada direta ou versão específica |
+| PVA | Depende | Muito sensível à umidade |
+| PLA quebradiço (úmido/velho) | Evite | Parte no caminho |
+
+Sempre confira a **tabela oficial** do fabricante para o seu modelo.
+
+## Carretel de papelão
+
+Muitos filamentos nacionais vêm em **carretel de papelão**. No AMS, o papelão pode **soltar fibras** e **patinar** nos roletes. Soluções comuns:
+
+- **Anéis adaptadores** impressos (há vários modelos gratuitos para carretel de papelão no AMS).
+- **Rebobinar** em carretel plástico vazio.
+
+## Largura e diâmetro do carretel
+
+Confira no manual as **medidas máximas** do carretel que cabem no seu sistema. Rolos de 1 kg comuns costumam caber; rolos grandes (2–3 kg) não.
+
+## Filamento seco e inteiro
+
+- **Umidade** faz fios e, no PLA, deixa o fio quebradiço: [filamento quebrando](/problemas/filamento-quebrando/).
+- O **AMS Lite** é aberto e não protege da umidade; sistemas fechados com sílica ajudam; sistemas com secagem (AMS 2 Pro, ACE) secam: [como guardar filamento](/filamentos/como-guardar-filamento/).
+
+<Produto id="i15" selo="Feito para o AMS" descricao="PLA Lite Bambu Lab: carretel plástico e etiqueta que o AMS reconhece." />
+
+<Produto id="i34" selo="Nacional" descricao="PLA High Speed Voolt3D: confira o tipo de carretel no anúncio antes de usar no AMS." />
+
+Mais sobre o sistema em [o que é o AMS](/marcas-e-modelos/o-que-e-ams-bambu-lab/) e filamentos indicados em [melhor filamento para Bambu Lab A1](/comparativos/melhor-filamento-para-bambu-lab-a1/).
+
+<Callout tipo="perigo">
+  <p>Para desenroscar filamento preso no sistema ou na extrusora, siga o manual e desligue a impressora quando indicado. O bico passa de 200 °C. Não force peças do AMS com ferramentas metálicas.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: compatibilidade de filamentos com AMS e AMS Lite (alerta sobre filamentos duros e ásperos).
+- Modelos de anéis adaptadores para carretel de papelão em sites de modelos 3D.
+- Manuais do Creality CFS, Anycubic ACE e Flashforge IFS.

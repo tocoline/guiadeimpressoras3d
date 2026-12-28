@@ -126,3 +126,11 @@ Próximas ideias: Bambu Studio passo a passo, MakerWorld, sub-extrusão, bolhas/
 - Produtos novos: i46–i51 (PLA Wood Polimus e Sunlu, PLA fosforescente Masterprint e Sunlu, PLA Matte Elegoo, eSun PLA+ HS).
 
 Próximas ideias de filamentos: policarbonato (adicionar a filamentos.ts com fonte), PVA/BVOH solúvel, PETG-CF, filamento metálico, filamento reciclado, TPU 85A x 95A, PLA alta temperatura (HTPLA), filamento para Bambu Lab AMS (carretel de papelão).
+
+## Lote 11 — filamentos (publicado)
+
+- filamento-policarbonato (PC adicionado a filamentos.ts com fontes Bambu Lab e Prusa), filamento-pva-soluvel, petg-cf, filamento-metalico, tpu-85a-ou-95a
+- petg-ou-tpu, filamento-para-ams, pla-high-speed, qual-filamento-comprar, filamento-para-uso-externo
+- Produtos novos: i53 PETG-CF Sunlu, i54 TPU 85A Bambu Lab. PC e PVA sem anúncio de catálogo nacional bem avaliado: artigos sem link de produto desses materiais.
+
+Próximas ideias de filamentos: PLA alta temperatura (HTPLA), filamento reciclado, PETG ou ABS para peças de moto, filamento para chaveiro, cores de filamento que mais vendem, filamento com glitter, ASA ou PC.

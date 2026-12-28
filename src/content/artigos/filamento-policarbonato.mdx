@@ -1,0 +1,97 @@
+---
+title: "Filamento policarbonato (PC): resistência, temperatura e como imprimir"
+seoTitle: "Filamento policarbonato (PC): temperatura e como imprimir"
+description: "Filamento policarbonato (PC) aguenta calor e impacto como poucos, mas pede bico e mesa muito quentes, impressora fechada e filamento seco. Veja se vale para você."
+categoria: filamentos
+subcategoria: "Filamentos técnicos"
+palavraChave: "filamento policarbonato"
+palavrasSecundarias: ["filamento pc", "policarbonato impressão 3d", "temperatura policarbonato", "pc ou abs", "pc blend", "pc-cf"]
+tags: ["policarbonato", "pc", "filamento técnico", "calor", "impressora fechada"]
+imagem: "/img/capas/filamento-policarbonato.webp"
+imagemAlt: "Ilustração de um rolo de filamento transparente e um escudo"
+tipo: guia
+popular: 60
+respostaCurta: "O policarbonato (PC) é um dos filamentos mais resistentes a calor e impacto que dá para imprimir em casa: o PC da Bambu Lab, por exemplo, tem temperatura de deflexão térmica de 117 °C. Em troca, é difícil: pede bico na faixa de 260 a 290 °C, mesa de 90 a 115 °C, impressora fechada, cola na placa e secagem antes (cerca de 80 °C por 8 h). Para a maioria das peças resistentes ao calor, ASA ou ABS resolvem com menos dor de cabeça."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Aguenta <strong>calor e impacto</strong> como poucos."
+  - "Bico <strong>260–290 °C</strong>, mesa <strong>90–115 °C</strong>."
+  - "<strong>Impressora fechada</strong> e cola na placa."
+  - "<strong>Seque</strong> antes (cerca de 80 °C por 8 h)."
+  - "Para a maioria, <strong>ASA ou ABS</strong> basta."
+faq:
+  - q: "Qual a temperatura do filamento policarbonato?"
+    a: "A Bambu Lab recomenda bico de 260 a 290 °C e mesa de 90 a 110 °C; a Prusa indica 275 °C no bico e 110–115 °C na mesa para o PC Blend. Siga o rolo."
+  - q: "Policarbonato pode ser impresso em impressora aberta?"
+    a: "Não é recomendado: o PC empena muito. Use impressora fechada, que mantenha o ar quente em volta da peça."
+  - q: "PC ou ABS?"
+    a: "O PC aguenta mais calor e impacto, mas é bem mais difícil de imprimir e mais caro. O ABS e o ASA atendem a maioria das peças que precisam de resistência ao calor."
+  - q: "Precisa de bico endurecido?"
+    a: "Para PC puro, não necessariamente, mas o bico precisa chegar perto de 290 °C. Para PC com fibra (PC-CF), sim."
+relacionados:
+  - filamento-resistente-ao-calor
+  - asa-ou-abs
+  - melhor-impressora-3d-fechada
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pc = filamento('pc');
+export const abs = filamento('abs');
+export const asa = filamento('asa');
+export const petg = filamento('petg');
+
+O **policarbonato (PC)** é o filamento das peças que precisam aguentar **calor** e **pancada** ao mesmo tempo. É usado em carcaças, suportes técnicos e peças perto de fontes de calor. Mas é um material para quem já domina PETG e ABS: pede muito calor, câmara fechada e filamento seco.
+
+## Resumo técnico
+
+| Item | Policarbonato (referência) |
+|---|---|
+| Bico | {fmtFaixa(pc.bico)} |
+| Mesa | {fmtFaixa(pc.mesa)} |
+| Secagem | {fmtFaixa(pc.secagem)}, {fmtFaixa(pc.horas, ' h')} |
+| Impressora fechada | {pc.fechada} |
+| Dificuldade | {pc.dificuldade} |
+
+O PC da Bambu Lab tem temperatura de deflexão térmica de 117 °C, segundo a fabricante. Siga sempre o rolo.
+
+## PC x ABS x ASA x PETG
+
+| Material | Bico | Calor | Impacto | Facilidade |
+|---|---|---|---|---|
+| PETG | {fmtFaixa(petg.bico)} | Médio | Bom | Média |
+| ABS | {fmtFaixa(abs.bico)} | Bom | Bom | Difícil |
+| ASA | {fmtFaixa(asa.bico)} | Bom + sol | Bom | Difícil |
+| PC | {fmtFaixa(pc.bico)} | Muito bom | Muito bom | Muito difícil |
+
+Comparações: [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/) e [ASA ou ABS](/filamentos/asa-ou-abs/).
+
+## Como imprimir PC
+
+1. **Seque** o rolo antes (a Bambu Lab indica 80 °C por 8 h em estufa): [como secar](/filamentos/como-secar-filamento/).
+2. **Impressora fechada**, aquecida antes de começar: [melhor impressora 3D fechada](/comparativos/melhor-impressora-3d-fechada/).
+3. **Cola em bastão** na placa (separador e aderência).
+4. **Borda (brim)** larga e ventoinha baixa.
+5. **Ambiente sem frio**: a Prusa alerta que, abaixo de 18 °C de ambiente, a mesa pode não manter a temperatura.
+
+<Callout tipo="dica" titulo="Confira os limites da sua impressora">
+  <p>Muitas impressoras de entrada têm bico limitado a 260–300 °C e mesa a 100 °C. Confira se a sua alcança a faixa do PC antes de comprar o rolo. Impressoras fechadas com mesa até 110 °C, como a P2S, são mais indicadas.</p>
+</Callout>
+
+<Produto id="i5" selo="Para materiais técnicos" descricao="Bambu Lab P2S Combo: fechada, mesa até 110 °C e AMS 2 Pro com secagem." />
+
+<Callout tipo="perigo">
+  <p>O PC é impresso com bico perto de 290 °C e mesa acima de 100 °C: risco de queimadura. Libera vapores ao imprimir: use impressora fechada, ambiente ventilado e mantenha longe de quartos, crianças e animais. Não use peças impressas em itens de segurança.</p>
+</Callout>
+
+No Mercado Livre há rolos de PC importados; confira as faixas de temperatura no anúncio e se sua impressora as alcança.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab: página do filamento PC (temperaturas, secagem, temperatura de deflexão térmica e densidade).
+- Prusa Knowledge Base: Polycarbonate (PC) e PC Blend.
+- Bambu Lab Wiki: tabela de compatibilidade de filamentos.

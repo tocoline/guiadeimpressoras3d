@@ -1,0 +1,99 @@
+---
+title: "TPU 85A ou 95A: qual filamento flexível escolher?"
+seoTitle: "TPU 85A ou 95A: diferença de dureza e qual usar"
+description: "TPU 85A ou 95A? Dureza Shore, flexibilidade, facilidade de impressão, velocidade, AMS e quais peças fazer com cada um: capinhas, pneus e vedações."
+categoria: filamentos
+subcategoria: "Flexíveis"
+palavraChave: "tpu 85a ou 95a"
+palavrasSecundarias: ["tpu 95a", "tpu 85a", "dureza shore tpu", "filamento flexível qual escolher", "tpu macio"]
+tags: ["tpu", "flexível", "shore", "85a", "95a", "filamento"]
+imagem: "/img/capas/tpu-85a-ou-95a.webp"
+imagemAlt: "Ilustração de duas tiras de filamento flexível dobrando"
+tipo: comparativo
+popular: 58
+respostaCurta: "O número é a dureza Shore A: quanto menor, mais macio. O TPU 95A é o mais comum: firme, flexível o bastante para capinhas, pés de móveis e para-choques, e bem mais fácil de imprimir. O TPU 85A é bem mais macio, parecido com borracha de solado, ótimo para vedações, pneus de brinquedo e peças que precisam apertar, mas é mais difícil: pede velocidade baixa, extrusora direta, quase nenhuma retração e não deve passar pela maioria dos sistemas multicolor."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Número = <strong>dureza Shore A</strong> (menor = mais macio)."
+  - "<strong>95A:</strong> mais comum e fácil."
+  - "<strong>85A:</strong> bem macio, mais difícil."
+  - "Ambos: <strong>devagar</strong> e com filamento seco."
+  - "Em geral, <strong>fora do sistema multicolor</strong>."
+faq:
+  - q: "Qual a diferença entre TPU 85A e 95A?"
+    a: "A dureza: o 85A é bem mais macio e elástico; o 95A é mais firme. O 95A imprime com muito mais facilidade."
+  - q: "Qual TPU para capinha de celular?"
+    a: "O 95A é o mais usado: protege, encaixa bem e é fácil de imprimir."
+  - q: "TPU 85A funciona em qualquer impressora?"
+    a: "Funciona melhor em impressoras com extrusora direta, imprimindo devagar. Em sistemas Bowden longos, é difícil."
+  - q: "Posso usar TPU no AMS?"
+    a: "Em geral, TPU flexível não é recomendado nos sistemas multicolor; alguns fabricantes têm versões específicas. Consulte a tabela de compatibilidade da sua impressora."
+relacionados:
+  - como-imprimir-tpu
+  - capinha-de-celular-impressao-3d
+  - petg-ou-tpu
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const tpu = filamento('tpu');
+
+O **TPU** é o filamento flexível da impressão 3D, mas existe em várias **durezas**. As mais comuns no Brasil são **95A** e **85A**. A diferença parece pequena no número, mas é grande na mão e na impressora.
+
+## O que significa 85A e 95A
+
+É a **dureza Shore A**: quanto **menor**, mais **macio**.
+
+| Item | TPU 95A | TPU 85A |
+|---|---|---|
+| Sensação | Firme, flexível | Macio, elástico |
+| Facilidade | Média | Difícil |
+| Velocidade | Baixa | Muito baixa |
+| Retração | Pouca | Quase nenhuma |
+| Sistema multicolor | Em geral não | Em geral não |
+| Usos | Capinhas, pés de móveis, para-choques | Vedações, pneus, peças que apertam |
+
+## Configuração de referência
+
+| Item | Valor |
+|---|---|
+| Bico | {fmtFaixa(tpu.bico)} |
+| Mesa | {fmtFaixa(tpu.mesa)} |
+| Secagem | {fmtFaixa(tpu.secagem)}, {fmtFaixa(tpu.horas, ' h')} |
+
+Faixas de referência para TPU; siga o rolo (o TPU 85A Bambu Lab do levantamento informa bico de 200 a 250 °C e mesa de 30 a 35 °C). Guia completo: [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i20", "i21", "i54"]} titulo="TPU 95A x 85A" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<Produto id="i20" selo="95A, mais fácil" descricao="TPU 95A Elegoo: a dureza mais comum para capinhas e peças flexíveis." />
+
+<Produto id="i54" selo="85A, mais macio" descricao="TPU 85A Bambu Lab: bem macio; o anúncio informa bico de 200 a 250 °C." />
+
+## Dicas para o 85A
+
+- **Extrusora direta** e caminho curto do filamento.
+- **Velocidade bem baixa** (use o perfil do fabricante).
+- **Retração mínima** ou desligada.
+- **Filamento seco** sempre: [como secar](/filamentos/como-secar-filamento/).
+- **Alimente direto**, sem passar pelo sistema multicolor.
+
+<Callout tipo="dica" titulo="Projeto prático">
+  <p>Comece pelo 95A com uma <a href="/filamentos/capinha-de-celular-impressao-3d/">capinha de celular</a>. Depois de dominar, passe para o 85A em vedações e pneus.</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>Bico e mesa quentes: não encoste. Peças flexíveis não substituem vedações de gás, água sob pressão ou peças de segurança.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab: fichas de TPU 85A e 95A e compatibilidade com o AMS.
+- Prusa Knowledge Base: flexíveis (TPU).
+- Anúncios do Mercado Livre (faixas de temperatura, nota, avaliações e preço).
