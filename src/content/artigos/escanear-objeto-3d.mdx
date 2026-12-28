@@ -1,0 +1,89 @@
+---
+title: "Como escanear um objeto em 3D para imprimir (celular e scanner)"
+seoTitle: "Como escanear objeto em 3D para imprimir: celular e scanner"
+description: "Como transformar um objeto real em modelo 3D: fotogrametria com celular, LiDAR, scanners 3D, limpeza da malha e quando é melhor medir e modelar."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "escanear objeto 3d"
+palavrasSecundarias: ["scanner 3d", "fotogrametria celular", "escanear com celular 3d", "copiar peça impressão 3d", "escaneamento 3d para impressão"]
+tags: ["escaneamento", "scanner 3d", "fotogrametria", "lidar", "modelagem", "projeto"]
+imagem: "/img/capas/escanear-objeto-3d.webp"
+imagemAlt: "Ilustração de um celular escaneando um objeto"
+tipo: guia
+popular: 58
+respostaCurta: "Dá para escanear objetos com o celular por fotogrametria (dezenas de fotos ao redor do objeto, processadas por um app), com celulares que têm sensor LiDAR, ou com scanners 3D dedicados, mais precisos. O resultado é uma malha que precisa ser limpa, fechada e escalada antes de imprimir. Para peças técnicas que precisam encaixar (suportes, tampas, peças de reposição), medir com paquímetro e modelar em CAD costuma dar resultado melhor que escanear."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Fotogrametria</strong> com celular é o jeito mais barato."
+  - "<strong>LiDAR</strong> e scanners dedicados são mais rápidos e precisos."
+  - "A malha precisa ser <strong>limpa e escalada</strong>."
+  - "Ótimo para <strong>formas orgânicas</strong> (esculturas, rostos)."
+  - "Peças técnicas: <strong>medir e modelar</strong> é melhor."
+faq:
+  - q: "Dá para escanear em 3D com o celular?"
+    a: "Sim, por fotogrametria: você tira muitas fotos ao redor do objeto e um app ou programa monta o modelo. Celulares com sensor LiDAR também escaneiam, com precisão limitada para objetos pequenos."
+  - q: "Scanner 3D vale a pena?"
+    a: "Para quem escaneia com frequência (cosplay, peças, artes), sim. Para uso ocasional, o celular resolve muitos casos."
+  - q: "Por que meu escaneamento saiu com buracos?"
+    a: "Superfícies brilhantes, transparentes ou pretas são difíceis de escanear. Fotos com pouca sobreposição também deixam buracos. Pós de escaneamento ou spray fosco temporário ajudam, e a malha pode ser fechada no software."
+  - q: "Posso escanear e vender cópia de um produto?"
+    a: "Copiar produtos protegidos por direitos ou marcas pode infringir a lei. Escaneie objetos seus, para uso pessoal, ou com autorização."
+relacionados:
+  - modelagem-3d-para-iniciantes
+  - pecas-de-reposicao-impressao-3d
+  - impressao-3d-para-cosplay
+---
+import Callout from '../../components/Callout.astro';
+
+Escanear um objeto real e imprimir uma cópia parece mágica, e às vezes é mesmo. Mas o escaneamento 3D tem limites. Saber **quando escanear** e **quando medir e modelar** economiza muito tempo.
+
+## Formas de escanear
+
+| Método | Custo | Precisão | Melhor para |
+|---|---|---|---|
+| Fotogrametria (fotos do celular) | Baixo | Média | Esculturas, objetos texturizados |
+| Celular com LiDAR | Baixo (se já tem) | Baixa a média | Objetos grandes, ambientes, corpo |
+| Scanner 3D dedicado | Médio a alto | Alta | Peças pequenas, cosplay, reposição |
+
+## Passo a passo com fotogrametria
+
+1. **Luz difusa**, sem sombras fortes (dia nublado ou luz indireta).
+2. Objeto **fosco** e com textura (superfícies brilhantes atrapalham).
+3. Tire **muitas fotos** em volta, com bastante sobreposição, em várias alturas.
+4. Processe no **app ou programa** de fotogrametria.
+5. Exporte a malha (OBJ/STL).
+
+## Preparar a malha para imprimir
+
+- **Limpar** sobras do fundo.
+- **Fechar buracos** (malha "estanque").
+- **Escalar** para o tamanho real (meça uma referência).
+- **Cortar uma base plana** para apoiar na mesa.
+- **Reduzir** o número de polígonos se o arquivo ficar pesado.
+
+Depois, leve ao fatiador: [melhor fatiador](/primeiros-passos/melhor-fatiador-impressao-3d/).
+
+## Escanear ou modelar?
+
+| Objeto | Melhor caminho |
+|---|---|
+| Escultura, rosto, estatueta | Escanear |
+| Capacete ou adereço orgânico | Escanear (e ajustar) |
+| Suporte, tampa, peça com encaixe | Medir e modelar |
+| Peça de reposição com furos e roscas | Medir e modelar |
+
+Para modelar: [modelagem 3D para iniciantes](/primeiros-passos/modelagem-3d-para-iniciantes/). Ideias práticas em [peças de reposição](/primeiros-passos/pecas-de-reposicao-impressao-3d/).
+
+<Callout tipo="dica" titulo="Spray fosco temporário">
+  <p>Objetos pretos, brilhantes ou transparentes escaneiam mal. Sprays de escaneamento que evaporam sozinhos ou um pó fino lavável ajudam; teste antes numa área escondida.</p>
+</Callout>
+
+<Callout tipo="atencao" titulo="Direitos autorais">
+  <p>Escaneie objetos seus, para uso pessoal, ou com autorização. Reproduzir e vender cópias de produtos, personagens ou obras protegidas pode infringir direitos autorais e marcas.</p>
+</Callout>
+
+## Fontes
+
+- Documentação de programas de fotogrametria e escaneamento 3D.
+- Prusa Knowledge Base: escaneamento 3D e preparação de malhas.

@@ -1,0 +1,75 @@
+---
+title: "Camadas deslocadas na impressão 3D (layer shift): causas e solução"
+seoTitle: "Camadas deslocadas na impressão 3D: causas e como resolver"
+description: "Peça com camadas deslocadas (layer shift)? Causas: bico batendo na peça, correia frouxa, polia solta, aceleração alta e algo travando. Veja como resolver."
+categoria: problemas
+subcategoria: "Qualidade"
+palavraChave: "camadas deslocadas impressão 3d"
+palavrasSecundarias: ["layer shift", "camada desalinhada impressão 3d", "peça torta impressão 3d", "deslocamento de camada", "impressora pulando passo"]
+tags: ["layer shift", "camadas deslocadas", "correia", "polia", "velocidade", "problemas"]
+imagem: "/img/capas/camadas-deslocadas-impressao-3d.webp"
+imagemAlt: "Ilustração de uma peça com camadas desalinhadas"
+tipo: diagnostico
+popular: 62
+respostaCurta: "Camadas deslocadas (layer shift) acontecem quando o cabeçote ou a mesa 'perdem a posição' no meio da impressão e o resto da peça sai desalinhado. As causas mais comuns: o bico bate numa parte da peça que empenou ou num suporte, correia frouxa, polia solta no eixo do motor, velocidade ou aceleração altas demais, algo travando o movimento (cabo, objeto) e a impressora apoiada em superfície instável. Confira primeiro se nada bate ou trava, depois correias e polias, e reduza a aceleração."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Cabeçote ou mesa <strong>perderam a posição</strong>."
+  - "Causa comum: <strong>bico batendo</strong> em peça empenada."
+  - "Confira <strong>correias e polias</strong>."
+  - "Reduza <strong>aceleração</strong> e velocidade."
+  - "Use <strong>superfície firme</strong>."
+faq:
+  - q: "O que causa camadas deslocadas?"
+    a: "Algo que faz o motor perder passos: colisão do bico com a peça, correia frouxa ou gasta, polia solta, aceleração alta, cabos ou objetos travando o movimento e, mais raramente, motor ou driver superaquecido."
+  - q: "Camadas deslocadas sempre na mesma altura?"
+    a: "Pode ser um ponto do modelo onde o bico bate (borda empenada, suporte alto) ou um movimento muito rápido. Observe a impressão nessa altura."
+  - q: "A impressora Bambu Lab também tem layer shift?"
+    a: "Qualquer impressora pode ter. As modernas detectam algumas falhas, mas colisões e correias frouxas ainda causam deslocamentos."
+relacionados:
+  - warping-impressao-3d
+  - manutencao-impressora-3d
+  - velocidade-de-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+
+De repente, metade da peça está **alguns milímetros para o lado**. Isso é o **layer shift** (camada deslocada): o cabeçote ou a mesa perderam a referência de posição e continuaram imprimindo no lugar errado.
+
+<Callout tipo="perigo" titulo="Antes de mexer">
+  <p>Desligue e tire da tomada antes de mexer em correias, polias e parafusos. Espere o bico e a mesa esfriarem. Siga o manual do fabricante: tensões e procedimentos variam entre modelos.</p>
+</Callout>
+
+## Causas e soluções
+
+| Causa | Sinal | Solução |
+|---|---|---|
+| Bico bateu na peça | Barulho de batida; bordas levantadas | Resolver empenamento, Z hop, evitar cruzar peças |
+| Correia frouxa ou gasta | Deslocamentos aleatórios, "fantasmas" | Ajustar tensão conforme o manual; trocar se gasta |
+| Polia solta no eixo do motor | Deslocamento sempre no mesmo eixo | Apertar o parafuso da polia |
+| Aceleração ou velocidade altas | Deslocamento em movimentos rápidos | Reduzir aceleração no perfil |
+| Algo travando o movimento | Deslocamento em posição específica | Verificar cabos, tubo, objetos ao redor |
+| Superfície instável | Deslocamento com vibração | Bancada firme e pesada |
+| Superaquecimento do motor/driver | Depois de horas | Ventilação; verificar com o fabricante |
+
+## Passo a passo de diagnóstico
+
+1. **Olhe a peça:** o deslocamento é no eixo X ou Y? Sempre na mesma altura?
+2. **Procure colisões:** cantos levantados, suportes altos, peças que soltaram. Veja [warping](/problemas/warping-impressao-3d/).
+3. **Mova os eixos à mão** (impressora desligada): algo trava ou raspa?
+4. **Confira correias e polias**.
+5. **Reduza a aceleração** e teste de novo: [velocidade de impressão](/primeiros-passos/velocidade-de-impressao-3d/).
+6. **Bancada firme** e espaço livre ao redor (impressoras de cama móvel precisam de espaço atrás e na frente).
+
+## Prevenção
+
+- Siga o [checklist de manutenção](/manutencao/manutencao-impressora-3d/).
+- Mantenha a [primeira camada](/problemas/primeira-camada-impressao-3d/) e a aderência em dia para evitar peças levantando.
+- Ative **Z hop** em peças com muitos detalhes altos (o bico sobe ao viajar).
+- Não apoie objetos encostados na impressora.
+
+## Fontes
+
+- Prusa Knowledge Base: layer shifting.
+- Bambu Lab Wiki: deslocamento de camadas e manutenção de correias.
+- Creality Wiki: tensão de correias e polias.

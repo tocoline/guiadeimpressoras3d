@@ -1,0 +1,93 @@
+---
+title: "Modelagem 3D para iniciantes: programas grátis para criar suas peças"
+seoTitle: "Modelagem 3D para iniciantes: programas grátis e por onde começar"
+description: "Como criar suas próprias peças para imprimir em 3D: Tinkercad, Fusion, Onshape, FreeCAD e Blender comparados, por onde começar e dicas para peças que imprimem bem."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "modelagem 3d para iniciantes"
+palavrasSecundarias: ["programa para modelar 3d", "tinkercad", "fusion 360 grátis", "como criar modelo 3d", "freecad", "blender impressão 3d", "cad para impressão 3d"]
+tags: ["modelagem", "cad", "tinkercad", "fusion", "freecad", "blender", "iniciante"]
+imagem: "/img/capas/modelagem-3d-para-iniciantes.webp"
+imagemAlt: "Ilustração de um cubo e um cilindro em um programa de modelagem"
+tipo: guia
+popular: 70
+respostaCurta: "Para começar, use o Tinkercad: gratuito, roda no navegador e monta peças juntando e subtraindo formas simples, ótimo até para crianças. Para peças técnicas com medidas (suportes, encaixes, caixas), o próximo passo é um CAD paramétrico: Fusion (tem licença pessoal gratuita com limites), Onshape (navegador, plano gratuito com projetos públicos) ou FreeCAD (gratuito e aberto). Para formas orgânicas e esculturas, Blender. Exporte em STL ou 3MF e leve ao fatiador."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Tinkercad:</strong> primeiro passo, no navegador."
+  - "<strong>Fusion, Onshape, FreeCAD:</strong> peças técnicas com medidas."
+  - "<strong>Blender:</strong> formas orgânicas e esculturas."
+  - "Exporte em <strong>STL ou 3MF</strong>."
+  - "Pense em <strong>suporte, folga e paredes</strong> desde o desenho."
+faq:
+  - q: "Qual o melhor programa de modelagem 3D para iniciante?"
+    a: "O Tinkercad, por ser gratuito, rodar no navegador e funcionar juntando formas simples. Em poucas horas já dá para criar peças úteis."
+  - q: "Fusion 360 é grátis?"
+    a: "A Autodesk oferece uma licença pessoal gratuita do Fusion para uso não comercial, com limitações. Confira as condições atuais no site da Autodesk."
+  - q: "Dá para modelar no celular?"
+    a: "Existem apps e ferramentas no navegador que funcionam no celular ou tablet, mas para projetos com medidas o computador é bem mais confortável."
+  - q: "Qual formato salvar para imprimir?"
+    a: "STL é o mais universal. O 3MF guarda também cores e configurações e é o padrão do Bambu Studio e do OrcaSlicer."
+relacionados:
+  - melhor-fatiador-impressao-3d
+  - tolerancia-encaixe-impressao-3d
+  - modelos-3d-gratis-para-imprimir
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Baixar modelos prontos é ótimo, mas a impressão 3D fica realmente útil quando você **cria as próprias peças**: o suporte que não existe para comprar, a tampa perdida, o organizador sob medida. Os programas para isso, muitos gratuitos, ficaram bem mais fáceis.
+
+## Programas comparados
+
+| Programa | Tipo | Custo | Para quem |
+|---|---|---|---|
+| Tinkercad | Blocos e formas, no navegador | Gratuito | Iniciantes, crianças, peças simples |
+| Fusion (Autodesk) | CAD paramétrico | Licença pessoal gratuita com limites | Peças técnicas com medidas |
+| Onshape | CAD paramétrico no navegador | Plano gratuito (projetos públicos) | Peças técnicas sem instalar nada |
+| FreeCAD | CAD paramétrico | Gratuito e aberto | Quem quer liberdade total |
+| Blender | Modelagem livre e escultura | Gratuito e aberto | Personagens, formas orgânicas |
+
+Condições de licença mudam: confira no site de cada programa.
+
+## Por onde começar
+
+1. **Tinkercad:** monte um chaveiro com seu nome (caixa + texto) e um organizador simples.
+2. **Meça** objetos reais com paquímetro e reproduza.
+3. Passe para um **CAD paramétrico** quando quiser editar medidas facilmente.
+4. Para personagens e esculturas, **Blender**.
+
+## Desenhe pensando na impressão
+
+| Regra | Por quê | Guia |
+|---|---|---|
+| Inclinações até cerca de 45° | Evita suporte | [Suporte](/primeiros-passos/suporte-impressao-3d/) |
+| Folga em encaixes | Medida impressa ≠ desenhada | [Tolerância](/primeiros-passos/tolerancia-encaixe-impressao-3d/) |
+| Paredes com espessura suficiente | Peças frágeis quebram | [Preenchimento](/primeiros-passos/preenchimento-impressao-3d/) |
+| Base plana e larga | Aderência à mesa | [Primeira camada](/problemas/primeira-camada-impressao-3d/) |
+| Cantos arredondados na base | Menos empenamento | [Warping](/problemas/warping-impressao-3d/) |
+| Furos verticais quando possível | Saem mais redondos | — |
+
+<Callout tipo="dica" titulo="Paquímetro é a ferramenta número 1">
+  <p>Para peças sob medida (suportes, tampas, adaptadores), um paquímetro digital simples evita várias impressões de teste. Imprima primeiro uma "fatia" fina da parte que encaixa para conferir.</p>
+</Callout>
+
+## Do programa à impressora
+
+1. Exporte em **STL** ou **3MF**.
+2. Abra no **fatiador**: [melhor fatiador](/primeiros-passos/melhor-fatiador-impressao-3d/).
+3. Escolha material e configurações e imprima.
+
+Quer partir de algo pronto e adaptar? Veja [modelos 3D grátis para imprimir](/primeiros-passos/modelos-3d-gratis-para-imprimir/) (respeitando as licenças) e [como escanear objetos em 3D](/primeiros-passos/escanear-objeto-3d/).
+
+<Produto id="i16" selo="Para protótipos" descricao="PLA Masterprint: barato e fácil para testar suas primeiras criações." />
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Autodesk: Tinkercad e licença pessoal do Fusion.
+- Onshape: planos e recursos.
+- FreeCAD e Blender: documentação oficial.
+- Prusa Knowledge Base: projetar para impressão 3D.

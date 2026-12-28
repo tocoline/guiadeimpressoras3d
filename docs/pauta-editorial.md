@@ -111,3 +111,10 @@ Próximas ideias: velocidade de impressão, como trocar o bico, PETG ou TPU para
 - elegoo-mars-5-ultra-ou-saturn-4-ultra, capinha-de-celular-impressao-3d, impressora-3d-para-criancas, como-guardar-filamento, impressora-3d-barulho
 
 Próximas ideias: resina ABS-like/tough, Bambu Lab H2D (se houver no ML), impressão 3D em PETG para comida (segurança alimentar), modelagem 3D para iniciantes (Tinkercad, Fusion), escanear objetos em 3D, peças de reposição para casa, impressão 3D para RPG, vasos e modo vaso, emissões e ventilação.
+
+## Lote 9 (publicado)
+
+- modelagem-3d-para-iniciantes, impressao-3d-alimentos, melhor-impressora-3d-para-miniaturas, impressao-3d-para-rpg, modo-vaso-impressao-3d
+- impressora-3d-ventilacao-emissoes, escanear-objeto-3d, pecas-de-reposicao-impressao-3d, tipos-de-resina-3d, camadas-deslocadas-impressao-3d
+
+Próximas ideias: Bambu Studio passo a passo, MakerWorld, sub-extrusão, bolhas/zits, impressão 3D em tecido, organizadores (Gridfinity), multicolor sem desperdício, quanto ganha quem vende impressão 3D, impressora 3D usada vale a pena.
