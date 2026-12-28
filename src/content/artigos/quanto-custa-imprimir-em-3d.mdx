@@ -1,0 +1,132 @@
+---
+title: "Quanto custa imprimir em 3D: filamento, energia e desgaste na ponta do lápis"
+seoTitle: "Quanto custa imprimir em 3D? Custo por peça e energia"
+description: "Quanto custa imprimir uma peça em 3D? Conta de filamento, energia e desgaste com exemplo, quanto a impressora gasta de luz e como reduzir o custo."
+categoria: custos-e-renda
+subcategoria: "Custos"
+palavraChave: "quanto custa imprimir em 3d"
+palavrasSecundarias: ["custo de impressão 3d", "impressora 3d gasta muita energia", "quanto gasta uma impressora 3d", "custo por grama impressão 3d", "quanto custa uma peça impressa em 3d"]
+tags: ["custo", "energia", "filamento", "preço", "calculadora"]
+imagem: "/img/capas/quanto-custa-imprimir-em-3d.webp"
+imagemAlt: "Ilustração de uma impressora 3D com moeda e raio de energia"
+tipo: guia
+popular: 85
+calculadora: custo-de-impressao
+respostaCurta: "O custo de uma peça é a soma de filamento (gramas × preço do quilo ÷ 1000), energia (potência média × horas × tarifa), desgaste da máquina e uma reserva para falhas. Exemplo: uma peça de 120 g e 6 horas numa Bambu Lab A1 (cerca de 95 W), com PLA de R$ 100 o quilo e tarifa de R$ 0,90/kWh, custa cerca de R$ 12 de filamento, R$ 0,51 de energia e R$ 3 de desgaste, perto de R$ 17 com 10% de reserva para falhas. O filamento é quase sempre a maior parte."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Custo = <strong>filamento + energia + desgaste + falhas</strong>."
+  - "<strong>Filamento</strong> é quase sempre a maior parte."
+  - "Impressora 3D gasta <strong>pouca energia</strong>: A1 cerca de 95 W em média."
+  - "Gramas e tempo vêm do <strong>fatiador</strong>."
+  - "Para vender, some <strong>seu tempo, embalagem e taxas</strong>."
+faq:
+  - q: "Quanto custa imprimir uma peça em 3D?"
+    a: "Depende principalmente de quantos gramas de filamento a peça usa. Com PLA a R$ 100 o quilo, cada 10 g custam R$ 1 de material. Energia e desgaste somam pouco. Uma peça de 50 g e 3 horas, por exemplo, fica na faixa de R$ 7, com reserva para falhas."
+  - q: "Impressora 3D gasta muita energia?"
+    a: "Não. Imprimindo PLA, uma Bambu Lab A1 consome em média cerca de 95 W e uma A1 Mini cerca de 80 W, segundo a fabricante. É menos que um ventilador de coluna de 40 cm ligado. Uma impressão de 10 horas na A1 gasta perto de 0,95 kWh."
+  - q: "Quanto custa o grama de filamento?"
+    a: "É o preço do rolo dividido por 1000. Um rolo de 1 kg de R$ 100 dá R$ 0,10 por grama. Rolos nacionais de PLA e PETG bem avaliados ficaram entre cerca de R$ 58 e R$ 125 no levantamento, como referência."
+  - q: "Como saber quantos gramas a peça vai gastar?"
+    a: "O fatiador mostra depois de fatiar: peso de filamento e tempo estimado. Inclua suportes, brim e, em impressoras multicolor, a purga das trocas de cor, que pode ser grande."
+  - q: "Impressão em resina é mais cara?"
+    a: "Por peça pequena, costuma ser parecida ou um pouco mais cara, porque além da resina entram álcool isopropílico, luvas e o desgaste do filme FEP. Para peças grandes, o filamento sai bem mais barato."
+relacionados:
+  - como-ganhar-dinheiro-com-impressora-3d
+  - pla-ou-petg
+  - melhor-impressora-3d-custo-beneficio
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Imprimir em 3D é bem mais barato do que muita gente imagina, mas para vender peças ou decidir se vale imprimir algo em casa, é preciso fazer a conta direito. Ela tem **quatro partes**: filamento, energia, desgaste da máquina e falhas. Para fazer direto, use a [calculadora de custo de impressão](/calculadoras/custo-de-impressao/).
+
+## A fórmula
+
+**Custo da peça = filamento + energia + desgaste + reserva para falhas**
+
+| Parte | Como calcular |
+|---|---|
+| Filamento | gramas da peça × preço do rolo de 1 kg ÷ 1000 |
+| Energia | potência média (kW) × horas × tarifa (R$/kWh) |
+| Desgaste | horas × valor por hora (preço da impressora ÷ horas de vida esperadas, mais peças de reposição) |
+| Falhas | porcentagem sobre a soma (por exemplo, 10%) |
+
+## Exemplo completo
+
+Uma peça de **120 g** que leva **6 horas** numa **Bambu Lab A1**:
+
+| Item | Conta | Valor |
+|---|---|---|
+| Filamento (PLA a R$ 100/kg) | 120 × 100 ÷ 1000 | R$ 12,00 |
+| Energia (95 W, tarifa R$ 0,90/kWh) | 0,095 × 6 × 0,90 | R$ 0,51 |
+| Desgaste (R$ 0,50/h, estimativa) | 6 × 0,50 | R$ 3,00 |
+| Subtotal | | R$ 15,51 |
+| Falhas (10%) | 15,51 × 0,10 | R$ 1,55 |
+| **Total** | | **R$ 17,06** |
+
+Repare: **o filamento é cerca de 70% do custo**. A energia, menos de R$ 1. O valor de desgaste é uma estimativa: ajuste ao preço da sua máquina e ao quanto você imprime.
+
+## Quanto a impressora gasta de energia
+
+A potência que aparece na fonte (às vezes 350 W ou mais) é o **máximo**, usado por poucos minutos para aquecer a mesa. Depois, o consumo cai bastante. Valores médios imprimindo PLA:
+
+| Impressora | Média | 10 horas | Custo a R$ 0,90/kWh |
+|---|---|---|---|
+| Bambu Lab A1 Mini | 80 W | 0,8 kWh | R$ 0,72 |
+| Bambu Lab A1 | 95 W | 0,95 kWh | R$ 0,86 |
+| Bambu Lab P1S | 105 W | 1,05 kWh | R$ 0,95 |
+| Creality Ender-3 (família) | 125 W | 1,25 kWh | R$ 1,13 |
+
+Fontes: wiki da Bambu Lab e medição publicada da 3DSolved. A tarifa real varia por distribuidora: veja na sua conta. Para comparação, um ventilador de coluna de 40 cm consome cerca de 140 W, segundo o [Guia de Ventiladores](https://guiadeventiladores.com.br/energia/quanto-gasta-um-ventilador/).
+
+**ABS e ASA gastam mais**, porque a mesa fica perto de 100 °C. Faça a conta da sua máquina na [calculadora de energia da impressora 3D](/calculadoras/consumo-de-energia/).
+
+## Quanto custa o filamento
+
+O preço do rolo é o que mais pesa. No nosso levantamento, os rolos de 1 kg mais vendidos ficaram nestas faixas, como referência:
+
+<Produto id="i19" selo="PETG barato" descricao="PETG Masterprint: um dos rolos mais baratos e mais avaliados do Mercado Livre." />
+
+<Produto id="i16" selo="PLA barato" descricao="PLA Masterprint: nacional, muito avaliado, entre os PLAs mais baratos." />
+
+<Produto id="i15" selo="PLA premium" descricao="PLA Lite da Bambu Lab: mais caro, mas com perfil pronto nas impressoras da marca." />
+
+Quantos metros tem cada rolo? Veja a [calculadora de metros de filamento](/calculadoras/metros-de-filamento/).
+
+## O que mais encarece uma peça
+
+- **Suportes:** podem somar 10 a 30% do material em peças com muitas partes no ar. Gire a peça no fatiador para precisar de menos.
+- **Preenchimento alto:** 100% de preenchimento numa peça decorativa é desperdício. 10 a 20% resolve a maioria.
+- **Purga no multicolor:** cada troca de cor descarta filamento. Em peças com muitas trocas, a purga pode passar do peso da própria peça. Agrupe cores e imprima várias peças juntas.
+- **Falhas:** uma peça perdida no meio é o custo mais alto. Mesa limpa e filamento seco economizam mais que qualquer ajuste fino.
+- **Filamento úmido:** gera peças ruins e reimpressões. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+
+## Como reduzir o custo
+
+1. **Compre rolos em quantidade** das marcas que funcionaram bem na sua máquina.
+2. **Use paredes em vez de preenchimento** para resistência: 3 paredes com 15% de preenchimento costumam ser mais fortes e mais baratas que 2 paredes com 40%.
+3. **Imprima várias peças por vez** quando possível: o aquecimento da mesa é dividido.
+4. **Altura de camada maior** (0,24 a 0,28 mm) em peças que não precisam de acabamento fino: menos tempo, menos energia.
+5. **Evite falhas**: mesa limpa, filamento seco, primeira camada conferida.
+
+## E se for vender?
+
+O custo da máquina é só o começo. Para chegar a um preço de venda, some **seu tempo** (modelagem, acabamento, atendimento), **embalagem**, **taxas do marketplace** e **frete**. Veja o guia de [como ganhar dinheiro com impressora 3D](/custos-e-renda/como-ganhar-dinheiro-com-impressora-3d/).
+
+<Callout tipo="atencao">
+  <p>Ligue a impressora direto na tomada ou em filtro de linha em bom estado, nunca em benjamim sobrecarregado. Em impressões longas, mantenha a área livre de materiais inflamáveis e prefira não deixar a máquina funcionando sem ninguém em casa.</p>
+</Callout>
+
+## Resumo
+
+Imprimir em 3D custa, na maior parte, **o filamento da peça**. A energia é pequena: menos de R$ 1 por 10 horas numa A1 com tarifa de R$ 0,90/kWh. Use o fatiador para saber gramas e tempo e a [calculadora de custo](/calculadoras/custo-de-impressao/) para fechar a conta.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: consumo de energia das impressoras A1, A1 Mini e P1S.
+- 3DSolved: medição de consumo da Creality Ender-3.
+- Anúncios do Mercado Livre (preços de referência dos filamentos).

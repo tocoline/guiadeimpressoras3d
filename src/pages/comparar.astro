@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeloML from '../components/SeloML.astro';
+import Card from '../components/Card.astro';
+import { SITE } from '../site';
+import { IMPRESSORAS, porPopularidade, fmtAval, fmtPreco, nomeTipo, nomeCurto, recursos, tamanho } from '../lib/produtos';
+
+const lista = [...IMPRESSORAS].sort(porPopularidade);
+const marcas = [...new Set(lista.map((p) => p.marca))].sort();
+const precos = lista.map((p) => p.preco ?? 0).filter(Boolean);
+const title = 'Comparador de impressoras 3D: área, multicolor e preço';
+const description = `Compare ${lista.length} impressoras 3D mais vendidas no Mercado Livre: filtre por tecnologia (filamento ou resina), multicolor, estrutura fechada, marca e preço.`;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Comparador de impressoras 3D', url: `${SITE.url}/comparar/`, description, applicationCategory: 'ShoppingApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, publisher: { '@id': `${SITE.url}/#org` } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Impressoras 3D mais vendidas no Mercado Livre', itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: lista.length,
+    itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeCurto(p), url: p.url })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Comparador', item: `${SITE.url}/comparar/` } ] },
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Comparador' }]} />
+    <h1>Comparador de impressoras 3D</h1>
+    <p class="lead" style="max-width:820px">Filtre as {lista.length} impressoras 3D de filamento (FDM) e de resina mais vendidas do Mercado Livre por tecnologia, área de impressão, multicolor, marca e preço. Marque até 3 para comparar lado a lado.</p>
+
+    <form class="cmp-filtros" id="cmp-f" onsubmit="return false" aria-label="Filtros do comparador">
+      <div><label for="f-tipo">Tecnologia</label><select id="f-tipo"><option value="">Todas</option><option value="fdm">FDM (filamento)</option><option value="resina">Resina</option></select></div>
+      <div><label for="f-uso">Multicolor</label><select id="f-uso"><option value="">Tanto faz</option><option value="multi">Só multicolor</option></select></div>
+      <div><label for="f-min">Área (largura mín.)</label><select id="f-min"><option value="0">Qualquer</option><option value="18">18 cm</option><option value="22">22 cm</option><option value="25">25 cm</option><option value="30">30 cm</option></select></div>
+      <div><label for="f-ctrl">Estrutura</label><select id="f-ctrl"><option value="">Tanto faz</option><option value="1">Fechada</option></select></div>
+      <div><label for="f-marca">Marca</label><select id="f-marca"><option value="">Todas</option>{marcas.map((m) => <option>{m}</option>)}</select></div>
+      <div><label for="f-preco">Preço até</label><select id="f-preco"><option value="99999">Qualquer</option><option value="2000">R$ 2.000</option><option value="3000">R$ 3.000</option><option value="4500">R$ 4.500</option><option value="6000">R$ 6.000</option></select></div>
+      <div><label for="f-ord">Ordenar por</label><select id="f-ord"><option value="pop">Mais populares</option><option value="nota">Nota</option><option value="preco">Menor preço</option><option value="cap">Maior área</option></select></div>
+    </form>
+    <p class="cmp-cont" aria-live="polite"><strong id="cmp-n">{lista.length}</strong> impressoras encontradas · preços de {fmtPreco(Math.min(...precos))} a {fmtPreco(Math.max(...precos))} (referência)</p>
+
+    <h2 class="visually-hidden">Resultados</h2>
+    <div class="cmp-grid" id="cmp-grid">
+      {lista.map((p, i) => {
+        return (
+          <article class="cmp-card" data-id={p.id} data-cap={p.larguraArea ?? 0} data-ctrl={p.fechada ? 1 : 0} data-ind={p.multicor ? 1 : 0} data-tipo={p.tipo} data-marca={p.marca} data-preco={p.preco ?? 0} data-nota={p.nota ?? 0} data-pop={lista.length - i}>
+            <a class="cmp-foto" href={p.link} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt={p.titulo} width="220" height="220" loading={i < 6 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" /></a>
+            <div class="cmp-info">
+              <span class="cp-marca">{p.marca} · {nomeTipo(p.tipo)}</span>
+              <h3 class="cmp-tit">{nomeCurto(p)}</h3>
+              <ul class="cmp-specs">
+                <li><span>Área (L × A)</span><strong>{tamanho(p)}</strong></li>
+                <li><span>Recursos</span><strong>{recursos(p).join(', ') || '—'}</strong></li>
+                <li><span>Nota</span><strong>{p.nota ? `★ ${p.nota.toString().replace('.', ',')}` : '—'} <small>({fmtAval(p.avaliacoes)})</small></strong></li>
+                <li><span>Preço*</span><strong>{fmtPreco(p.preco)}</strong></li>
+              </ul>
+              <a class="cp-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+              <label class="cmp-sel"><input type="checkbox" value={p.id} /> Comparar</label>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="tc-nota">*Área de impressão como aparece na ficha do anúncio. Preço de referência no Mercado Livre; pode ter mudado, confira no anúncio. A ordem "mais populares" combina número de avaliações e nota. Não testamos as impressoras em laboratório. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+
+    <div class="cmp-barra" id="cmp-barra" hidden>
+      <span id="cmp-barra-t">0 selecionadas</span>
+      <button type="button" class="btn" id="cmp-ver">Comparar lado a lado</button>
+      <button type="button" class="btn ghost" id="cmp-limpar">Limpar</button>
+    </div>
+    <dialog class="cmp-dialog" id="cmp-dialog" aria-label="Comparação lado a lado">
+      <div class="cmp-dialog-head"><strong>Comparação lado a lado</strong><button type="button" id="cmp-fechar" aria-label="Fechar">✕</button></div>
+      <div class="tc-scroll" id="cmp-tabela"></div>
+    </dialog>
+
+    <section class="section">
+      <div class="section-head"><h2>Ainda em dúvida?</h2></div>
+      <div class="grid">
+        <Card href="/comparativos/melhor-impressora-3d-custo-beneficio/" icon="🏆" kicker="Ranking" title="Melhor impressora 3D custo-benefício" text="As melhores por perfil e orçamento, com prós e contras." />
+        <Card href="/comparativos/melhor-impressora-3d-para-iniciantes/" icon="🚀" kicker="Guia" title="Melhor impressora 3D para iniciantes" text="O que facilita a vida de quem nunca imprimiu." />
+        <Card href="/resina/impressora-3d-de-resina-ou-filamento/" icon="💧" kicker="Comparativo" title="Resina ou filamento?" text="Detalhe, custo, segurança e o que dá para fazer com cada uma." />
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.cmp-card'));
+      var grid = $('cmp-grid');
+      var qs = new URLSearchParams(location.search);
+      ['min', 'ctrl', 'tipo', 'uso', 'marca', 'preco', 'ord'].forEach(function (k) { var v = qs.get(k); if (v && $('f-' + k)) $('f-' + k).value = v; });
+      function filtrar() {
+        var min = +$('f-min').value, ctrl = $('f-ctrl').value, tipo = $('f-tipo').value, uso = $('f-uso').value, marca = $('f-marca').value, preco = +$('f-preco').value, ord = $('f-ord').value, n = 0;
+        cards.forEach(function (c) {
+          var d = c.dataset, ok = +d.cap >= min && (!ctrl || d.ctrl === '1') && (!tipo || d.tipo === tipo) && (!uso || d.ind === '1') && (!marca || d.marca === marca) && (+d.preco || 0) <= preco;
+          c.hidden = !ok; if (ok) n++;
+        });
+        var key = { pop: ['pop', -1], nota: ['nota', -1], preco: ['preco', 1], cap: ['cap', -1] }[ord];
+        cards.slice().sort(function (a, b) { var x = +a.dataset[key[0]], y = +b.dataset[key[0]]; if (key[1] > 0) { x = x || 1e9; y = y || 1e9; } return key[1] * (x - y) || (+b.dataset.pop - +a.dataset.pop); }).forEach(function (c) { grid.appendChild(c); });
+        $('cmp-n').textContent = n;
+      }
+      document.querySelectorAll('#cmp-f select').forEach(function (s) { s.addEventListener('input', filtrar); });
+      filtrar();
+      // seleção para comparar
+      function selecionados() { return Array.prototype.slice.call(document.querySelectorAll('.cmp-sel input:checked')); }
+      document.addEventListener('change', function (e) {
+        if (!e.target.closest('.cmp-sel')) return;
+        var s = selecionados(); if (s.length > 3) { e.target.checked = false; s = selecionados(); }
+        $('cmp-barra').hidden = s.length === 0; $('cmp-barra-t').textContent = s.length + (s.length === 1 ? ' selecionada' : ' selecionadas') + ' (máx. 3)';
+        e.target.closest('.cmp-card').classList.toggle('sel', e.target.checked);
+      });
+      $('cmp-limpar').addEventListener('click', function () { selecionados().forEach(function (i) { i.checked = false; i.closest('.cmp-card').classList.remove('sel'); }); $('cmp-barra').hidden = true; });
+      $('cmp-ver').addEventListener('click', function () {
+        var cs = selecionados().map(function (i) { return i.closest('.cmp-card'); }); if (!cs.length) return;
+        var linhas = ['Área (L × A)', 'Recursos', 'Nota', 'Preço*'];
+        var h = '<table><thead><tr><th></th>' + cs.map(function (c) { return '<th scope="col"><img src="' + c.querySelector('img').src + '" alt="" width="90" height="90" referrerpolicy="no-referrer"><br>' + c.querySelector('.cmp-tit').textContent + '</th>'; }).join('') + '</tr></thead><tbody>';
+        linhas.forEach(function (l, i) { h += '<tr><th scope="row">' + l + '</th>' + cs.map(function (c) { return '<td>' + c.querySelectorAll('.cmp-specs strong')[i].innerHTML + '</td>'; }).join('') + '</tr>'; });
+        h += '<tr><th scope="row">Tecnologia</th>' + cs.map(function (c) { return '<td>' + c.querySelector('.cp-marca').textContent.split(' · ')[1] + '</td>'; }).join('') + '</tr>';
+        h += '<tr><th></th>' + cs.map(function (c) { var a = c.querySelector('.cp-btn'); return '<td><a class="tc-btn" href="' + a.href + '" rel="sponsored nofollow noopener" target="_blank">Ver preço</a></td>'; }).join('') + '</tr></tbody></table>';
+        $('cmp-tabela').innerHTML = h; $('cmp-dialog').showModal();
+      });
+      $('cmp-fechar').addEventListener('click', function () { $('cmp-dialog').close(); });
+    })();
+  </script>
+</Base>

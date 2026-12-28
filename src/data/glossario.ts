@@ -1,0 +1,31 @@
+// Glossário de termos de impressão 3D (página /glossario/ e JSON-LD DefinedTermSet).
+export type Termo = { termo: string; def: string; link?: string };
+export const slugTermo = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const GLOSSARIO: Termo[] = [
+  { termo: 'FDM (FFF)', def: 'Fabricação por filamento fundido: a impressora derrete um fio de plástico no bico e deposita a peça camada por camada. É o tipo mais comum em casa.', link: '/primeiros-passos/como-funciona-impressora-3d/' },
+  { termo: 'Impressora de resina (SLA, MSLA, DLP)', def: 'Impressora que endurece resina líquida com luz ultravioleta, camada por camada. Dá detalhes muito finos, mas exige luvas, ventilação e pós-processamento.', link: '/resina/impressora-3d-de-resina-ou-filamento/' },
+  { termo: 'Filamento', def: 'Fio de plástico enrolado em carretel que alimenta a impressora FDM. Os diâmetros comuns são 1,75 mm (a maioria) e 2,85 mm.', link: '/calculadoras/metros-de-filamento/' },
+  { termo: 'PLA', def: 'Ácido polilático: o filamento mais fácil de imprimir, com pouco cheiro e pouca deformação. Amolece perto de 55 °C.', link: '/filamentos/pla-ou-petg/' },
+  { termo: 'PETG', def: 'Filamento mais resistente a impacto e a calor que o PLA, bom para peças funcionais. Faz mais fios e gruda forte na mesa.', link: '/filamentos/pla-ou-petg/' },
+  { termo: 'TPU', def: 'Filamento flexível, parecido com borracha, usado em capas de celular, pés e vedações. Pede impressão lenta.' },
+  { termo: 'ABS e ASA', def: 'Filamentos que resistem a mais calor (o ASA também a sol). Encolhem ao esfriar e pedem impressora fechada e ventilação.', link: '/filamentos/temperatura-do-filamento/' },
+  { termo: 'Bico (hotend)', def: 'Parte aquecida que derrete o filamento. O bico padrão tem 0,4 mm de furo; bicos maiores imprimem mais rápido, menores dão mais detalhe.' },
+  { termo: 'Mesa (cama aquecida)', def: 'Superfície onde a peça é construída. É aquecida para a primeira camada grudar e não descolar durante a impressão.', link: '/problemas/impressao-3d-soltando-da-mesa/' },
+  { termo: 'PEI', def: 'Material da chapa de impressão de muitas impressoras modernas. Segura bem a peça quente e solta quando esfria e a chapa é flexionada.', link: '/manutencao/como-limpar-mesa-da-impressora-3d/' },
+  { termo: 'Nivelamento da mesa', def: 'Ajuste da distância entre o bico e a mesa em todos os pontos. Muitas impressoras atuais fazem isso sozinhas com um sensor.', link: '/primeiros-passos/como-comecar-na-impressao-3d/' },
+  { termo: 'Fatiador (slicer)', def: 'Programa que transforma o modelo 3D em camadas e em instruções para a impressora (G-code). Exemplos: Bambu Studio, OrcaSlicer, Cura e PrusaSlicer.', link: '/primeiros-passos/como-funciona-impressora-3d/' },
+  { termo: 'STL e 3MF', def: 'Formatos de arquivo de modelos 3D. O STL guarda só a forma; o 3MF pode guardar também cores, configurações e várias peças.' },
+  { termo: 'G-code', def: 'Arquivo de instruções gerado pelo fatiador, com movimentos, temperaturas e velocidades que a impressora executa.' },
+  { termo: 'Altura de camada', def: 'Espessura de cada camada, em geral de 0,08 a 0,28 mm com bico de 0,4 mm. Camadas mais finas dão acabamento melhor e levam mais tempo.' },
+  { termo: 'Preenchimento (infill)', def: 'Estrutura interna da peça, em porcentagem. 10 a 20% serve para a maioria das peças decorativas; peças que fazem força pedem mais preenchimento e mais paredes.' },
+  { termo: 'Suporte', def: 'Estrutura temporária impressa embaixo de partes que ficariam no ar (balanços). É removida depois da impressão.' },
+  { termo: 'Brim e raft', def: 'Bordas extras (brim) ou base inteira (raft) impressas na primeira camada para aumentar a área de contato com a mesa e evitar que a peça solte.', link: '/problemas/impressao-3d-soltando-da-mesa/' },
+  { termo: 'Warping (empenamento)', def: 'Quando os cantos da peça levantam da mesa porque o plástico encolhe ao esfriar. Comum em ABS e em peças grandes.', link: '/problemas/impressao-3d-soltando-da-mesa/' },
+  { termo: 'Stringing (fios)', def: 'Fios finos de plástico entre partes da peça, causados por filamento úmido, temperatura alta ou retração mal ajustada.', link: '/filamentos/como-secar-filamento/' },
+  { termo: 'Retração', def: 'Recuo do filamento quando o bico se move sem imprimir, para evitar que o plástico escorra e forme fios.' },
+  { termo: 'Extrusora direta e Bowden', def: 'Na direta, o motor que empurra o filamento fica junto ao bico (melhor para flexíveis). No Bowden, ele fica no corpo da máquina e empurra por um tubo.' },
+  { termo: 'AMS e sistemas multicolor', def: 'Sistemas que trocam o filamento automaticamente durante a impressão para fazer peças com várias cores, como o AMS da Bambu Lab e o CFS da Creality. Cada troca descarta um pouco de material.', link: '/marcas-e-modelos/bambu-lab-a1-ou-a1-mini/' },
+  { termo: 'CoreXY e cama móvel (bed slinger)', def: 'Dois tipos de movimento. Na cama móvel, a mesa vai para frente e para trás (como na A1). No CoreXY, a mesa só desce e o cabeçote anda em X e Y, o que permite mais velocidade e estrutura fechada.' },
+  { termo: 'Secador de filamento', def: 'Caixa aquecida que tira a umidade do rolo antes ou durante a impressão. Filamento úmido estala, faz bolhas e fios.', link: '/filamentos/como-secar-filamento/' },
+  { termo: 'Lavagem e cura', def: 'Etapas obrigatórias depois de imprimir em resina: lavar a peça em álcool isopropílico (ou água, em resinas laváveis) e terminar de endurecer com luz UV.', link: '/comparativos/melhor-impressora-3d-de-resina/' },
+];

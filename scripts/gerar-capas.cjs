@@ -1,0 +1,129 @@
+/**
+ * Gera as capas ilustradas dos artigos (1200x675 WebP), a imagem padrão de compartilhamento (og-default.png, 1200x630)
+ * e o logo (logo.png, 512x512).
+ * Uso: NODE_PATH=$(npm root -g) node scripts/gerar-capas.cjs [slug ...]   (precisa de playwright e python3 com Pillow)
+ * Sem argumentos, gera todas. Com slugs, só as indicadas. Substitua por fotos reais em public/img/capas/<slug>.webp quando tiver.
+ */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'public/img/capas');
+fs.mkdirSync(OUT, { recursive: true });
+
+const NOMES = {
+  comparativos: 'Comparativo', 'marcas-e-modelos': 'Marcas e modelos', filamentos: 'Filamentos', resina: 'Resina',
+  'primeiros-passos': 'Primeiros passos', problemas: 'Problemas e soluções', 'custos-e-renda': 'Custos e renda', manutencao: 'Manutenção',
+};
+const COR = {
+  comparativos: '#FACC15', 'marcas-e-modelos': '#7DD3FC', filamentos: '#FDBA74', resina: '#86EFAC',
+  'primeiros-passos': '#C4B5FD', problemas: '#FCA5A5', 'custos-e-renda': '#FDE047', manutencao: '#A5F3FC',
+};
+// Peça sendo impressa (camadas)
+const peca = (cx, base, w = 180, n = 9, cor = '#FB923C') => Array.from({ length: n }, (_, i) => `<rect x="${cx - w / 2 + (i % 2) * 4}" y="${base - 16 - i * 16}" width="${w - (i % 2) * 8}" height="14" rx="5" fill="${cor}" opacity="${(0.78 + i / 40).toFixed(2)}"/>`).join('');
+// Impressora FDM de cama móvel (estilo aberto). x = centro, s = escala; base no chão y=808
+const fdm = (x, s = 1, cor = '#FB923C', camadas = 8) => `<g transform="translate(${x} 808) scale(${s}) translate(0 -808)"><ellipse cx="0" cy="812" rx="300" ry="20" fill="#000" opacity=".35"/><rect x="-270" y="740" width="540" height="56" rx="14" fill="url(#corpo)"/><rect x="-250" y="200" width="30" height="545" rx="10" fill="url(#corpo)"/><rect x="-260" y="190" width="300" height="34" rx="12" fill="#DAD5E8"/><rect x="-190" y="700" width="380" height="20" rx="6" fill="#2A1F5C"/>${peca(0, 700, 170, camadas, cor)}<rect x="-235" y="${688 - camadas * 16 - 60}" width="440" height="16" rx="8" fill="#CFC9E0"/><g transform="translate(-10 ${688 - camadas * 16 - 92})"><rect x="-50" y="0" width="100" height="70" rx="14" fill="#F4F2FA"/><rect x="-32" y="15" width="64" height="12" rx="6" fill="#6D28D9" opacity=".8"/><path d="M-12 70h24l-6 18h-12z" fill="#B9B3CC"/></g></g>`;
+// Impressora fechada (CoreXY)
+const fechada = (x, s = 1, cor = '#FB923C') => `<g transform="translate(${x} 808) scale(${s}) translate(0 -808)"><ellipse cx="0" cy="812" rx="260" ry="20" fill="#000" opacity=".35"/><rect x="-240" y="250" width="480" height="555" rx="28" fill="url(#corpo)"/><rect x="-205" y="290" width="410" height="440" rx="14" fill="#2A1F5C"/><rect x="-205" y="290" width="410" height="440" rx="14" fill="#BFE9FF" opacity=".12"/><rect x="-150" y="640" width="300" height="16" rx="6" fill="#1B1640"/>${peca(0, 640, 140, 7, cor)}<rect x="-190" y="420" width="380" height="12" rx="6" fill="#CFC9E0"/><rect x="-40" y="396" width="80" height="52" rx="10" fill="#F4F2FA"/><rect x="-180" y="755" width="120" height="22" rx="8" fill="#6D28D9" opacity=".7"/></g>`;
+// Impressora de resina
+const resinaImp = (x, s = 1) => `<g transform="translate(${x} 808) scale(${s}) translate(0 -808)"><ellipse cx="0" cy="812" rx="190" ry="18" fill="#000" opacity=".35"/><rect x="-170" y="560" width="340" height="245" rx="22" fill="url(#corpo)"/><rect x="-140" y="600" width="140" height="80" rx="10" fill="#2A1F5C"/><rect x="-150" y="230" width="300" height="340" rx="26" fill="#FB923C" opacity=".55"/><rect x="-150" y="230" width="300" height="340" rx="26" fill="none" stroke="#FED7AA" stroke-width="6" opacity=".7"/><rect x="-12" y="250" width="24" height="200" fill="#CFC9E0"/><rect x="-90" y="440" width="180" height="22" rx="6" fill="#D8D3E6"/><path d="M-60 462 h120 l-20 70 h-80 z" fill="#86EFAC" opacity=".85"/><rect x="-120" y="540" width="240" height="22" rx="6" fill="#86EFAC" opacity=".6"/></g>`;
+// Rolo de filamento
+const rolo = (x, y, r = 110, cor = '#FB923C') => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${cor}"/><circle r="${r * 0.82}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="${r * 0.06}"/><circle r="${r * 0.62}" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="${r * 0.05}"/><circle r="${r * 0.38}" fill="#EEECF5"/><circle r="${r * 0.14}" fill="#1B1640"/><path d="M${r * 0.9} ${-r * 0.3} q ${r * 0.6} ${-r * 0.1} ${r * 0.9} ${r * 0.5}" stroke="${cor}" stroke-width="${Math.max(6, r * 0.07)}" fill="none" stroke-linecap="round"/></g>`;
+const garrafa = (x, y, cor = '#86EFAC') => `<g transform="translate(${x} ${y})"><rect x="-70" y="-130" width="140" height="230" rx="22" fill="${cor}" opacity=".85"/><rect x="-36" y="-170" width="72" height="46" rx="10" fill="#EEECF5"/><rect x="-55" y="-60" width="110" height="80" rx="10" fill="#EEECF5" opacity=".9"/></g>`;
+const placa = (x, y, ok) => `<g transform="translate(${x} ${y})"><circle r="70" fill="${ok ? '#22C55E' : '#EF4444'}"/>${ok ? '<path d="M-30 0 l20 22 l42 -46" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M-26 -26 l52 52 M26 -26 l-52 52" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'}</g>`;
+const raio = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 -120 L-60 20 H0 L-20 120 L60 -20 H0 Z" fill="#FACC15" stroke="#FFF7ED" stroke-width="8" stroke-linejoin="round"/></g>`;
+const trofeu = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-70 -110 H70 V-50 Q70 10 0 20 Q-70 10 -70 -50 Z" fill="#FACC15"/><path d="M-70 -90 q-50 0 -40 40 q10 30 40 30 M70 -90 q50 0 40 40 q-10 30 -40 30" stroke="#FACC15" stroke-width="12" fill="none"/><rect x="-14" y="20" width="28" height="40" fill="#FACC15"/><rect x="-60" y="58" width="120" height="26" rx="8" fill="#B45309"/></g>`;
+const esponja = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><rect width="190" height="80" rx="16" fill="#FACC15"/><rect y="56" width="190" height="34" rx="12" fill="#22C55E"/></g>${[[x - 30, y - 50, 26], [x + 40, y - 90, 18], [x + 150, y - 60, 30]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#E0F2FE" opacity=".85" stroke="#fff" stroke-width="3"/>`).join('')}`;
+const gota = (x, y, s = 1, cor = '#38BDF8') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -110 C 40 -50 70 -10 70 30 A70 70 0 0 1 -70 30 C -70 -10 -40 -50 0 -110 Z" fill="${cor}" stroke="#E0F2FE" stroke-width="6"/><path d="M-30 20 q0 30 25 40" stroke="#E0F2FE" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const termometro = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-130" width="52" height="190" rx="26" fill="#F0FBF9"/><circle cy="80" r="48" fill="#EF4444"/><rect x="-12" y="-80" width="24" height="150" rx="12" fill="#EF4444"/></g>`;
+const moeda = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="80" fill="#FACC15"/><circle r="62" fill="none" stroke="#B45309" stroke-width="8"/><text y="28" font-family="Inter, sans-serif" font-weight="900" font-size="84" fill="#B45309" text-anchor="middle">R$</text></g>`;
+const lampada = (x, y) => `<g transform="translate(${x} ${y})"><circle r="70" fill="#FDE68A"/><rect x="-32" y="58" width="64" height="44" rx="8" fill="#EEECF5"/><path d="M-20 0 l20 -26 l20 26" stroke="#B45309" stroke-width="8" fill="none"/></g>`;
+const caixa = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-120 -40 L0 -100 L120 -40 V90 L0 150 L-120 90 Z" fill="#D9A066"/><path d="M-120 -40 L0 20 L120 -40" stroke="#8B5A2B" stroke-width="8" fill="none"/><path d="M0 20 V150" stroke="#8B5A2B" stroke-width="8"/></g>`;
+const curvo = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-150 40 Q-150 -40 -60 -40 H60 Q150 -40 150 40" fill="none" stroke="#FB923C" stroke-width="40" stroke-linecap="round"/><path d="M-170 70 h340" stroke="#2A1F5C" stroke-width="18" stroke-linecap="round"/></g>`;
+const fios = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FED7AA" stroke-width="5" opacity=".9"><rect x="-150" y="-80" width="70" height="160" rx="8" fill="#FB923C" stroke="none"/><rect x="80" y="-80" width="70" height="160" rx="8" fill="#FB923C" stroke="none"/>${[-50, -20, 10, 40].map((d) => `<path d="M-80 ${d} q80 ${30 + d / 4} 160 0"/>`).join('')}</g>`;
+const engrenagem = (x, y, r = 80) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#CFC9E0"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-14" y="${-r - 26}" width="28" height="40" rx="6" fill="#CFC9E0" transform="rotate(${i * 45})"/>`).join('')}<circle r="${r * 0.4}" fill="#1B1640"/></g>`;
+const setas = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M-90 0 H90 M-60 -30 L-90 0 L-60 30 M60 -30 L90 0 L60 30"/></g>`;
+const ams = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-200" y="-70" width="400" height="140" rx="22" fill="url(#corpo)"/>${['#FB923C', '#38BDF8', '#86EFAC', '#F472B6'].map((c, i) => `<circle cx="${-140 + i * 93}" cy="0" r="40" fill="${c}"/><circle cx="${-140 + i * 93}" cy="0" r="14" fill="#EEECF5"/>`).join('')}</g>`;
+
+function arte(slug, cat) {
+  const s = slug;
+  if (s === 'melhor-impressora-3d-custo-beneficio') return fdm(1060, 0.95) + trofeu(1440, 240) + moeda(1450, 620, 0.8);
+  if (s === 'melhor-impressora-3d-para-iniciantes') return fdm(1100, 0.95, '#86EFAC') + trofeu(1450, 240);
+  if (s === 'melhor-impressora-3d-de-resina') return resinaImp(1100) + trofeu(1440, 240);
+  if (s === 'bambu-lab-a1-vale-a-pena') return fdm(1080) + placa(1450, 240, true);
+  if (s === 'bambu-lab-a1-ou-a1-mini') return fdm(950, 0.85) + fdm(1380, 0.6, '#38BDF8');
+  if (s === 'pla-ou-petg') return rolo(1010, 440, 170, '#FB923C') + rolo(1380, 520, 150, '#38BDF8') + setas(1200, 760);
+  if (s === 'temperatura-do-filamento') return rolo(1070, 470, 180) + termometro(1420, 420);
+  if (s === 'como-secar-filamento') return `<g transform="translate(1120 520)"><rect x="-220" y="-200" width="440" height="330" rx="34" fill="url(#corpo)"/><rect x="-185" y="-165" width="370" height="230" rx="18" fill="#2A1F5C"/></g>` + rolo(1120, 445, 100) + gota(1440, 260, 0.6) + termometro(1450, 620);
+  if (s === 'impressora-3d-de-resina-ou-filamento') return resinaImp(960, 0.85) + fdm(1380, 0.6);
+  if (s === 'como-funciona-impressora-3d') return fdm(1100) + lampada(1460, 230);
+  if (s === 'como-comecar-na-impressao-3d') return fdm(1050, 0.9, '#86EFAC') + rolo(1430, 640, 90) + lampada(1440, 230);
+  if (s === 'impressao-3d-soltando-da-mesa') return curvo(1120, 640) + placa(1430, 260, false) + `<rect x="900" y="690" width="440" height="22" rx="8" fill="#CFC9E0"/>`;
+  if (s === 'quanto-custa-imprimir-em-3d') return fdm(1060, 0.9) + moeda(1440, 260, 0.9) + raio(1450, 620, 0.6);
+  if (s === 'como-ganhar-dinheiro-com-impressora-3d') return fdm(1000, 0.85) + caixa(1400, 600) + moeda(1420, 230, 0.8);
+  if (s === 'como-limpar-mesa-da-impressora-3d') return `<rect x="880" y="620" width="520" height="34" rx="10" fill="#CFC9E0"/><rect x="900" y="590" width="480" height="30" rx="8" fill="#2A1F5C"/>` + esponja(1050, 500) + gota(1450, 260, 0.7);
+  if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
+  if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');
+  if (cat === 'comparativos' || cat === 'marcas-e-modelos') return (s.includes('fechada') || s.includes('p1s') ? fechada(1080) : fdm(1080)) + trofeu(1450, 240);
+  if (cat === 'problemas') return (s.includes('fio') ? fios(1120, 460) : fdm(1080)) + placa(1450, 250, false);
+  if (cat === 'custos-e-renda') return fdm(1060, 0.9) + moeda(1440, 260, 0.9);
+  if (cat === 'manutencao') return fdm(1060, 0.9) + engrenagem(1440, 260);
+  if (s.includes('multicolor') || s.includes('ams')) return fdm(1060, 0.85, '#F472B6') + ams(1300, 200);
+  return fdm(1100);
+}
+
+const pagina = (titulo, cat, slug, w, h) => `<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 72% 45%,#3B2A7A 0%,#1B1640 55%,#0B0820 100%)}
+  svg{position:absolute;inset:0}
+  .txt{position:absolute;left:64px;top:64px;width:${Math.round(w * 0.42)}px;color:#fff}
+  .pill{display:inline-block;background:${COR[cat] || '#F97316'};color:#0E1620;font-weight:800;font-size:${Math.round(w / 56)}px;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+  h1{font-size:${titulo.length > 60 ? Math.round(w / 21) : Math.round(w / 18)}px;line-height:1.08;margin:22px 0 0;font-weight:850;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+  .marca{position:absolute;left:64px;bottom:44px;color:#E4DEFA;font-weight:700;font-size:${Math.round(w / 52)}px;letter-spacing:.08em}
+  .marca b{color:#FB923C}
+</style></head><body><div class="wrap">
+<svg viewBox="0 0 1600 900" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEECF5"/><stop offset="1" stop-color="#B9B3CC"/></linearGradient>
+  <radialGradient id="luz" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".55"/></radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FB923C" stop-opacity=".3"/><stop offset="1" stop-color="#FB923C" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="1060" cy="520" rx="560" ry="360" fill="url(#halo)"/>
+  <rect x="0" y="808" width="1600" height="92" fill="#1E1745"/><rect x="0" y="808" width="1600" height="7" fill="#2E2466"/>
+  ${arte(slug, cat)}
+</svg>
+${titulo ? `<div class="txt"><span class="pill">${NOMES[cat] || 'Guia'}</span><h1>${titulo}</h1></div>` : ''}
+<div class="marca">GUIA DE <b>IMPRESSORAS 3D</b></div>
+</div></body></html>`;
+
+const tituloCurto = (t) => t.replace(/:.*$/, '').replace(/\?.*$/, '?').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+
+(async () => {
+  const dir = path.join(ROOT, 'src/content/artigos');
+  const so = process.argv.slice(2);
+  const itens = fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).map((f) => {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8');
+    return { slug: f.replace('.mdx', ''), cat: (s.match(/^categoria: (.+)$/m) || [])[1], titulo: (s.match(/^title: "(.+)"$/m) || [])[1] };
+  }).filter((it) => !so.length || so.includes(it.slug));
+  const b = await chromium.launch();
+  const conv = (png, out, size, fmt) => execFileSync('python3', ['-c', `from PIL import Image; im=Image.open('${png}').convert('RGB'); im=im.resize((${size}), Image.LANCZOS); im.save('${out}','${fmt}'${fmt === 'WEBP' ? ',quality=82,method=6' : ''})`]);
+  for (const it of itens) {
+    const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+    await p.setContent(pagina(tituloCurto(it.titulo), it.cat, it.slug, 1600, 900));
+    const png = path.join(OUT, it.slug + '.png');
+    await p.screenshot({ path: png });
+    conv(png, path.join(OUT, it.slug + '.webp'), '1200,675', 'WEBP');
+    fs.unlinkSync(png); await p.close();
+    console.log('ok', it.slug);
+  }
+  if (!so.length) {
+    // Imagem padrão de compartilhamento (1200x630)
+    const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+    await p.setContent(pagina('Compare impressoras 3D e filamentos e imprima melhor desde a primeira peça', 'comparativos', 'og', 1200, 630));
+    const png = path.join(ROOT, 'public/img/og-tmp.png');
+    await p.screenshot({ path: png }); conv(png, path.join(ROOT, 'public/img/og-default.png'), '1200,630', 'PNG'); fs.unlinkSync(png); await p.close();
+    // Logo 512x512
+    const l = await b.newPage({ viewport: { width: 512, height: 512 } });
+    await l.setContent(`<html><body style="margin:0">${fs.readFileSync(path.join(ROOT, 'public/favicon.svg'), 'utf8').replace('<svg ', '<svg width="512" height="512" ')}</body></html>`);
+    await l.screenshot({ path: path.join(ROOT, 'public/img/logo.png'), omitBackground: true }); await l.close();
+    console.log('ok og-default + logo');
+  }
+  await b.close();
+})();

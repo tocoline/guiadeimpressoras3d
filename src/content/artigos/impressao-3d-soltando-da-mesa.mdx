@@ -1,0 +1,136 @@
+---
+title: "Impressão 3D soltando da mesa: causas e como resolver (warping)"
+seoTitle: "Impressão 3D soltando da mesa ou empenando: como resolver"
+description: "Peça soltando da mesa ou cantos levantando (warping)? As causas mais comuns, em ordem de probabilidade, e como resolver em PLA, PETG e ABS."
+categoria: problemas
+subcategoria: "Adesão e primeira camada"
+palavraChave: "impressão 3d soltando da mesa"
+palavrasSecundarias: ["peça soltando da mesa impressora 3d", "primeira camada não gruda", "warping impressão 3d", "impressão 3d empenando", "pla não gruda na mesa"]
+tags: ["problemas", "adesão", "primeira camada", "warping", "mesa"]
+imagem: "/img/capas/impressao-3d-soltando-da-mesa.webp"
+imagemAlt: "Ilustração de uma peça impressa com as pontas levantadas sobre a mesa, com sinal de erro"
+tipo: diagnostico
+popular: 88
+respostaCurta: "Na maioria dos casos, a peça solta da mesa por gordura na chapa (dedos), primeira camada alta demais ou temperatura da mesa fora da faixa. Lave a chapa com água morna e detergente, refaça o nivelamento ou o ajuste de altura (Z offset), use 55 a 60 °C para PLA e 70 a 80 °C para PETG, proteja a impressora de correntes de ar e, em peças grandes ou ABS, use brim e impressora fechada."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Causa nº 1:</strong> gordura na chapa. Lave com detergente."
+  - "<strong>Causa nº 2:</strong> primeira camada alta (bico longe da mesa)."
+  - "<strong>Causa nº 3:</strong> mesa fora da faixa do material."
+  - "<strong>Warping:</strong> corrente de ar, peça grande, ABS em impressora aberta."
+  - "Use <strong>brim</strong> em peças com cantos e base pequena."
+faq:
+  - q: "Por que a primeira camada não gruda na mesa?"
+    a: "As causas mais comuns são: chapa com gordura de dedo, bico longe demais da mesa (primeira camada sai redonda em vez de achatada), mesa fria ou filamento úmido. Comece lavando a chapa com detergente e conferindo o ajuste de altura da primeira camada."
+  - q: "O que é warping?"
+    a: "É o empenamento da peça: os cantos levantam da mesa porque o plástico encolhe ao esfriar. É mais comum em ABS e ASA, em peças grandes e retas e em ambientes com corrente de ar."
+  - q: "Cola em bastão ajuda a peça grudar?"
+    a: "Ajuda em chapas lisas e com materiais difíceis, e serve de separador no PETG em PEI liso, para a peça não arrancar pedaços da chapa. Em PEI texturizado limpo, normalmente não é necessária para PLA."
+  - q: "Posso limpar a mesa com álcool?"
+    a: "Álcool isopropílico ajuda a tirar uma digital rápida, mas não remove bem a gordura acumulada, especialmente em PEI texturizado. A limpeza que mais resolve é água morna com detergente. Nunca use acetona em chapas de PEI."
+  - q: "A peça gruda bem no começo e solta no meio da impressão. Por quê?"
+    a: "Geralmente por warping (a peça encolhe e puxa os cantos), corrente de ar, base pequena demais para a altura da peça ou o bico batendo em partes levantadas. Use brim, proteja de vento e, em peças altas e finas, aumente a base ou reduza a velocidade."
+relacionados:
+  - como-limpar-mesa-da-impressora-3d
+  - temperatura-do-filamento
+  - como-secar-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Peça soltando da mesa é **o problema mais comum da impressão 3D**, e a boa notícia é que quase sempre tem solução simples. A primeira camada é a fundação: se ela não gruda direito, o resto da impressão não tem onde se apoiar. Siga as causas abaixo **na ordem**, da mais provável para a menos provável.
+
+## Diagnóstico rápido
+
+| O que você vê | Causa provável | Solução |
+|---|---|---|
+| Primeira camada não gruda em lugar nenhum | Chapa engordurada ou bico longe | Lave a chapa e ajuste a altura |
+| Gruda em uma parte da mesa e não em outra | Mesa desnivelada ou suja num ponto | Recalibre e lave |
+| Primeira camada sai em "cordinhas" redondas | Bico alto demais | Baixe o Z offset |
+| Primeira camada transparente ou raspada | Bico baixo demais | Suba o Z offset |
+| Cantos levantam com o tempo (warping) | Encolhimento do material e vento | Brim, proteja de vento, fechada para ABS |
+| Solta no meio da impressão | Warping, base pequena ou bico batendo | Brim, menos velocidade, mais base |
+| Estala e faz bolhas também | Filamento úmido | Seque o rolo |
+
+## Causa 1: gordura na chapa (a mais comum)
+
+A gordura dos dedos cria uma película invisível onde o plástico não gruda. Basta pegar a chapa pelo meio uma vez para a próxima peça soltar exatamente ali.
+
+**Solução:** lave a chapa com **água morna e detergente neutro**, esfregando com esponja macia, enxágue bem e seque com papel toalha limpo. Depois, pegue a chapa só pelas bordas. O passo a passo completo está em [como limpar a mesa da impressora 3D](/manutencao/como-limpar-mesa-da-impressora-3d/).
+
+## Causa 2: primeira camada alta demais
+
+Se o bico está longe da mesa, o plástico cai em "cordinhas" redondas em vez de ser achatado contra a chapa, e fica pouco colado.
+
+**Solução:**
+- Em impressoras com **calibração automática** (como a Bambu Lab A1), rode a calibração de novo e confira se a chapa está bem encaixada, sem sujeira embaixo.
+- Em impressoras de ajuste manual, **baixe o Z offset** aos poucos (0,02 a 0,05 mm por vez) até as linhas saírem achatadas e encostando umas nas outras.
+- Se o bico estiver baixo demais, a camada sai transparente ou raspada: suba um pouco.
+
+## Causa 3: temperatura da mesa fora da faixa
+
+| Material | Mesa |
+|---|---|
+| PLA | 50 a 60 °C |
+| PETG | 70 a 85 °C |
+| TPU | 40 a 60 °C |
+| ABS | 95 a 110 °C |
+| ASA | 90 a 110 °C |
+
+Mesa fria demais não segura; quente demais no PLA deixa a base mole e deformada ("pé de elefante"). Veja todos os valores na [tabela de temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## Causa 4: corrente de ar e ambiente frio
+
+Ventilador, ar-condicionado e janela aberta esfriam um lado da peça mais rápido que o outro, e ela empena. Afaste a impressora do vento, feche a janela e, em dias frios, considere uma caixa ou tampa em volta da máquina.
+
+## Causa 5: warping (material que encolhe)
+
+Todo plástico encolhe ao esfriar, uns mais que outros. **ABS e ASA** encolhem bastante; peças grandes e retas puxam os cantos para cima.
+
+**Soluções:**
+- **Brim:** uma borda fina em volta da peça na primeira camada, que aumenta a área de contato. Remova depois.
+- **Cantos arredondados** no modelo, quando possível.
+- **Impressora fechada** para ABS e ASA, sem ventoinha de peça ou com ela bem baixa.
+- **Menos preenchimento** em peças muito grandes reduz a tensão interna.
+
+<Produto id="i4" selo="Fechada" descricao="Bambu Lab P1S Combo: fechada, mantém o ar quente em volta da peça e reduz o warping em ABS e ASA." />
+
+## Causa 6: filamento úmido
+
+Filamento com umidade estala, faz bolhas e gruda mal. Se você ouve chiados no bico, seque o rolo antes de mexer em mais nada: veja [como secar filamento](/filamentos/como-secar-filamento/).
+
+## Causa 7: chapa gasta
+
+Com muito uso, a superfície de PEI perde aderência em pontos onde as peças são impressas sempre. Lavar com detergente resolve na maioria das vezes. Se não resolver, alguns fabricantes indicam lixar levemente a chapa texturizada com lixa fina e lavar bem; em último caso, troque a chapa.
+
+## Dicas por material
+
+- **PLA:** mesa limpa resolve 90% dos casos. Ventoinha só a partir da segunda ou terceira camada.
+- **PETG:** gruda **demais** em PEI liso, a ponto de arrancar pedaços. Use cola em bastão como separador. Primeira camada um pouco mais alta que no PLA.
+- **TPU:** gruda fácil; o desafio costuma ser tirar a peça depois.
+- **ABS e ASA:** mesa quente, brim, impressora fechada e nada de vento.
+
+<Callout tipo="perigo">
+  <p>A mesa pode passar de 100 °C e o bico de 250 °C. Desligue o aquecimento e espere esfriar antes de lavar ou trocar a chapa. Nunca use acetona na chapa de PEI: ela danifica a superfície.</p>
+</Callout>
+
+## Prevenção
+
+1. Pegue a chapa só pelas bordas.
+2. Lave com detergente a cada poucas impressões, ou sempre que uma soltar.
+3. Guarde o filamento fechado com sílica.
+4. Mantenha a impressora longe de vento.
+5. Use brim em peças com base pequena, cantos vivos ou de ABS.
+
+## Resumo
+
+Antes de mudar configurações, faça o básico: **lave a chapa com detergente** e **confira a primeira camada**. Isso resolve a grande maioria dos casos. Se os cantos levantam aos poucos, é warping: brim, sem vento e, para ABS, impressora fechada. Está começando agora? Veja [como começar na impressão 3D](/primeiros-passos/como-comecar-na-impressao-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: guia de limpeza do PEI texturizado e solução de problemas de adesão.
+- Prusa Research: faixas de temperatura de mesa por material.
+- Fórum Bambu Lab: orientação oficial sobre detergente, álcool e acetona na chapa de PEI.

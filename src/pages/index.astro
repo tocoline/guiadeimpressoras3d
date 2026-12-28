@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Carrossel from '../components/Carrossel.astro';
+import SeloML from '../components/SeloML.astro';
+import TabelaComparativa from '../components/TabelaComparativa.astro';
+import { SITE, CATEGORIAS, CATEGORIA_SLUGS, TODAS_FERRAMENTAS, urlFerramenta } from '../site';
+import { VITRINES } from '../data/vitrines';
+import { FILAMENTOS, fmtFaixa } from '../data/filamentos';
+import { produtosDaVitrine, impressorasPopulares, IMPRESSORAS, porPopularidade, fmtPreco, fmtNum, fmtAval, nomeCurto } from '../lib/produtos';
+import { getPublicados, urlArtigo, capa } from '../lib/conteudo';
+
+const artigos = await getPublicados();
+const existe = (href: string) => artigos.some((a) => urlArtigo(a) === href);
+const cats = CATEGORIA_SLUGS.filter((c) => artigos.some((a) => a.data.categoria === c));
+const populares = [...artigos].sort((a, b) => b.data.popular - a.data.popular).slice(0, 6);
+const ultimos = [...artigos].sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime()).slice(0, 6);
+
+// Melhor de cada perfil: o mais popular (avaliações x nota).
+type Imp = (typeof IMPRESSORAS)[number];
+const melhor = (f: (p: Imp) => boolean) => [...IMPRESSORAS].filter(f).sort(porPopularidade)[0];
+const picks = [
+  { k: 'Compacta para começar', p: melhor((p) => p.tipo === 'fdm' && (p.larguraArea ?? 99) < 20 && !p.multicor), href: '/comparar/?tipo=fdm' },
+  { k: 'Multicolor', p: melhor((p) => p.tipo === 'fdm' && !!p.multicor && !p.fechada), href: '/comparar/?tipo=fdm' },
+  { k: 'Fechada (ABS e ASA)', p: melhor((p) => p.tipo === 'fdm' && !!p.fechada), href: '/comparar/?tipo=fdm' },
+  { k: 'Resina (detalhes finos)', p: melhor((p) => p.tipo === 'resina'), href: '/comparar/?tipo=resina' },
+].filter((x) => x.p);
+
+const problemas = [
+  { t: 'Impressão soltando da mesa', href: '/problemas/impressao-3d-soltando-da-mesa/', i: '🧲' },
+  { t: 'PLA ou PETG?', href: '/filamentos/pla-ou-petg/', i: '🧵' },
+  { t: 'Como secar filamento', href: '/filamentos/como-secar-filamento/', i: '🌡️' },
+  { t: 'Quanto custa imprimir uma peça', href: '/custos-e-renda/quanto-custa-imprimir-em-3d/', i: '💰' },
+  { t: 'Resina ou filamento?', href: '/resina/impressora-3d-de-resina-ou-filamento/', i: '💧' },
+  { t: 'Como começar do zero', href: '/primeiros-passos/como-comecar-na-impressao-3d/', i: '🚀' },
+  { t: 'Bambu Lab A1 vale a pena?', href: '/marcas-e-modelos/bambu-lab-a1-vale-a-pena/', i: '🏷️' },
+  { t: 'Como limpar a mesa', href: '/manutencao/como-limpar-mesa-da-impressora-3d/', i: '🧽' },
+].filter((p) => existe(p.href));
+
+const outros = ['filamento-pla', 'filamento-petg', 'secadores-de-filamento', 'impressoras-3d-resina', 'resinas'].map((s) => VITRINES.find((v) => v.slug === s)!).map((v) => ({ v, ps: produtosDaVitrine(v, 10) })).filter((x) => x.ps.length);
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Impressoras 3D mais populares no Mercado Livre',
+  itemListElement: impressorasPopulares(10).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeCurto(p), url: p.url })),
+}];
+---
+<Base title={`${SITE.name}: compare impressoras 3D e filamentos`} description={SITE.description} jsonld={jsonld}>
+  <section class="hero">
+    <HeroScene />
+    <div class="container">
+      <h1>Qual impressora 3D comprar e como imprimir bem desde a primeira peça</h1>
+      <p class="sub">Comparamos as impressoras 3D e os filamentos mais vendidos do Mercado Livre com dados reais de nota, avaliações e preço, e explicamos temperaturas, primeiros passos, problemas e custos.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="/comparar/">⚖️ Abrir o comparador</a>
+        <a class="btn alt" href="/calculadoras/custo-de-impressao/">💰 Quanto custa a peça?</a>
+      </div>
+      <nav class="hero-chips" aria-label="Atalhos">
+        <a href="/comparativos/melhor-impressora-3d-custo-beneficio/">Melhor custo-benefício</a>
+        <a href="/comparativos/melhor-impressora-3d-para-iniciantes/">Para iniciantes</a>
+        <a href="/marcas-e-modelos/bambu-lab-a1-ou-a1-mini/">A1 ou A1 Mini</a>
+        <a href="/filamentos/pla-ou-petg/">PLA ou PETG</a>
+        <a href="/filamentos/temperatura-do-filamento/">Temperaturas</a>
+        <a href="/comparativos/melhor-impressora-3d-de-resina/">Resina</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>As mais vendidas por perfil</h2><p>A campeã de avaliações em cada perfil, segundo o Mercado Livre.</p></div><a href="/comparar/">Comparar todas →</a></div>
+      <div class="picks">{picks.map(({ k, p, href }) => (
+        <article class="pick">
+          <span class="k">{k}</span>
+          <a href={p!.link} rel="sponsored nofollow noopener" target="_blank"><img src={p!.img} alt={p!.titulo} loading="eager" referrerpolicy="no-referrer" /></a>
+          <h3>{nomeCurto(p!)}</h3>
+          <p>★ {p!.nota?.toString().replace('.', ',')} ({fmtAval(p!.avaliacoes)} avaliações){p!.larguraArea ? ` · área ${fmtNum(p!.larguraArea)} cm` : ''}</p>
+          <p><strong>{fmtPreco(p!.preco)}</strong> (preço de referência) · <a href={href}>ver alternativas</a></p>
+          <a class="cp-btn" href={p!.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+        </article>
+      ))}</div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Tabela comparativa: top 10</h2><p>Toque no cabeçalho para ordenar por preço, nota ou área de impressão.</p></div><a href="/comparativos/melhor-impressora-3d-custo-beneficio/">Ver o ranking comentado →</a></div>
+      <TabelaComparativa limite={10} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Carrossel titulo="🏆 Campeãs de vendas" sub="As impressoras 3D com mais avaliações e notas altas no Mercado Livre." produtos={impressorasPopulares(14)} verTudo="/loja/" selos />
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Temperatura de cada filamento</h2><p>Faixas de referência dos fabricantes. A faixa impressa no rolo sempre tem prioridade.</p></div><a href="/filamentos/temperatura-do-filamento/">Guia completo →</a></div>
+      <div class="tc-scroll"><table class="mini-tempos">
+        <thead><tr><th>Filamento</th><th>Bico</th><th>Mesa</th><th>Impressora fechada</th></tr></thead>
+        <tbody>{FILAMENTOS.map((f) => <tr><td>{f.nome}</td><td>{fmtFaixa(f.bico)}</td><td>{fmtFaixa(f.mesa)}</td><td>{f.fechada}</td></tr>)}</tbody>
+      </table></div>
+      <div class="cta-loja"><strong>Quer também a secagem e a dica de cada material?</strong><a href="/calculadoras/temperatura-do-filamento/">Ver a tabela interativa</a></div>
+    </div>
+  </section>
+
+  {problemas.length > 0 && (
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head"><div><h2>Dúvidas e problemas mais comuns</h2><p>Respostas diretas, com o porquê.</p></div></div>
+        <div class="grid">{problemas.map((p) => <Card variant="problem" href={p.href} icon={p.i} title={p.t} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Filamentos, secadores e resina</h2><p>O que você vai comprar depois da impressora.</p></div><a href="/loja/">Ver a loja →</a></div>
+      {outros.map(({ v, ps }) => <Carrossel nivel={3} titulo={`${v.icone} ${v.nome}`} produtos={ps} verTudo={`/loja/${v.slug}/`} />)}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Calculadoras grátis</h2><p>Contas feitas para você, direto no navegador.</p></div><a href="/calculadoras/">Ver todas →</a></div>
+      <div class="grid">{TODAS_FERRAMENTAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal" id="assuntos">
+    <div class="container">
+      <div class="section-head"><div><h2>Assuntos</h2><p>Do comparativo à manutenção: tudo sobre impressão 3D.</p></div></div>
+      <div class="grid sm">{cats.map((c) => <Card variant="topic" href={`/${c}/`} icon={CATEGORIAS[c].icone} title={CATEGORIAS[c].nome} text={CATEGORIAS[c].descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Mais lidos</h2></div></div>
+      <div class="grid">{populares.map((a) => <Card href={urlArtigo(a)} image={capa(a)} alt={a.data.imagemAlt ?? a.data.title} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Últimos guias</h2></div></div>
+      <div class="grid">{ultimos.map((a) => <Card href={urlArtigo(a)} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>

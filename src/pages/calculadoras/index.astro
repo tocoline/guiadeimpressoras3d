@@ -1,0 +1,23 @@
+---
+import BlocoAfiliados from '../../components/BlocoAfiliados.astro';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Card from '../../components/Card.astro';
+import { SITE, CALCULADORAS, FERRAMENTAS_EXTRAS, TODAS_FERRAMENTAS, urlFerramenta } from '../../site';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' }, { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: `${SITE.url}/calculadoras/` } ] }, {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Calculadoras de impressão 3D', url: `${SITE.url}/calculadoras/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: TODAS_FERRAMENTAS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${urlFerramenta(c.slug)}`, name: c.nome })) },
+}];
+---
+<Base title="Calculadoras de impressão 3D grátis: custo, energia e filamento" description="Calculadoras grátis de impressão 3D: custo da peça, energia da impressora, metros de filamento por quilo e temperatura de bico, mesa e secagem." jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Ferramentas' }]} />
+    <h1>Calculadoras de impressão 3D</h1>
+    <p class="lead" style="max-width:760px">Ferramentas gratuitas que funcionam direto no navegador, para saber quanto custa cada peça, quanto a impressora gasta de energia, quantos metros tem o rolo e qual temperatura usar em cada filamento.</p>
+    <h2>Calculadoras</h2>
+    <div class="grid">{CALCULADORAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    <h2>Comparar modelos</h2>
+    <div class="grid">{FERRAMENTAS_EXTRAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+  </div>
+  <div class="container"><div class="prose"><BlocoAfiliados /></div></div>
+</Base>

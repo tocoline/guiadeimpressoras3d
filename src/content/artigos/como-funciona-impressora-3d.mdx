@@ -1,0 +1,113 @@
+---
+title: "Como funciona uma impressora 3D: do arquivo à peça pronta"
+seoTitle: "Como funciona uma impressora 3D? Explicação simples e completa"
+description: "Como funciona uma impressora 3D? Entenda o modelo 3D, o fatiador, o G-code, o bico, a mesa e as camadas, e as diferenças entre filamento e resina."
+categoria: primeiros-passos
+subcategoria: "Conceitos"
+palavraChave: "como funciona impressora 3d"
+palavrasSecundarias: ["como funciona a impressão 3d", "o que é impressora 3d", "como funciona uma impressora 3d de filamento", "o que é fatiador", "o que é g-code"]
+tags: ["primeiros passos", "fdm", "fatiador", "g-code", "conceitos"]
+imagem: "/img/capas/como-funciona-impressora-3d.webp"
+imagemAlt: "Ilustração de uma impressora 3D imprimindo uma peça, com lâmpada de ideia"
+tipo: guia
+popular: 75
+respostaCurta: "Uma impressora 3D de filamento derrete um fio de plástico num bico aquecido (por volta de 200 °C) e deposita a peça camada por camada sobre uma mesa, seguindo instruções (G-code) geradas por um programa chamado fatiador a partir de um modelo 3D. Cada camada tem em geral de 0,1 a 0,3 mm. Na impressora de resina, a luz UV de uma tela endurece camadas de resina líquida."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Modelo 3D</strong> (STL ou 3MF) → <strong>fatiador</strong> → <strong>G-code</strong> → impressora."
+  - "O bico derrete o filamento e desenha <strong>camada por camada</strong>."
+  - "Camadas de <strong>0,1 a 0,3 mm</strong> em geral."
+  - "A mesa aquecida segura a peça durante a impressão."
+  - "Resina: luz UV endurece resina líquida."
+faq:
+  - q: "O que é uma impressora 3D?"
+    a: "É uma máquina que cria objetos físicos a partir de um arquivo digital, adicionando material camada por camada. Por isso também é chamada de manufatura aditiva."
+  - q: "Quanto tempo leva para imprimir uma peça?"
+    a: "De poucos minutos a dias. Um chaveiro pode levar 15 minutos; um vaso médio, algumas horas; um capacete de cosplay, mais de um dia. O tempo depende do tamanho, da altura de camada, do preenchimento e da velocidade da máquina. O fatiador mostra a estimativa antes de imprimir."
+  - q: "O que é fatiador?"
+    a: "É o programa que transforma o modelo 3D em camadas e gera as instruções para a impressora: por onde o bico passa, quanto plástico sai, temperaturas e velocidades. Exemplos: Bambu Studio, OrcaSlicer, Cura e PrusaSlicer."
+  - q: "A peça impressa é oca?"
+    a: "Normalmente não totalmente: o fatiador faz paredes externas sólidas e um preenchimento interno em padrão de grade, favo ou giroide, com a porcentagem que você escolher. Isso economiza material e tempo e mantém a peça resistente."
+  - q: "Impressora 3D imprime qualquer coisa?"
+    a: "Imprime formas muito variadas, mas tem limites: partes no ar precisam de suporte, o tamanho é limitado pela área da máquina e cada material tem limites de calor e resistência. Peças com marcas e personagens também têm restrições de direito autoral para venda."
+relacionados:
+  - como-comecar-na-impressao-3d
+  - impressora-3d-de-resina-ou-filamento
+  - melhor-impressora-3d-para-iniciantes
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Uma impressora 3D faz o caminho contrário de uma fresa ou de um torno: em vez de tirar material de um bloco, ela **adiciona material camada por camada** até formar o objeto. Por isso o nome técnico é **manufatura aditiva**. A mais comum em casa é a de **filamento (FDM)**, e é por ela que vamos começar.
+
+## O caminho completo, em 4 etapas
+
+### 1. O modelo 3D
+Tudo começa com um arquivo 3D, geralmente nos formatos **STL** (só a forma) ou **3MF** (forma, cores e configurações). Você pode:
+
+- **Baixar** modelos prontos em bibliotecas como MakerWorld, Printables e Thingiverse.
+- **Criar** no computador, com programas como Tinkercad (gratuito, no navegador), Fusion ou Blender.
+- **Escanear** um objeto real com scanner 3D ou app de celular.
+
+### 2. O fatiador
+O fatiador (slicer) é o programa que **corta o modelo em camadas finas**, como fatias de pão, e calcula o caminho do bico em cada uma. Nele você escolhe:
+
+- **Altura de camada:** em geral de 0,08 a 0,28 mm com bico de 0,4 mm. Menor = mais detalhe e mais tempo.
+- **Paredes e preenchimento:** quantas voltas sólidas por fora e quanto material por dentro (10 a 20% resolve a maioria das peças decorativas).
+- **Suportes:** estruturas temporárias embaixo de partes que ficariam no ar.
+- **Material:** o perfil com temperaturas e velocidades do filamento.
+
+O fatiador mostra **quanto tempo** a impressão vai levar e **quantos gramas** de filamento vai gastar. Com esses números, você calcula o custo na [calculadora de custo de impressão](/calculadoras/custo-de-impressao/).
+
+### 3. O G-code
+O resultado do fatiador é um arquivo de instruções chamado **G-code**: uma lista de comandos como "aqueça o bico a 210 °C", "vá até a posição X, Y", "empurre 2 mm de filamento". A impressora só executa essas instruções.
+
+### 4. A impressão
+A impressora aquece o bico e a mesa, faz suas calibrações e começa a "desenhar" a primeira camada. Depois a mesa desce (ou o bico sobe) o equivalente a uma camada, e o processo se repete até a peça ficar pronta.
+
+## As partes de uma impressora de filamento
+
+| Parte | O que faz |
+|---|---|
+| Extrusora | Motor com engrenagens que puxa e empurra o filamento |
+| Hotend e bico | Parte aquecida (cerca de 190 a 260 °C) que derrete o filamento; o bico padrão tem 0,4 mm |
+| Mesa aquecida | Superfície onde a peça nasce; aquecida para a primeira camada grudar |
+| Chapa (PEI, por exemplo) | Superfície removível sobre a mesa; segura a peça quente e solta quando esfria |
+| Eixos e motores | Movem o bico e a mesa com precisão em X, Y e Z |
+| Ventoinha de peça | Resfria o plástico logo depois de sair do bico, para ele firmar |
+| Sensores | Medem a mesa, a temperatura e, em algumas, a vibração e o fluxo |
+
+Os termos estão explicados no [glossário de impressão 3D](/glossario/).
+
+### Cama móvel ou CoreXY?
+Nas impressoras de **cama móvel** (como a Bambu Lab A1 e a Ender-3), a mesa anda para frente e para trás e o bico anda para os lados. Nas **CoreXY** (como a Bambu Lab P1S), a mesa só desce e o bico anda em X e Y, o que permite mais velocidade e estrutura fechada.
+
+<Produto id="i2" selo="Cama móvel" descricao="Bambu Lab A1: impressora de cama móvel com calibração automática, uma das mais vendidas." />
+
+## E a impressora de resina?
+
+Na impressora de **resina (MSLA)**, não há bico. Uma **tela LCD** no fundo de um tanque de resina líquida acende a imagem de cada camada com luz ultravioleta, e a resina endurece só onde a luz bate. A plataforma sobe, a próxima camada é curada, e a peça vai saindo de cabeça para baixo. O resultado tem detalhe muito mais fino, mas a peça precisa ser **lavada e curada** depois. A comparação completa está em [resina ou filamento](/resina/impressora-3d-de-resina-ou-filamento/).
+
+## Por que as peças às vezes falham
+
+- **Primeira camada não gruda:** mesa suja, desnivelada ou fria. Veja [impressão soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+- **Fios e bolhas:** filamento úmido. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+- **Partes no ar caem:** faltou suporte ou ventilação.
+- **Camadas fracas:** temperatura baixa para a velocidade. Veja a [tabela de temperatura](/filamentos/temperatura-do-filamento/).
+
+<Callout tipo="perigo">
+  <p>O bico passa de 200 °C e a mesa pode passar de 60 °C, chegando a 100 °C ou mais em alguns materiais. Não toque durante a impressão, mantenha crianças e animais afastados e não deixe objetos inflamáveis perto da máquina.</p>
+</Callout>
+
+## Resumo
+
+Modelo 3D → fatiador → G-code → impressora derretendo plástico camada por camada. Entender essa sequência ajuda a escolher a máquina, a configurar as peças e a resolver problemas. Para dar o primeiro passo na prática, leia [como começar na impressão 3D](/primeiros-passos/como-comecar-na-impressao-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: base de conhecimento (fatiamento, altura de camada, preenchimento).
+- Bambu Lab Wiki: estrutura das impressoras da linha A e P.
+- All3DP: guias de conceitos de impressão 3D.

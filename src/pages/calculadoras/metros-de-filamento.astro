@@ -1,0 +1,64 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import { FILAMENTOS, metrosPorRolo, gramasPorMetro } from '../../data/filamentos';
+const fmt = (x: number, d = 0) => x.toLocaleString('pt-BR', { maximumFractionDigits: d });
+const pla = FILAMENTOS[0];
+const faq = [
+  { q: 'Quantos metros tem 1 kg de filamento PLA?', a: `Um rolo de 1 kg de PLA de 1,75 mm tem cerca de ${fmt(metrosPorRolo(pla.densidade))} metros, considerando densidade de ${pla.densidade.toString().replace('.', ',')} g/cm³. O número exato varia um pouco com a densidade de cada marca e cor.` },
+  { q: 'Por que 1 kg de ABS rende mais metros que 1 kg de PLA?', a: 'Porque o ABS é menos denso (cerca de 1,04 g/cm³ contra 1,24 do PLA). Com o mesmo peso, o fio fica mais comprido: um rolo de ABS de 1 kg de 1,75 mm tem perto de 400 metros.' },
+  { q: 'Quantas gramas tem 1 metro de filamento?', a: `Em 1,75 mm, um metro de PLA pesa cerca de ${fmt(gramasPorMetro(pla.densidade), 1)} g. Em 2,85 mm, o mesmo metro pesa quase 2,7 vezes mais, porque a seção do fio é maior.` },
+  { q: 'Dá para saber quanto filamento sobrou no rolo?', a: 'Sim: pese o rolo, desconte o peso do carretel vazio (muitas marcas informam no site; costuma ficar entre 150 e 250 g) e converta as gramas restantes em metros aqui.' },
+];
+---
+<Calc slug="metros-de-filamento"
+  title="Quantos metros tem 1 kg de filamento? Calculadora gramas e metros"
+  h1="Calculadora de metros e gramas de filamento"
+  description="Converta gramas em metros de filamento e metros em gramas para PLA, PETG, TPU, ABS e ASA, em 1,75 mm ou 2,85 mm, pela densidade de cada material."
+  resumo={[
+    `1 kg de PLA 1,75 mm ≈ <strong>${fmt(metrosPorRolo(pla.densidade))} metros</strong>.`,
+    `1 metro de PLA 1,75 mm ≈ <strong>${fmt(gramasPorMetro(pla.densidade), 1)} g</strong>.`,
+    'Material menos denso (ABS, ASA) rende <strong>mais metros</strong> por quilo.',
+    'Fórmula: metros = gramas ÷ (densidade × área do fio).',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-mf">
+    <div class="row">
+      <div><label for="mf-mat">Material</label><select id="mf-mat">{FILAMENTOS.map((f) => <option value={f.densidade}>{f.nome} ({f.densidade.toString().replace('.', ',')} g/cm³)</option>)}</select></div>
+      <div><label for="mf-d">Diâmetro do fio</label><select id="mf-d"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="mf-g">Gramas</label><input id="mf-g" type="number" inputmode="decimal" min="0" max="10000" step="1" value="1000" /></div>
+      <div><label for="mf-m">ou metros</label><input id="mf-m" type="number" inputmode="decimal" min="0" max="10000" step="0.1" placeholder="digite para converter" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Resultado:</p>
+      <p class="big" id="mf-res">—</p>
+      <p id="mf-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var F = function (v, d) { return v.toLocaleString('pt-BR', { maximumFractionDigits: d }); };
+      var modo = 'g';
+      function gpm() { var d = +$('mf-d').value; return +$('mf-mat').value * Math.PI * Math.pow(d / 2, 2); }
+      function calc() {
+        var g = gpm();
+        if (modo === 'm' && n('mf-m') > 0) { $('mf-res').textContent = F(n('mf-m') * g, 1) + ' g'; }
+        else { $('mf-res').textContent = F(n('mf-g') / g, 1) + ' metros'; }
+        $('mf-det').textContent = '1 metro deste fio pesa ' + F(g, 2) + ' g. Um rolo de 1 kg tem cerca de ' + F(1000 / g, 0) + ' metros.';
+      }
+      $('mf-g').addEventListener('input', function () { modo = 'g'; $('mf-m').value = ''; calc(); });
+      $('mf-m').addEventListener('input', function () { modo = 'm'; calc(); });
+      $('mf-mat').addEventListener('input', calc); $('mf-d').addEventListener('input', calc);
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Metros por rolo de 1 kg</h2>
+  <table>
+    <thead><tr><th>Material</th><th>Densidade</th><th>1,75 mm</th><th>2,85 mm</th></tr></thead>
+    <tbody>{FILAMENTOS.map((f) => <tr><td>{f.nome}</td><td>{f.densidade.toString().replace('.', ',')} g/cm³</td><td>≈ {fmt(metrosPorRolo(f.densidade))} m</td><td>≈ {fmt(metrosPorRolo(f.densidade, 1000, 2.85))} m</td></tr>)}</tbody>
+  </table>
+  <p>Densidades de referência das fichas técnicas de fabricantes (Prusament, Polymaker, Fillamentum). Cada marca e cor pode variar um pouco. Para o custo da peça, use a <a href="/calculadoras/custo-de-impressao/">calculadora de custo de impressão</a>; para escolher o material, veja <a href="/filamentos/pla-ou-petg/">PLA ou PETG</a>.</p>
+</Calc>

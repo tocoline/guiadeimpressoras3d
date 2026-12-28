@@ -1,0 +1,63 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, fmtReais, TARIFA_EXEMPLO } from '../../data/filamentos';
+const fmtKwh = (k: number) => `${k.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} kWh`;
+const faq = [
+  { q: 'Impressora 3D gasta muita energia?', a: 'Não. Imprimindo PLA, uma Bambu Lab A1 consome em média cerca de 95 W e uma A1 Mini cerca de 80 W, segundo a fabricante. Uma impressão de 10 horas na A1 gasta perto de 0,95 kWh, menos de R$ 1 com tarifa de R$ 0,90/kWh.' },
+  { q: 'Por que a fonte da impressora diz 350 W se ela gasta menos?', a: 'A potência da fonte é o máximo que ela pode entregar, usado no aquecimento inicial da mesa e do bico. Depois que as temperaturas estabilizam, o consumo médio cai bastante. Use a média na conta, não o valor da fonte.' },
+  { q: 'Imprimir ABS gasta mais que PLA?', a: 'Sim. ABS e ASA pedem mesa de 95 a 110 °C e bico mais quente, então a média de consumo sobe. Impressoras fechadas perdem menos calor e compensam parte disso.' },
+  { q: 'Como medir o consumo real da minha impressora?', a: 'Use uma tomada medidora de energia (medidor de consumo de tomada) entre a impressora e a parede e deixe uma impressão inteira rodar. Ela mostra os kWh acumulados, que é o número mais confiável para a conta.' },
+];
+---
+<Calc slug="consumo-de-energia"
+  title="Impressora 3D gasta muita energia? Calculadora de consumo"
+  h1="Calculadora de energia da impressora 3D"
+  description="Calcule quanto sua impressora 3D gasta de energia por impressão e por mês, em kWh e em reais, pelo modelo, pelas horas de impressão e pela tarifa."
+  resumo={[
+    'Consumo = <strong>potência média × horas</strong> (não use a potência da fonte).',
+    'Bambu Lab A1 imprimindo PLA: cerca de <strong>95 W</strong> de média.',
+    '10 horas na A1 ≈ <strong>0,95 kWh</strong>, menos de R$ 1 a R$ 0,90/kWh.',
+    'ABS e ASA gastam mais, por causa da mesa a 100 °C.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-ce">
+    <div class="row">
+      <div><label for="ce-tipo">Impressora</label><select id="ce-tipo">{CONSUMO.map((c) => <option value={c.watts} selected={c.slug === 'a1'}>{c.nome} (≈ {c.watts} W)</option>)}<option value="">Outra (digite a potência média)</option></select></div>
+      <div><label for="ce-w">Potência média (W)</label><input id="ce-w" type="number" inputmode="numeric" min="1" max="2000" step="1" value="95" /></div>
+    </div>
+    <div class="row">
+      <div><label for="ce-h">Horas de impressão por mês</label><input id="ce-h" type="number" inputmode="decimal" min="0.5" max="744" step="0.5" value="60" /></div>
+      <div><label for="ce-p">Horas desta peça</label><input id="ce-p" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" value="5" /></div>
+      <div><label for="ce-t">Tarifa (R$/kWh)</label><input id="ce-t" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.90" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Consumo e custo estimados por mês:</p>
+      <p class="big" id="ce-res">—</p>
+      <p id="ce-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      var K = function (v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 2 }); };
+      $('ce-tipo').addEventListener('input', function () { if (this.value) $('ce-w').value = this.value; calc(); });
+      function calc() {
+        var kw = n('ce-w') / 1000, mes = kw * n('ce-h'), peca = kw * n('ce-p');
+        $('ce-res').textContent = K(mes) + ' kWh · ' + R(mes * n('ce-t'));
+        $('ce-det').textContent = 'Esta peça: ' + K(peca) + ' kWh (' + R(peca * n('ce-t')) + '). Por hora de impressão: ' + R(kw * n('ce-t')) + '. Por ano, no mesmo ritmo: ' + R(mes * n('ce-t') * 12) + '.';
+      }
+      document.querySelectorAll('#calc-ce input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Consumo médio imprimindo PLA</h2>
+  <table>
+    <thead><tr><th>Impressora</th><th>Média</th><th>10 horas</th><th>Custo a R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh</th><th>Fonte</th></tr></thead>
+    <tbody>{CONSUMO.map((c) => { const k = (c.watts / 1000) * 10; return <tr><td>{c.nome}</td><td>{c.watts} W</td><td>{fmtKwh(k)}</td><td>{fmtReais(k * TARIFA_EXEMPLO)}</td><td>{c.fonte}</td></tr>; })}</tbody>
+  </table>
+  <p>O pico ao aquecer a mesa é bem maior que a média, mas dura poucos minutos. Para o custo total da peça (filamento, energia e desgaste), use a <a href="/calculadoras/custo-de-impressao/">calculadora de custo de impressão</a>. Guia completo: <a href="/custos-e-renda/quanto-custa-imprimir-em-3d/">quanto custa imprimir em 3D</a>.</p>
+  <Callout tipo="atencao"><p>Ligue a impressora direto na tomada ou em filtro de linha em bom estado, nunca em benjamim sobrecarregado. Em impressões longas, mantenha a área livre de papel e objetos inflamáveis e prefira não deixar a máquina rodando sem ninguém em casa.</p></Callout>
+</Calc>

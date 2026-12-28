@@ -1,0 +1,49 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { FILAMENTOS, fmtFaixa } from '../../data/filamentos';
+const faq = [
+  { q: 'Qual a temperatura do PLA?', a: 'Bico entre 190 e 230 °C e mesa entre 50 e 60 °C, segundo as faixas dos fabricantes. Comece pelo meio da faixa impressa no rolo e ajuste com uma torre de temperatura.' },
+  { q: 'Qual a temperatura do PETG?', a: 'Bico entre 220 e 250 °C e mesa entre 70 e 85 °C. O PETG gruda muito em PEI liso: use uma camada de cola em bastão como separador.' },
+  { q: 'Qual temperatura usar para secar filamento?', a: 'Em secador de filamento, cerca de 45 a 55 °C para PLA, 55 a 65 °C para PETG, 60 a 70 °C para TPU e 65 a 80 °C para ABS e ASA, por várias horas. Nunca passe da temperatura em que o material amolece: o PLA pode deformar e colar no carretel.' },
+  { q: 'Qual temperatura vale mais: a da tabela ou a do rolo?', a: 'A do rolo. Cada fabricante ajusta a fórmula, e as faixas desta tabela são referências gerais. Se o rolo indica outra faixa, siga o rolo.' },
+];
+---
+<Calc slug="temperatura-do-filamento"
+  title="Temperatura do filamento: PLA, PETG, TPU, ABS e ASA (tabela)"
+  h1="Temperatura de bico, mesa e secagem por filamento"
+  description="Tabela interativa com a temperatura do bico, da mesa e de secagem de PLA, PETG, TPU, ABS e ASA, além de impressora fechada, dificuldade e dica de cada material."
+  resumo={[
+    '<strong>PLA:</strong> bico 190 a 230 °C, mesa 50 a 60 °C.',
+    '<strong>PETG:</strong> bico 220 a 250 °C, mesa 70 a 85 °C.',
+    '<strong>ABS e ASA</strong> pedem mesa perto de 100 °C e impressora fechada.',
+    'A faixa impressa no <strong>rolo</strong> tem prioridade.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-tf">
+    <div class="row">
+      <div><label for="tf-mat">Filamento</label><select id="tf-mat">{FILAMENTOS.map((f) => <option value={f.slug}>{f.nome}</option>)}</select></div>
+    </div>
+    {FILAMENTOS.map((f, i) => (
+      <div class="result tf-r" data-mat={f.slug} hidden={i > 0} aria-live="polite">
+        <p class="big">Bico {fmtFaixa(f.bico)} · mesa {fmtFaixa(f.mesa)}</p>
+        <p>Secagem: {fmtFaixa(f.secagem)} por {fmtFaixa(f.horas, ' h')} · impressora fechada: {f.fechada.toLowerCase()} · dificuldade: {f.dificuldade.toLowerCase()}.</p>
+        <p><strong>Para que serve:</strong> {f.uso}</p>
+        <p><strong>Dica:</strong> {f.dica}</p>
+      </div>
+    ))}
+  </div>
+  <script is:inline>
+    (function () {
+      var s = document.getElementById('tf-mat');
+      s.addEventListener('input', function () { document.querySelectorAll('.tf-r').forEach(function (r) { r.hidden = r.dataset.mat !== s.value; }); });
+    })();
+  </script>
+  <h2 id="tabela">Tabela completa</h2>
+  <table>
+    <thead><tr><th>Filamento</th><th>Bico</th><th>Mesa</th><th>Secagem</th><th>Fechada</th></tr></thead>
+    <tbody>{FILAMENTOS.map((f) => <tr><td>{f.nome}</td><td>{fmtFaixa(f.bico)}</td><td>{fmtFaixa(f.mesa)}</td><td>{fmtFaixa(f.secagem)}, {fmtFaixa(f.horas, ' h')}</td><td>{f.fechada}</td></tr>)}</tbody>
+  </table>
+  <p>Faixas de bico e mesa do guia de materiais da Prusa; secagem pelos guias da Bambu Lab, Prusa e Elegoo. Guia completo com ajuste fino: <a href="/filamentos/temperatura-do-filamento/">temperatura do filamento</a>. Para secar sem secador próprio, veja <a href="/filamentos/como-secar-filamento/">como secar filamento</a>.</p>
+  <Callout tipo="perigo"><p>Bico e mesa passam de 200 °C e 100 °C: não toque durante nem logo depois da impressão. ABS e ASA liberam vapores com cheiro forte: imprima em local ventilado, longe de crianças e animais.</p></Callout>
+</Calc>

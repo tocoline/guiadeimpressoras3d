@@ -1,0 +1,70 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { CONSUMO } from '../../data/filamentos';
+const faq = [
+  { q: 'Como calcular o custo de uma peça impressa em 3D?', a: 'Some quatro partes: filamento (gramas da peça × preço do quilo ÷ 1000), energia (potência média × horas × tarifa), desgaste da máquina (horas × um valor por hora) e uma reserva para falhas. O fatiador informa as gramas e o tempo de cada peça.' },
+  { q: 'Onde vejo quantas gramas a peça vai gastar?', a: 'No fatiador (Bambu Studio, OrcaSlicer, Cura, PrusaSlicer). Depois de fatiar, ele mostra o peso estimado de filamento e o tempo de impressão. Some o filamento de suportes e, em impressoras multicolor, o material descartado nas trocas de cor.' },
+  { q: 'Como calcular o desgaste da impressora por hora?', a: 'Divida o preço da impressora pelas horas que você espera que ela dure até precisar de grandes reparos e some o gasto com peças de reposição (bicos, PEI, correias). Por exemplo, R$ 2.700 em 5.000 horas dá cerca de R$ 0,54 por hora. É uma estimativa sua: ajuste ao seu uso.' },
+  { q: 'Qual margem usar para vender peças impressas?', a: 'Não existe margem fixa. Além dos custos da máquina, entram o seu tempo de modelagem, acabamento e atendimento, embalagem, taxas do marketplace e frete. Calcule o custo aqui e depois compare com os preços praticados para peças parecidas.' },
+];
+---
+<Calc slug="custo-de-impressao"
+  title="Quanto custa imprimir em 3D? Calculadora de custo da peça"
+  h1="Calculadora de custo de impressão 3D"
+  description="Calcule o custo de uma peça impressa em 3D: filamento, energia, desgaste da impressora e reserva para falhas, com sugestão de preço de venda pela sua margem."
+  resumo={[
+    'Custo = <strong>filamento + energia + desgaste + falhas</strong>.',
+    'Filamento: <strong>gramas × preço do quilo ÷ 1000</strong>.',
+    'Gramas e tempo vêm do <strong>fatiador</strong>.',
+    'Energia costuma ser a menor parte: o filamento pesa mais.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-cu">
+    <div class="row">
+      <div><label for="cu-g">Filamento da peça (g)</label><input id="cu-g" type="number" inputmode="decimal" min="1" max="5000" step="1" value="120" /></div>
+      <div><label for="cu-kg">Preço do rolo de 1 kg (R$)</label><input id="cu-kg" type="number" inputmode="decimal" min="1" max="2000" step="1" value="100" /></div>
+      <div><label for="cu-h">Tempo de impressão (h)</label><input id="cu-h" type="number" inputmode="decimal" min="0.1" max="500" step="0.1" value="6" /></div>
+    </div>
+    <div class="row">
+      <div><label for="cu-imp">Impressora</label><select id="cu-imp">{CONSUMO.map((c) => <option value={c.watts} selected={c.slug === 'a1'}>{c.nome} (≈ {c.watts} W)</option>)}<option value="">Outra</option></select></div>
+      <div><label for="cu-w">Potência média (W)</label><input id="cu-w" type="number" inputmode="numeric" min="1" max="2000" step="1" value="95" /></div>
+      <div><label for="cu-t">Tarifa (R$/kWh)</label><input id="cu-t" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.90" /></div>
+    </div>
+    <div class="row">
+      <div><label for="cu-d">Desgaste da máquina (R$/h)</label><input id="cu-d" type="number" inputmode="decimal" min="0" max="50" step="0.05" value="0.50" /></div>
+      <div><label for="cu-f">Reserva para falhas (%)</label><input id="cu-f" type="number" inputmode="numeric" min="0" max="100" step="1" value="10" /></div>
+      <div><label for="cu-m">Margem de lucro (%)</label><input id="cu-m" type="number" inputmode="numeric" min="0" max="1000" step="5" value="100" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Custo da peça:</p>
+      <p class="big" id="cu-res">—</p>
+      <p id="cu-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      $('cu-imp').addEventListener('input', function () { if (this.value) $('cu-w').value = this.value; calc(); });
+      function calc() {
+        var fil = n('cu-g') * n('cu-kg') / 1000, ene = n('cu-w') / 1000 * n('cu-h') * n('cu-t'), des = n('cu-d') * n('cu-h');
+        var base = fil + ene + des, fal = base * n('cu-f') / 100, total = base + fal, venda = total * (1 + n('cu-m') / 100);
+        $('cu-res').textContent = R(total);
+        $('cu-det').textContent = 'Filamento ' + R(fil) + ' · energia ' + R(ene) + ' · desgaste ' + R(des) + ' · falhas ' + R(fal) + '. Com ' + n('cu-m') + '% de margem: ' + R(venda) + ' (sem contar seu tempo, embalagem, taxas e frete).';
+      }
+      document.querySelectorAll('#calc-cu input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="como">Como cada parte é calculada</h2>
+  <ul>
+    <li><strong>Filamento:</strong> gramas informadas pelo fatiador × preço do quilo ÷ 1000. Inclua suportes, brim e, em impressoras multicolor, o material descartado nas trocas.</li>
+    <li><strong>Energia:</strong> potência média × horas × tarifa. As médias da lista vêm da fabricante ou de medições publicadas; veja a <a href="/calculadoras/consumo-de-energia/">calculadora de energia</a>.</li>
+    <li><strong>Desgaste:</strong> um valor por hora que cobre a impressora e peças de reposição. Divida o preço da máquina pelas horas de vida que você espera dela.</li>
+    <li><strong>Falhas:</strong> uma porcentagem para cobrir impressões perdidas, que acontecem mesmo com máquina bem regulada.</li>
+  </ul>
+  <p>O preço do rolo já vem preenchido com um valor de exemplo: troque pelo que você pagou. Para converter gramas em metros, use a <a href="/calculadoras/metros-de-filamento/">calculadora de metros de filamento</a>. Para transformar isso em negócio, leia <a href="/custos-e-renda/como-ganhar-dinheiro-com-impressora-3d/">como ganhar dinheiro com impressora 3D</a>.</p>
+  <Callout tipo="dica"><p>Venda de peças com marca, personagem ou logotipo de terceiros pode violar direitos autorais e de marca, mesmo que o arquivo 3D seja gratuito. Confira a licença de cada modelo antes de vender.</p></Callout>
+</Calc>

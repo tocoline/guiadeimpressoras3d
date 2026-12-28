@@ -1,0 +1,114 @@
+---
+title: "Temperatura do filamento: tabela de PLA, PETG, TPU, ABS e ASA"
+seoTitle: "Temperatura do filamento PLA, PETG, TPU, ABS: tabela completa"
+description: "Qual a temperatura do PLA, PETG, TPU, ABS e ASA? Tabela de bico, mesa e secagem, como ajustar com torre de temperatura e sinais de temperatura errada."
+categoria: filamentos
+subcategoria: "Temperaturas"
+palavraChave: "temperatura do filamento"
+palavrasSecundarias: ["temperatura pla", "temperatura petg", "temperatura do bico pla", "temperatura da mesa pla", "temperatura abs impressora 3d", "temperatura tpu"]
+tags: ["temperatura", "pla", "petg", "tpu", "abs", "asa", "tabela"]
+imagem: "/img/capas/temperatura-do-filamento.webp"
+imagemAlt: "Ilustração de um rolo de filamento ao lado de um termômetro"
+tipo: tabela
+popular: 90
+calculadora: temperatura-do-filamento
+respostaCurta: "Faixas de referência dos fabricantes: PLA com bico de 190 a 230 °C e mesa de 50 a 60 °C; PETG com bico de 220 a 250 °C e mesa de 70 a 85 °C; TPU com bico de 220 a 240 °C e mesa de 40 a 60 °C; ABS com bico de 230 a 255 °C e mesa de 95 a 110 °C; ASA com bico de 235 a 260 °C e mesa de 90 a 110 °C. A faixa impressa no rolo tem prioridade; para achar o ponto ideal, imprima uma torre de temperatura."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PLA:</strong> bico 190–230 °C, mesa 50–60 °C."
+  - "<strong>PETG:</strong> bico 220–250 °C, mesa 70–85 °C."
+  - "<strong>TPU:</strong> bico 220–240 °C, mesa 40–60 °C."
+  - "<strong>ABS e ASA:</strong> mesa de 90 a 110 °C e impressora fechada."
+  - "Ajuste fino com uma <strong>torre de temperatura</strong>."
+faq:
+  - q: "Qual a temperatura ideal do PLA?"
+    a: "A faixa de referência é de 190 a 230 °C no bico e 50 a 60 °C na mesa. Muitos PLAs imprimem bem entre 200 e 215 °C. Use a faixa impressa no rolo como ponto de partida e ajuste com uma torre de temperatura."
+  - q: "Qual a temperatura do PETG?"
+    a: "Bico entre 220 e 250 °C e mesa entre 70 e 85 °C. Temperaturas mais altas melhoram a união entre camadas; mais baixas reduzem os fios."
+  - q: "O que acontece se a temperatura do bico estiver muito alta?"
+    a: "Aparecem fios, gotas, pontas derretidas, perda de detalhes e, em pontes e balanços, material caído. No PLA, temperatura alta demais também pode entupir o bico por amolecimento antes da hora."
+  - q: "E se estiver muito baixa?"
+    a: "Camadas mal unidas que se separam com a mão, extrusão falhando (falta de material), estalos do motor da extrusora e superfície áspera. É comum quando se imprime rápido demais para a temperatura."
+  - q: "Qual temperatura da mesa evita que a peça solte?"
+    a: "Fique na faixa do material: 55 a 60 °C para PLA, 70 a 80 °C para PETG. Subir a mesa além da faixa no PLA pode piorar, porque a base fica mole e deforma (pé de elefante). Mesa limpa costuma resolver mais que temperatura."
+relacionados:
+  - pla-ou-petg
+  - como-secar-filamento
+  - impressao-3d-soltando-da-mesa
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+A temperatura certa é o ajuste que mais muda o resultado de uma impressão em filamento. **Bico frio demais** deixa as camadas fracas; **quente demais** cria fios, gotas e perde detalhe. Na **mesa**, a temperatura certa segura a peça sem deformar a base. Esta é a tabela de referência que usamos em todo o site, com as faixas publicadas pelos fabricantes.
+
+## Tabela de temperatura por filamento
+
+| Filamento | Bico | Mesa | Secagem | Impressora fechada | Dificuldade |
+|---|---|---|---|---|---|
+| PLA | 190 a 230 °C | 50 a 60 °C | 45 a 55 °C, 4 a 6 h | Não precisa | Fácil |
+| PETG | 220 a 250 °C | 70 a 85 °C | 55 a 65 °C, 6 a 8 h | Não precisa | Média |
+| TPU (flexível) | 220 a 240 °C | 40 a 60 °C | 60 a 70 °C, 6 a 8 h | Não precisa | Média |
+| ABS | 230 a 255 °C | 95 a 110 °C | 65 a 80 °C, 4 a 8 h | Recomendada | Difícil |
+| ASA | 235 a 260 °C | 90 a 110 °C | 65 a 80 °C, 4 a 8 h | Recomendada | Difícil |
+
+**A faixa impressa no rolo sempre tem prioridade.** Cada fabricante ajusta a fórmula, e PLA "de alta velocidade", PLA seda (silk) e filamentos com carga (madeira, fibra de carbono) costumam ter faixas próprias. Use a versão interativa na [calculadora de temperatura por filamento](/calculadoras/temperatura-do-filamento/).
+
+## Por que existe uma faixa e não um número
+
+A temperatura ideal muda com:
+
+- **Velocidade de impressão:** quanto mais rápido, mais calor o bico precisa para derreter o filamento a tempo. Impressoras rápidas (como a linha Bambu Lab) costumam usar o topo da faixa.
+- **Diâmetro do bico:** bicos maiores (0,6 mm) empurram mais material e pedem um pouco mais de calor.
+- **Cor e aditivos:** pigmentos mudam o comportamento. Um PLA preto pode imprimir bem alguns graus diferente de um branco da mesma marca.
+- **O sensor da sua impressora:** a leitura de cada máquina varia alguns graus.
+
+## Como achar a temperatura ideal: torre de temperatura
+
+1. Baixe um modelo de **torre de temperatura** (há versões prontas no OrcaSlicer e em bibliotecas como Printables e MakerWorld).
+2. Configure a faixa do rolo, por exemplo de 230 °C embaixo até 190 °C em cima, mudando 5 °C a cada bloco.
+3. Imprima e compare os blocos: fios entre as torres, pontes, balanços e acabamento.
+4. Escolha o bloco com **menos fios e melhor ponte**, sem perder a união entre camadas. Tente quebrar a torre com a mão: se ela separa fácil numa altura, aquela temperatura é baixa demais.
+5. Salve o valor no perfil daquele rolo.
+
+## Sinais de temperatura errada
+
+| Sintoma | Provável causa | O que fazer |
+|---|---|---|
+| Fios entre as partes (stringing) | Bico quente demais ou filamento úmido | Baixe 5 °C e seque o rolo |
+| Camadas se separam com a mão | Bico frio demais | Suba 5 a 10 °C ou reduza a velocidade |
+| Extrusora estalando, falhas na linha | Bico frio para a velocidade | Suba a temperatura ou baixe a velocidade |
+| Base da peça alargada ("pé de elefante") | Mesa quente demais ou bico baixo demais | Baixe a mesa alguns graus |
+| Cantos levantando (warping) | Mesa fria, corrente de ar ou material que encolhe | Limpe a mesa, use brim, proteja de vento |
+| Detalhes derretidos em peças pequenas | Calor acumulado | Ventoinha mais forte ou imprima várias peças juntas |
+
+Se a peça está soltando, leia o guia completo de [impressão 3D soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+## Dicas por material
+
+- **PLA:** o mais tolerante. Comece perto de 205 a 215 °C e mesa a 55 a 60 °C, com ventoinha no máximo.
+- **PETG:** ventoinha entre 30 e 60%. Temperatura alta demais causa fios; baixa demais, camadas fracas. Gruda muito em PEI liso: use cola em bastão.
+- **TPU:** imprima devagar e com retração curta. Extrusão direta lida muito melhor com ele. Seque antes de usar.
+- **ABS e ASA:** precisam de mesa quente, ambiente sem corrente de ar e, de preferência, impressora fechada. Desligue ou reduza a ventoinha.
+
+## Filamento úmido muda tudo
+
+Um rolo que absorveu umidade estala, faz bolhas e muitos fios **mesmo na temperatura certa**. Antes de mexer na temperatura, veja se o problema não é umidade. A tabela acima traz as temperaturas de secagem; o passo a passo está em [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Secador" descricao="Sunlu S2: secador de filamento que permite imprimir direto da caixa aquecida." />
+
+<Callout tipo="perigo">
+  <p>Bico acima de 200 °C e mesa perto de 100 °C queimam na hora. Não toque e espere esfriar antes de trocar bico ou limpar a mesa. ABS e ASA liberam vapores com cheiro forte: imprima em local ventilado, longe de crianças e animais.</p>
+</Callout>
+
+## Resumo
+
+Use a **faixa do rolo** como ponto de partida, a **tabela acima** como referência e uma **torre de temperatura** para o ajuste fino. Se mudar de marca, cor ou velocidade, vale imprimir a torre de novo. Para escolher o material, veja [PLA ou PETG](/filamentos/pla-ou-petg/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: guia de materiais (faixas de bico e mesa) e guia de secagem de filamento.
+- Bambu Lab Wiki: guias de secagem e de materiais.
+- Elegoo: guia de secagem de filamento.
