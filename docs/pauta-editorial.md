@@ -141,3 +141,8 @@ Próximas ideias de filamentos: PLA alta temperatura (HTPLA), filamento reciclad
 - Produtos: i55 Snapmaker U1 (MLB74741413), i56 U1 + 2 kg filamento (MLB69558944). ProdutoRanking: "Multicolor: Sim (4 cores)".
 
 Próximas ideias U1: U1 ou Flashforge Creator 5 Pro, tampa superior vale a pena, U1 ou Kobra S1, impressão multimaterial PLA + TPU.
+
+## Snapmaker U1, lote 2 (publicado)
+
+- snapmaker-u1-ou-flashforge-creator-5, flashforge-creator-5-ou-creator-5-pro, snapmaker-u1-tampa-superior, snapmaker-u1-ou-anycubic-kobra-s1, impressao-multimaterial-pla-tpu, melhor-impressora-3d-toolchanger
+- Produtos: i57 Creator 5 Pro (MLB78629191), i58 Creator 5 (MLB80160087). Tampa oficial da U1 não está no ML (só de terceiros importadas).

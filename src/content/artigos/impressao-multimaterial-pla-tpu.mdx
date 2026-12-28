@@ -1,0 +1,82 @@
+---
+title: "Impressão multimaterial: PLA com TPU, suporte em PETG ou PVA na mesma peça"
+seoTitle: "Impressão multimaterial: PLA + TPU, PETG e PVA na mesma peça"
+description: "Como imprimir peças com dois materiais: PLA com TPU (partes macias), interface de suporte em PETG ou PVA. Quais grudam entre si e qual impressora usar."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "impressão multimaterial"
+palavrasSecundarias: ["pla e tpu na mesma peça", "multimaterial impressão 3d", "suporte petg pla", "suporte pva", "imprimir dois materiais"]
+tags: ["multimaterial", "pla", "tpu", "petg", "pva", "toolchanger"]
+imagem: "/img/capas/impressao-multimaterial-pla-tpu.webp"
+imagemAlt: "Ilustração de uma peça rígida com partes macias"
+tipo: guia
+popular: 58
+respostaCurta: "Impressão multimaterial é usar dois ou mais materiais na mesma peça: corpo rígido em PLA com partes macias em TPU (pés antiderrapantes, pegadores, articulações), ou suporte com interface em PETG ou PVA para soltar fácil. O segredo é saber quais materiais grudam entre si (PLA e TPU costumam unir bem; PLA e PETG grudam pouco, o que é ótimo para suporte). Impressoras toolchanger, como a Snapmaker U1, facilitam muito porque cada material tem seu bico; nas de troca de filamento, dá para fazer, com mais purga e cuidado com TPU no sistema."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Dois materiais na <strong>mesma peça</strong>."
+  - "<strong>PLA + TPU:</strong> partes macias."
+  - "<strong>PLA + PETG/PVA:</strong> suporte que solta fácil."
+  - "Saiba quais materiais <strong>grudam</strong> entre si."
+  - "<strong>Toolchanger</strong> facilita muito."
+faq:
+  - q: "PLA e TPU grudam entre si?"
+    a: "Costumam unir bem. Para peças que vão sofrer esforço na junção, use encaixes mecânicos (dentes, rabo de andorinha) além da adesão."
+  - q: "Por que usar PETG como interface de suporte em peça de PLA?"
+    a: "Porque PLA e PETG grudam pouco entre si. O suporte solta quase sozinho e deixa a face de baixo lisa."
+  - q: "Preciso de impressora toolchanger?"
+    a: "Não, mas ajuda. Em impressoras de troca de filamento (AMS e similares), cada troca gera purga e o TPU geralmente não deve passar pelo sistema."
+relacionados:
+  - snapmaker-u1-filamentos-e-configuracao
+  - filamento-pva-soluvel
+  - petg-ou-tpu
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Com impressoras multicoloridas, dá para ir além das cores: usar **materiais diferentes** na mesma peça. Um controle com **pegador macio**, uma caixa com **pés antiderrapantes**, um modelo com **suporte que solta sozinho**.
+
+## Combinações úteis
+
+| Combinação | Uso | Como se comportam |
+|---|---|---|
+| PLA + TPU | Pegadores, pés, articulações macias | Costumam unir bem |
+| PLA + PETG (interface) | Suporte que solta fácil | Grudam pouco (ótimo para suporte) |
+| PLA + PVA | Suporte solúvel em água | PVA dissolve depois |
+| PETG + TPU | Peças funcionais com partes macias | Costumam unir bem |
+
+Guias: [PVA solúvel](/filamentos/filamento-pva-soluvel/), [PETG ou TPU](/filamentos/petg-ou-tpu/) e [suporte](/primeiros-passos/suporte-impressao-3d/).
+
+## Qual impressora
+
+| Tipo | Multimaterial |
+|---|---|
+| Toolchanger (Snapmaker U1, Flashforge Creator 5) | Natural: cada material tem seu bico |
+| Troca de filamento (AMS, CFS, ACE, IFS) | Possível, com purga; TPU geralmente fora do sistema |
+| Uma cor só | Com pausa e troca manual, em camadas: [pausar a impressão](/primeiros-passos/pausar-impressao-3d-trocar-cor/) |
+
+Compare em [toolchanger ou AMS](/comparativos/impressora-3d-toolchanger-ou-ams/) e [Snapmaker U1: filamentos](/marcas-e-modelos/snapmaker-u1-filamentos-e-configuracao/).
+
+## Dicas de projeto
+
+- **Encaixes mecânicos** (dentes, rabo de andorinha) na junção PLA + TPU para peças que levam esforço.
+- **Interface de suporte** de 2 a 3 camadas em PETG ou PVA; o resto do suporte pode ser PLA.
+- **Temperaturas diferentes**: o fatiador usa a de cada material; em toolchanger, cada bico fica na sua.
+- **Filamento seco**, principalmente TPU, PETG e PVA: [como secar](/filamentos/como-secar-filamento/).
+
+<Produto id="i20" selo="TPU" descricao="TPU 95A Elegoo: para as partes macias." />
+
+<Produto id="i19" selo="PETG para interface" descricao="PETG Masterprint: interface de suporte em peças de PLA." />
+
+<Callout tipo="perigo">
+  <p>Bicos quentes (inclusive estacionados, em toolchangers): não toque. Peças multimaterial não substituem peças de segurança, vedações de gás ou utensílios para alimentos.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Snapmaker Wiki e Flashforge: multimaterial em toolchangers.
+- 3D Printing Industry: análise da Snapmaker U1 (combinações PLA + PETG e PETG + TPU).
+- Bambu Lab Wiki: suporte com interface de outro material e compatibilidade de TPU com o AMS.
