@@ -81,6 +81,16 @@ function arte(slug, cat) {
   if (s === 'melhor-filamento-para-bambu-lab-a1') return fdm(1020, 0.8) + rolo(1400, 600, 100, '#38BDF8') + trofeu(1440, 230);
   if (s === 'tipos-de-pla') return rolo(1000, 450, 140, '#FACC15') + rolo(1300, 450, 140, '#C4B5FD') + rolo(1150, 660, 110, '#FB923C');
   if (s === 'filamento-mais-barato') return rolo(1060, 480, 170, '#FB923C') + moeda(1430, 260, 0.9) + moeda(1460, 600, 0.6);
+  if (s === 'bambu-lab-a1-ou-creality-hi') return fdm(960, 0.75) + fdm(1360, 0.75, '#38BDF8');
+  if (s === 'bambu-lab-a1-ou-kobra-x') return fdm(960, 0.75, '#F472B6') + fdm(1360, 0.75, '#86EFAC') + ams(1160, 170);
+  if (s === 'bambu-lab-a1-ou-p1s') return fdm(960, 0.75) + fechada(1380, 0.75, '#38BDF8');
+  if (s === 'bambu-lab-p1s-ou-p2s') return fechada(990, 0.72) + fechada(1370, 0.72, '#86EFAC');
+  if (s === 'ender-3-v3-se-ou-bambu-lab-a1-mini') return fdm(960, 0.75, '#94A3B8') + fdm(1360, 0.6, '#FB923C');
+  if (s === 'bambu-lab-ou-creality') return fdm(960, 0.75) + fdm(1360, 0.75, '#38BDF8') + trofeu(1160, 200);
+  if (s === 'melhor-impressora-3d-fechada') return fechada(1080, 0.9) + trofeu(1450, 240);
+  if (s === 'melhor-impressora-3d-ate-2000-reais') return fdm(1060, 0.85) + moeda(1440, 250, 0.85) + trofeu(1450, 620);
+  if (s === 'melhor-impressora-3d-ate-5000-reais') return fechada(1060, 0.8, '#38BDF8') + moeda(1440, 250, 0.85) + moeda(1460, 520, 0.6) + trofeu(1440, 700);
+  if (s === 'elegoo-centauri-carbon-2-vale-a-pena') return fechada(1060, 0.85, '#F472B6') + placa(1450, 240, true);
   if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
   if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');
   if (cat === 'comparativos' || cat === 'marcas-e-modelos') return (s.includes('fechada') || s.includes('p1s') ? fechada(1080) : fdm(1080)) + trofeu(1450, 240);

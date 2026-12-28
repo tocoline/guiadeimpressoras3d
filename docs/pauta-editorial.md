@@ -45,7 +45,26 @@ Temas escolhidos pelo autocomplete do Google (pt-BR) em 28/12/2026. Marque [x] q
 - [x] comparativos/melhor-filamento-para-bambu-lab-a1
 - [x] comparativos/filamento-mais-barato
 
+## Lote 4 (comparativos de impressoras)
+- [x] marcas-e-modelos/bambu-lab-a1-ou-creality-hi
+- [x] marcas-e-modelos/bambu-lab-a1-ou-kobra-x
+- [x] marcas-e-modelos/bambu-lab-a1-ou-p1s
+- [x] marcas-e-modelos/bambu-lab-p1s-ou-p2s
+- [x] marcas-e-modelos/ender-3-v3-se-ou-bambu-lab-a1-mini
+- [x] marcas-e-modelos/bambu-lab-ou-creality
+- [x] marcas-e-modelos/elegoo-centauri-carbon-2-vale-a-pena
+- [x] comparativos/melhor-impressora-3d-fechada
+- [x] comparativos/melhor-impressora-3d-ate-2000-reais
+- [x] comparativos/melhor-impressora-3d-ate-5000-reais
+
 ## Próximas ideias (autocomplete)
+- bambu lab a1 ou creality k1c / k2 (levantar K2 no ML)
+- bambu lab a1 ou flashforge ad5x
+- bambu lab a1 ou a2l
+- creality hi ou ender 3 v3 ke
+- anycubic kobra s1 vale a pena
+- melhor impressora 3d profissional
+
 - pla ou petg para chaveiros
 - filamento resistente a gasolina / química
 - nylon: como imprimir
