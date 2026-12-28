@@ -134,8 +134,8 @@
   "modelo": "A2L",
   "tituloML": "Impressora 3D Bambu Lab A2l",
   "tipo": "fdm",
-  "larguraArea": 32,
-  "alturaArea": 35,
+  "larguraArea": 33,
+  "alturaArea": 32.5,
   "multicor": false,
   "fechada": false
  },

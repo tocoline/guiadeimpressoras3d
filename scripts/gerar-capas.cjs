@@ -90,6 +90,16 @@ function arte(slug, cat) {
   if (s === 'melhor-impressora-3d-fechada') return fechada(1080, 0.9) + trofeu(1450, 240);
   if (s === 'melhor-impressora-3d-ate-2000-reais') return fdm(1060, 0.85) + moeda(1440, 250, 0.85) + trofeu(1450, 620);
   if (s === 'melhor-impressora-3d-ate-5000-reais') return fechada(1060, 0.8, '#38BDF8') + moeda(1440, 250, 0.85) + moeda(1460, 520, 0.6) + trofeu(1440, 700);
+  if (s === 'bambu-lab-a1-ou-creality-k1c') return fdm(960, 0.75) + fechada(1380, 0.7, '#94A3B8');
+  if (s === 'bambu-lab-a1-ou-a2l') return fdm(940, 0.6) + fdm(1330, 0.95, '#86EFAC');
+  if (s === 'anycubic-kobra-s1-vale-a-pena') return fechada(1040, 0.85, '#38BDF8') + ams(1320, 200) + placa(1460, 640, true);
+  if (s === 'melhor-impressora-3d-profissional') return fechada(1000, 0.75) + fechada(1330, 0.6, '#94A3B8') + trofeu(1460, 230);
+  if (s === 'suporte-impressao-3d') return `<g transform="translate(1120 470)"><circle cx="0" cy="-150" r="110" fill="#FB923C"/><path d="M0 -40 V230 M0 60 L-120 -90 M0 60 L120 -90 M0 150 L-80 20 M0 150 L80 20" stroke="#CFC9E0" stroke-width="18" stroke-linecap="round" fill="none"/><rect x="-200" y="230" width="400" height="26" rx="8" fill="#2A1F5C"/></g>` + lampada(1460, 240);
+  if (s === 'litofania-impressao-3d') return `<g transform="translate(1100 470)"><rect x="-190" y="-230" width="380" height="460" rx="20" fill="#FEF3C7"/><circle cx="0" cy="-50" r="80" fill="#D6C7A1"/><path d="M-130 170 q130 -170 260 0" fill="#D6C7A1"/></g>` + lampada(1450, 260);
+  if (s === 'impressao-3d-articulada') return `<g transform="translate(1120 500)">${Array.from({ length: 6 }, (_, i) => `<rect x="${-300 + i * 105}" y="${-50 + Math.sin(i) * 60}" width="90" height="90" rx="22" fill="${['#FB923C','#F472B6','#38BDF8','#86EFAC','#FACC15','#C4B5FD'][i]}"/>`).join('')}</g>` + engrenagem(1450, 240, 60);
+  if (s === 'resina-lavavel-em-agua') return resinaImp(1020, 0.8) + garrafa(1360, 560) + gota(1460, 250, 0.7);
+  if (s === 'altura-de-camada-impressao-3d') return `<g transform="translate(1100 500)">${Array.from({ length: 10 }, (_, i) => `<rect x="-260" y="${-200 + i * 40}" width="220" height="32" rx="6" fill="#FB923C"/>`).join('')}${Array.from({ length: 20 }, (_, i) => `<rect x="40" y="${-200 + i * 20}" width="220" height="15" rx="4" fill="#38BDF8"/>`).join('')}</g>` + placa(1460, 240, true);
+  if (s === 'warping-impressao-3d') return curvo(1120, 620) + termometro(1450, 380) + `<rect x="880" y="690" width="460" height="22" rx="8" fill="#CFC9E0"/>`;
   if (s === 'elegoo-centauri-carbon-2-vale-a-pena') return fechada(1060, 0.85, '#F472B6') + placa(1450, 240, true);
   if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
   if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');

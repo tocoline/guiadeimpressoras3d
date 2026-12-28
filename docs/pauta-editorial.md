@@ -79,3 +79,11 @@ Temas escolhidos pelo autocomplete do Google (pt-BR) em 28/12/2026. Marque [x] q
 
 - secador de filamento vale a pena
 - como fazer o primeiro modelo 3d (Tinkercad)
+
+## Lote 5 (publicado)
+
+- bambu-lab-a1-ou-creality-k1c, bambu-lab-a1-ou-a2l, anycubic-kobra-s1-vale-a-pena, melhor-impressora-3d-profissional
+- suporte-impressao-3d, litofania-impressao-3d, impressao-3d-articulada, resina-lavavel-em-agua, altura-de-camada-impressao-3d, warping-impressao-3d
+- Correção: área da A2L (330 × 320 × 325 mm) em produtos.json e textos.
+
+Próximas ideias: a1 ou flashforge ad5x, creality hi ou ender 3 v3 ke, nylon (adicionar dados em filamentos.ts com fonte), filamento transparente, caneta 3D, preenchimento (infill), primeira camada perfeita, como pintar peça 3D, pós-processamento de PLA.

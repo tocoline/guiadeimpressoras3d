@@ -1,0 +1,131 @@
+---
+title: "Warping na impressão 3D: por que a peça empena e como resolver"
+seoTitle: "Warping na impressão 3D: por que a peça empena e como evitar"
+description: "Por que a peça empena (warping) na impressão 3D? Causas no PLA, PETG, ABS e ASA e como resolver: mesa limpa, temperatura, borda e câmara fechada."
+categoria: problemas
+subcategoria: "Aderência"
+palavraChave: "warping impressão 3d"
+palavrasSecundarias: ["peça empenando impressão 3d", "canto levantando impressão 3d", "warping abs", "warping pla", "como evitar warping", "empenamento impressão 3d"]
+tags: ["warping", "empenamento", "aderência", "abs", "asa", "mesa", "problemas"]
+imagem: "/img/capas/warping-impressao-3d.webp"
+imagemAlt: "Ilustração de uma peça com os cantos levantados na mesa"
+tipo: guia
+popular: 74
+respostaCurta: "Warping (empenamento) é quando os cantos da peça levantam da mesa durante a impressão. Acontece porque o plástico encolhe ao esfriar, e as camadas de cima puxam as de baixo. ABS e ASA empenam muito, PETG pouco e PLA quase nada. Para resolver: limpe a mesa, use a temperatura de mesa certa para o material, adicione borda (brim), evite corrente de ar e ventoinha forte nas primeiras camadas e, para ABS e ASA, use impressora fechada."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Causa: o plástico <strong>encolhe ao esfriar</strong>."
+  - "<strong>ABS e ASA</strong> empenam muito; PLA quase nada."
+  - "<strong>Mesa limpa</strong> e na temperatura certa."
+  - "<strong>Borda (brim)</strong> segura os cantos."
+  - "ABS e ASA: <strong>impressora fechada</strong>."
+faq:
+  - q: "O que é warping?"
+    a: "É o empenamento da peça: os cantos ou as bordas levantam da mesa enquanto ela imprime. A peça fica torta na base e, em casos graves, solta por completo."
+  - q: "Por que o ABS empena tanto?"
+    a: "O ABS encolhe mais ao esfriar que o PLA. Quando as camadas de cima esfriam e contraem, puxam as de baixo. Sem uma câmara quente e fechada, a diferença de temperatura é grande e o empenamento aparece."
+  - q: "PLA empena?"
+    a: "Pouco, mas pode empenar em peças grandes e planas, com mesa suja, mesa fria demais ou com vento direto na impressora."
+  - q: "Brim ou raft para evitar warping?"
+    a: "Comece pela borda (brim): ela aumenta a área de contato dos cantos e sai fácil. O raft (base completa) é para casos difíceis ou mesas irregulares, mas gasta mais material e deixa a face de baixo pior."
+  - q: "Cola em bastão ajuda?"
+    a: "Ajuda em algumas mesas e materiais, especialmente ABS e ASA, e funciona como separador para o PETG em PEI liso. Siga a recomendação do fabricante da mesa."
+relacionados:
+  - impressao-3d-soltando-da-mesa
+  - como-limpar-mesa-da-impressora-3d
+  - asa-ou-abs
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+export const abs = filamento('abs');
+export const asa = filamento('asa');
+
+Você deixou a impressão rodando e, horas depois, os **cantos da peça estão levantados** da mesa, ou ela soltou de vez. Esse é o **warping** (empenamento), um dos problemas mais comuns da impressão FDM, principalmente com **ABS e ASA**.
+
+## Por que acontece
+
+O plástico **encolhe ao esfriar**. A primeira camada gruda na mesa quente; as camadas de cima, ao esfriarem, contraem e **puxam** as de baixo para dentro. Nos cantos, onde a força se concentra, a peça descola e levanta.
+
+Quanto maior a **contração do material** e a **diferença de temperatura** entre a peça e o ar, maior o empenamento.
+
+## Quais filamentos empenam mais
+
+| Material | Tendência a empenar | Mesa recomendada | Fechada |
+|---|---|---|---|
+| PLA | Baixa | {fmtFaixa(pla.mesa)} | {pla.fechada} |
+| PETG | Baixa a média | {fmtFaixa(petg.mesa)} | {petg.fechada} |
+| ABS | Alta | {fmtFaixa(abs.mesa)} | {abs.fechada} |
+| ASA | Alta | {fmtFaixa(asa.mesa)} | {asa.fechada} |
+
+Faixas de referência; siga sempre o que está impresso no rolo. Tabela completa em [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## Como resolver, em ordem
+
+### 1. Limpe a mesa
+
+Gordura dos dedos é a causa número um de cantos soltando no PLA. Lave a placa com água e detergente neutro ou limpe com álcool isopropílico, conforme o tipo. Passo a passo em [como limpar a mesa da impressora 3D](/manutencao/como-limpar-mesa-da-impressora-3d/).
+
+### 2. Use a temperatura de mesa certa
+
+Mesa fria demais não segura a primeira camada. Use a faixa do material (tabela acima) e o perfil do fabricante.
+
+### 3. Confira a primeira camada
+
+Bico alto demais faz a primeira camada só "pousar" em vez de grudar. Rode a calibração automática ou ajuste o deslocamento Z. Mais em [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+### 4. Adicione borda (brim)
+
+A **borda** é um anel fino de plástico ao redor da peça, na primeira camada. Ela aumenta a área de contato dos cantos e sai com as mãos depois. Para ABS e ASA, use borda larga.
+
+### 5. Corte a corrente de ar
+
+Vento de janela, ventilador ou ar-condicionado batendo na impressora esfria a peça de forma desigual. Afaste a impressora ou use uma tampa ou caixa.
+
+### 6. Reduza a ventoinha nas primeiras camadas
+
+Para ABS e ASA, a ventoinha de resfriamento deve ficar baixa ou desligada; para PETG, moderada. Os perfis do fabricante já fazem isso.
+
+### 7. Para ABS e ASA: impressora fechada
+
+A solução definitiva é uma **câmara fechada**, que mantém o ar quente em volta da peça. Veja as opções em [melhor impressora 3D fechada](/comparativos/melhor-impressora-3d-fechada/).
+
+<Callout tipo="dica" titulo="Desenho da peça também conta">
+  <p>Cantos vivos de 90° empenam mais que cantos arredondados. Se você mesmo desenha, arredonde os cantos da base. Peças grandes e planas também empenam mais: considere dividir ou girar.</p>
+</Callout>
+
+## Cola em bastão e adesivos
+
+Em algumas mesas, **cola em bastão** ajuda o ABS e o ASA a grudar e funciona como **separador** para o PETG em PEI liso (que pode grudar demais e arrancar pedaços da placa). Siga a recomendação do fabricante da mesa.
+
+## Produtos que ajudam
+
+<Produto id="i30" selo="ABS" descricao="Filamento ABS Polimus 3D: precisa de mesa quente, borda e, de preferência, impressora fechada." />
+
+<Produto id="i22" selo="Filamento seco" descricao="Secador Sunlu S2: filamento úmido piora a aderência e a qualidade, especialmente no PETG." />
+
+<Callout tipo="perigo">
+  <p>Mesas de ABS e ASA passam de 90 °C: não toque na placa durante e logo após a impressão. ABS e ASA liberam vapores com cheiro forte: imprima em local ventilado, longe de quartos e de crianças. Álcool isopropílico é inflamável: use longe da mesa ligada e de chamas.</p>
+</Callout>
+
+## Checklist rápido
+
+| Sintoma | Primeira coisa a fazer |
+|---|---|
+| Cantos levantando no PLA | Limpar a mesa |
+| Peça inteira soltou | Primeira camada e temperatura de mesa |
+| ABS ou ASA empenando | Borda larga, sem vento, impressora fechada |
+| Empena só de um lado | Corrente de ar daquele lado |
+| Rachaduras entre camadas (ABS) | Câmara fechada e ventoinha baixa |
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: warping e aderência na mesa.
+- Bambu Lab Wiki: perfis de filamento e cuidados com a placa.
+- Guia de materiais da Prusa (faixas de temperatura de mesa).

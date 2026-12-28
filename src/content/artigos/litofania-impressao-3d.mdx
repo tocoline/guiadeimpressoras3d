@@ -1,0 +1,135 @@
+---
+title: "Litofania na impressão 3D: como transformar uma foto em luminária"
+seoTitle: "Litofania 3D: como fazer com foto, filamento e configuração"
+description: "Como fazer litofania na impressora 3D: escolher a foto, gerar o modelo grátis, PLA branco, impressão em pé, preenchimento 100% e luz de LED."
+categoria: primeiros-passos
+subcategoria: "Projetos"
+palavraChave: "litofania impressão 3d"
+palavrasSecundarias: ["litofania", "como fazer litofania", "litofania 3d foto", "luminária litofania", "litofania configuração", "litofania filamento"]
+tags: ["litofania", "projeto", "pla", "presente", "foto", "luminária"]
+imagem: "/img/capas/litofania-impressao-3d.webp"
+imagemAlt: "Ilustração de uma placa iluminada por trás com imagem"
+tipo: guia
+popular: 70
+respostaCurta: "Litofania é uma placa fina impressa em 3D com espessuras diferentes: contra a luz, as partes finas ficam claras e as grossas escuras, e aparece a foto. Para fazer: escolha uma foto com bom contraste, gere o modelo num site gratuito (como o ItsLitho) ou no próprio fatiador, imprima em PLA branco, em pé, com preenchimento 100% e camadas finas, e ilumine por trás com LED (não com lâmpada que esquenta)."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Partes <strong>finas</strong> ficam claras; <strong>grossas</strong>, escuras."
+  - "Use <strong>PLA branco</strong>, de preferência fosco."
+  - "Imprima <strong>em pé</strong> e com <strong>100% de preenchimento</strong>."
+  - "Gere o modelo grátis no <strong>ItsLitho</strong> ou no fatiador."
+  - "Ilumine com <strong>LED</strong>: o PLA amolece com calor."
+faq:
+  - q: "O que é litofania?"
+    a: "É uma imagem em relevo numa placa fina e translúcida. Sem luz, parece uma placa branca com textura; com luz por trás, as diferenças de espessura formam a foto em tons de cinza."
+  - q: "Qual filamento usar para litofania?"
+    a: "PLA branco é o padrão: imprime fácil, deixa passar luz e dá bom contraste. Branco fosco costuma dar resultado mais uniforme que o brilhante. Para litofania colorida, é preciso impressora multicolor e um gerador que separe as cores."
+  - q: "Por que imprimir a litofania em pé?"
+    a: "Em pé, a resolução da imagem vem dos movimentos X e Y do bico, que são mais precisos que a altura de camada. Deitada, a imagem fica em degraus visíveis."
+  - q: "Qual site usar para gerar a litofania?"
+    a: "O ItsLitho é um dos mais usados e tem versão gratuita. Alguns fatiadores, como o Cura, abrem uma imagem e geram o relevo direto. O Bambu Studio também aceita imagens para gerar placas."
+  - q: "Posso usar lâmpada comum atrás da litofania?"
+    a: "Prefira LED, que esquenta pouco. O PLA amolece perto de 55 °C, e uma lâmpada incandescente ou halógena próxima pode deformar a peça e aumentar o risco de acidente."
+relacionados:
+  - o-que-da-para-fazer-com-impressora-3d
+  - tipos-de-pla
+  - como-ganhar-dinheiro-com-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+A **litofania** é um dos projetos mais impressionantes que dá para fazer com uma impressora 3D comum: uma placa branca que, contra a luz, revela uma **foto em tons de cinza**. É presente clássico (fotos de família, de pets, de casamento) e um produto que vende bem para quem imprime por encomenda.
+
+## Como funciona
+
+A placa tem **espessuras diferentes** em cada ponto:
+
+- Onde a foto é **clara**, a placa é **fina** e deixa passar muita luz.
+- Onde a foto é **escura**, a placa é **grossa** e bloqueia a luz.
+
+Sem luz, você vê só um relevo branco. Com luz por trás, aparece a imagem.
+
+## Passo a passo
+
+### 1. Escolha a foto
+
+- **Bom contraste:** rosto bem iluminado, fundo simples.
+- **Pouca informação:** um ou dois rostos funcionam melhor que um grupo.
+- **Resolução razoável:** foto de celular atual resolve.
+- Ajuste brilho e contraste antes, se precisar.
+
+### 2. Gere o modelo
+
+| Ferramenta | Como |
+|---|---|
+| ItsLitho (site) | Envia a foto, escolhe formato (plana, curva, cilindro, caixa) e baixa o STL ou 3MF |
+| Cura | Abrir a imagem diretamente gera um relevo configurável |
+| Bambu Studio / OrcaSlicer | Importar imagem e ajustar espessura |
+
+Valores de partida comuns: **espessura mínima de cerca de 0,8 mm** e **máxima de 3 mm**, com uma borda mais grossa para dar firmeza. Os geradores já trazem padrões razoáveis.
+
+### 3. Configure o fatiador
+
+| Configuração | Valor sugerido | Por quê |
+|---|---|---|
+| Orientação | Em pé | Mais resolução na imagem |
+| Preenchimento | 100% | Variações de espessura precisam ser sólidas |
+| Altura de camada | 0,12 a 0,16 mm | Mais detalhe |
+| Velocidade | Moderada | Placa alta e fina balança |
+| Borda (brim) | Sim | Segura a placa em pé |
+| Costura (seam) | Atrás ou aleatória | Evita uma linha visível na frente |
+
+<Callout tipo="dica" titulo="Placa alta e fina">
+  <p>Impressa em pé, a litofania é uma peça alta e estreita. Uma borda (brim) larga e velocidade moderada evitam que ela balance ou descole. Em impressoras de cama móvel, como a A1, isso faz ainda mais diferença: veja <a href="/problemas/impressao-3d-soltando-da-mesa/">peça soltando da mesa</a>.</p>
+</Callout>
+
+### 4. Imprima em PLA branco
+
+O PLA branco é o padrão: deixa passar luz de forma uniforme e dá bom contraste. **Fosco** costuma ficar melhor que o brilhante. Evite PLA Silk: o brilho atrapalha a leitura da imagem. Diferenças entre os tipos em [tipos de PLA](/filamentos/tipos-de-pla/).
+
+<Produto id="i16" selo="PLA branco" descricao="PLA Masterprint 1 kg: escolha a cor branca no anúncio para litofanias." />
+
+### 5. Ilumine
+
+- **Fita de LED** ou **luz de LED** com base: esquenta pouco.
+- **Bases prontas** de luminária de litofania existem em sites de modelos 3D.
+- Teste a distância: luz muito perto pode criar um ponto mais claro.
+
+<Callout tipo="perigo">
+  <p>O PLA amolece perto de 55 °C. Use só luz de LED, não lâmpadas incandescentes ou halógenas encostadas na peça. Na montagem com fita de LED e fonte, use fonte certificada, não deixe fios desencapados e não deixe a luminária ligada sem ninguém por longos períodos.</p>
+</Callout>
+
+## Formatos que fazem sucesso
+
+- **Placa plana** com porta-retrato.
+- **Curva**, que fica em pé sozinha.
+- **Cilindro** para luminária de mesa.
+- **Caixa** com fotos em quatro lados.
+- **Coração** e outros formatos de presente.
+
+## Litofania colorida
+
+Com impressora **multicolor** (AMS, CFS, ACE), é possível fazer litofanias coloridas, empilhando camadas finas de cores diferentes. Exige gerador próprio e mais teste, mas o resultado impressiona. Veja se [a impressora multicolor vale a pena](/comparativos/impressora-3d-multicolor-vale-a-pena/).
+
+## Dá para vender?
+
+Sim: litofanias personalizadas são um dos produtos mais pedidos por quem vende impressão 3D. Calcule o custo com a [calculadora de custo de impressão](/calculadoras/custo-de-impressao/) e veja dicas de preço em [como ganhar dinheiro com impressora 3D](/custos-e-renda/como-ganhar-dinheiro-com-impressora-3d/). Use só fotos do cliente ou com autorização.
+
+## Problemas comuns
+
+| Problema | Causa provável |
+|---|---|
+| Imagem em degraus | Impressa deitada ou camadas grossas |
+| Pontinhos na imagem | Filamento úmido ou costura na frente |
+| Placa caiu | Sem borda ou velocidade alta |
+| Imagem fraca | Placa grossa demais ou foto sem contraste |
+| Imagem estourada | Placa fina demais ou luz forte demais |
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- ItsLitho: documentação do gerador de litofanias.
+- UltiMaker: abrir imagens e gerar relevo no Cura.
+- Prusa Knowledge Base: guia de litofanias.

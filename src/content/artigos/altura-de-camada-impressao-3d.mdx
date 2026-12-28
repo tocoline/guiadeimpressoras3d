@@ -1,0 +1,116 @@
+---
+title: "Altura de camada na impressão 3D: 0,08, 0,12, 0,2 ou 0,28 mm?"
+seoTitle: "Altura de camada na impressão 3D: qual usar e por quê"
+description: "Qual altura de camada usar na impressão 3D? Diferença entre 0,08, 0,12, 0,16, 0,20 e 0,28 mm em qualidade, tempo e resistência, e a regra do bico de 0,4 mm."
+categoria: primeiros-passos
+subcategoria: "Fatiamento"
+palavraChave: "altura de camada impressão 3d"
+palavrasSecundarias: ["altura de camada", "layer height", "0.2 mm altura de camada", "camada fina impressão 3d", "altura de camada bico 0.4"]
+tags: ["altura de camada", "fatiamento", "qualidade", "tempo", "bico", "iniciante"]
+imagem: "/img/capas/altura-de-camada-impressao-3d.webp"
+imagemAlt: "Ilustração de camadas finas e grossas lado a lado"
+tipo: guia
+popular: 72
+respostaCurta: "A altura de camada é a espessura de cada fatia que a impressora deposita. Com bico de 0,4 mm, 0,20 mm é o padrão equilibrado; 0,12 a 0,16 mm dá superfícies mais lisas em figuras, e 0,28 mm imprime bem mais rápido em peças funcionais. A regra prática é ficar entre 25% e 75% do diâmetro do bico (0,1 a 0,3 mm num bico de 0,4). Camadas mais finas aumentam muito o tempo e não deixam a peça mais forte."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Bico 0,4 mm: <strong>0,20 mm</strong> é o padrão."
+  - "<strong>0,12–0,16 mm</strong> para figuras e miniaturas."
+  - "<strong>0,28 mm</strong> para peças funcionais rápidas."
+  - "Regra: <strong>25% a 75%</strong> do diâmetro do bico."
+  - "Camada fina <strong>não deixa a peça mais forte</strong>."
+faq:
+  - q: "Qual a melhor altura de camada?"
+    a: "Para a maioria das peças com bico de 0,4 mm, 0,20 mm. Para figuras com detalhe, 0,12 a 0,16 mm. Para peças funcionais grandes, 0,24 a 0,28 mm."
+  - q: "Camada mais fina deixa a peça mais resistente?"
+    a: "Não necessariamente. A resistência depende mais de número de paredes, preenchimento, temperatura e material. Camadas um pouco mais grossas costumam ter boa adesão entre si."
+  - q: "Quanto tempo a mais leva uma camada de 0,12 mm?"
+    a: "A conta aproximada: 0,12 mm tem cerca de 1,7 vez mais camadas que 0,20 mm, então a impressão leva perto disso a mais. O fatiador mostra o tempo exato."
+  - q: "Qual a altura máxima com bico de 0,4 mm?"
+    a: "A regra prática é até cerca de 75% do diâmetro, ou 0,3 mm. Acima disso a adesão entre camadas piora. Para camadas mais grossas, troque para bico de 0,6 mm."
+  - q: "O que são camadas variáveis (adaptativas)?"
+    a: "É um recurso do fatiador que usa camadas finas só nas partes curvas e grossas nas retas, economizando tempo sem perder acabamento nas curvas."
+relacionados:
+  - como-comecar-na-impressao-3d
+  - suporte-impressao-3d
+  - quanto-custa-imprimir-em-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+A **altura de camada** (layer height) é a configuração que mais mexe ao mesmo tempo com **acabamento** e **tempo** de impressão. É a espessura de cada fatia de plástico que a impressora deposita. Mais fina, mais lisa e mais lenta; mais grossa, mais rápida e com degraus mais visíveis.
+
+## As alturas mais usadas (bico de 0,4 mm)
+
+| Altura | Acabamento | Tempo relativo* | Bom para |
+|---|---|---|---|
+| 0,08 mm | Muito liso | Cerca de 2,5× | Miniaturas pequenas, detalhes extremos |
+| 0,12 mm | Liso | Cerca de 1,7× | Figuras, bustos, peças de exibição |
+| 0,16 mm | Bom | Cerca de 1,25× | Figuras e peças decorativas |
+| 0,20 mm | Padrão | 1× (referência) | A maioria das peças |
+| 0,24 mm | Degraus visíveis | Cerca de 0,85× | Peças funcionais |
+| 0,28 mm | Degraus marcados | Cerca de 0,7× | Peças grandes e rápidas, rascunhos |
+
+*Estimativa só pelo número de camadas (0,20 ÷ altura). O tempo real também depende de velocidade, paredes e preenchimento: o fatiador mostra o valor exato.
+
+## A regra do bico
+
+A altura de camada deve ficar entre **25% e 75% do diâmetro do bico**:
+
+| Bico | Faixa recomendada |
+|---|---|
+| 0,2 mm | 0,05 a 0,15 mm |
+| 0,4 mm (padrão) | 0,1 a 0,3 mm |
+| 0,6 mm | 0,15 a 0,45 mm |
+| 0,8 mm | 0,2 a 0,6 mm |
+
+Acima de 75%, o bico não "esmaga" o plástico o suficiente e a adesão entre camadas piora. Para peças grandes e rápidas, é melhor **trocar para bico de 0,6 mm** que forçar camadas grossas no 0,4.
+
+<Callout tipo="dica" titulo="Use os perfis prontos">
+  <p>Os fatiadores das marcas (Bambu Studio, Creality Print, Anycubic Slicer) e o OrcaSlicer têm perfis prontos como "0,12 mm Fine", "0,20 mm Standard" e "0,28 mm Extra Draft". Comece por eles e ajuste só se precisar.</p>
+</Callout>
+
+## Camada fina deixa a peça mais forte?
+
+**Não necessariamente.** A resistência de uma peça FDM depende mais de:
+
+- **Número de paredes** (perímetros): o que mais pesa.
+- **Preenchimento** (percentual e padrão).
+- **Temperatura** do bico: mais quente, melhor união das camadas.
+- **Material:** veja [o filamento mais resistente](/filamentos/filamento-mais-resistente/).
+
+Camadas muito finas têm mais "costuras" entre si. Para peças funcionais, 0,20 a 0,28 mm com mais paredes costuma ser melhor que 0,12 mm.
+
+## Altura de camada variável
+
+Fatiadores modernos têm **altura de camada adaptativa** (ou variável): camadas finas nas partes curvas e inclinadas, onde os degraus aparecem, e grossas nas partes retas. Resultado: acabamento perto de 0,12 mm nas curvas com tempo perto de 0,20 mm.
+
+## Primeira camada
+
+A **primeira camada** costuma ser um pouco mais grossa (0,2 mm ou mais) que as demais, mesmo em perfis finos: ela compensa pequenas irregularidades da mesa e gruda melhor. Não reduza sem motivo. Problemas de aderência em [peça soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+## Tempo e custo
+
+Camadas mais finas não gastam mais filamento (a peça tem o mesmo volume), mas gastam **mais horas** de máquina e de energia. Faça a conta na [calculadora de consumo de energia](/calculadoras/consumo-de-energia/) e na [calculadora de custo](/calculadoras/custo-de-impressao/).
+
+## Resumo prático
+
+- **Figura para exibir:** 0,12 mm (ou adaptativa).
+- **Peça comum:** 0,20 mm.
+- **Peça funcional grande:** 0,24 a 0,28 mm, com mais paredes.
+- **Peça enorme e rápida:** bico 0,6 mm com 0,3 mm.
+
+<Produto id="i32" selo="Peça de reposição" descricao="Bico (hotend) original Bambu Lab série A 0,4 mm, para A1 e A1 Mini. A Bambu Lab também vende versões de outros diâmetros." />
+
+<Callout tipo="perigo">
+  <p>Ao trocar o bico, desligue a impressora ou siga o procedimento do fabricante e espere o hotend esfriar: ele passa de 200 °C. Não toque no bico logo após imprimir.</p>
+</Callout>
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Knowledge Base: altura de camada e camadas variáveis.
+- Bambu Lab Wiki: perfis de processo e troca de bico.
+- UltiMaker: configurações de qualidade e altura de camada adaptativa no Cura.
