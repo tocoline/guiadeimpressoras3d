@@ -146,3 +146,11 @@ Próximas ideias U1: U1 ou Flashforge Creator 5 Pro, tampa superior vale a pena,
 
 - snapmaker-u1-ou-flashforge-creator-5, flashforge-creator-5-ou-creator-5-pro, snapmaker-u1-tampa-superior, snapmaker-u1-ou-anycubic-kobra-s1, impressao-multimaterial-pla-tpu, melhor-impressora-3d-toolchanger
 - Produtos: i57 Creator 5 Pro (MLB78629191), i58 Creator 5 (MLB80160087). Tampa oficial da U1 não está no ML (só de terceiros importadas).
+
+## Peças de reposição Bambu Lab (publicado)
+
+- pecas-de-reposicao-bambu-lab, hotend-bambu-lab-a1, hotend-bambu-lab-p1s-x1, placa-de-impressao-bambu-lab, manutencao-bambu-lab-a1
+- Produtos: i59 hotend A1 0,2 original, i60 hotend A1 0,4 aço endurecido, i61 hotend P1/X1 0,4 endurecido, i62 placa PEI 257 mm, i63 BIQU Cryogrip Pro Frostbite, i64 placa A1 Mini. Regra de vitrine de peças inclui placas.
+- Sem anúncio de catálogo bom para tubo PTFE, kit de manutenção oficial e peças do AMS.
+
+Próximas ideias: manutenção da P1S, peças do AMS Lite, cortador de filamento, correias, ventoinhas.

@@ -1,0 +1,89 @@
+---
+title: "Placa de impressão Bambu Lab: texturizada, lisa, Cool Plate ou Engineering?"
+seoTitle: "Placa de impressão Bambu Lab: qual comprar para cada filamento"
+description: "Qual placa de impressão comprar para a Bambu Lab? Texturizada, lisa, dupla face, Cool Plate e Engineering: filamentos, cola, limpeza e compatíveis."
+categoria: manutencao
+subcategoria: "Peças"
+palavraChave: "placa de impressão bambu lab"
+palavrasSecundarias: ["placa pei bambu lab", "placa texturizada bambu lab", "cool plate", "engineering plate", "placa a1 mini", "mesa bambu lab"]
+tags: ["bambu lab", "placa", "pei", "cool plate", "engineering plate", "mesa"]
+imagem: "/img/capas/placa-de-impressao-bambu-lab.webp"
+imagemAlt: "Ilustração de placas de impressão texturizada e lisa"
+tipo: guia
+popular: 66
+respostaCurta: "A placa texturizada (PEI em pó sobre aço) é a mais versátil: gruda bem a maioria dos filamentos sem cola e solta a peça quando esfria, deixando textura na base. A lisa (filme de PEI) dá base lisa e fosca; segundo a Bambu Lab, só o PLA dispensa adesivo nela, os demais pedem cola para não arrancar o filme. A Cool Plate é para PLA com mesa mais fria, e a Engineering serve para materiais técnicos com cola. Lave com água morna e detergente, com a placa fria."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Texturizada:</strong> a mais versátil, quase sem cola."
+  - "<strong>Lisa:</strong> base lisa; cola para tudo que não for PLA."
+  - "<strong>Cool Plate:</strong> PLA com mesa fria."
+  - "<strong>Engineering:</strong> técnicos, com cola."
+  - "Limpe com <strong>água morna e detergente</strong>."
+faq:
+  - q: "Qual a melhor placa para a Bambu Lab A1?"
+    a: "A texturizada PEI, que já vem com a A1: gruda bem PLA, PETG, TPU e outros, e solta a peça quando esfria. Uma lisa ou dupla face é um bom complemento para bases lisas."
+  - q: "Precisa de cola na placa lisa?"
+    a: "Segundo a Bambu Lab, na placa lisa de PEI só o PLA dispensa adesivo; para os outros materiais, use cola para não danificar o filme de PEI."
+  - q: "Placa compatível funciona?"
+    a: "Muitas funcionam, desde que tenham o tamanho certo (257 × 257 mm para A1, P1 e X1; menor para a A1 Mini). Confira as avaliações e o tipo de superfície."
+  - q: "Como limpar a placa?"
+    a: "Lave com água morna e detergente, com a placa fria. Evite tocar na superfície com os dedos."
+relacionados:
+  - como-limpar-mesa-da-impressora-3d
+  - primeira-camada-impressao-3d
+  - pecas-de-reposicao-bambu-lab
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+
+A placa de impressão é a peça que mais influencia a **primeira camada**. A Bambu Lab oferece vários tipos, e o mercado tem muitas **compatíveis**. Entenda as diferenças antes de comprar.
+
+## Tipos de placa
+
+| Placa | Superfície | Melhor para | Cola |
+|---|---|---|---|
+| Texturizada (PEI em pó) | Áspera, deixa textura | Quase tudo (PLA, PETG, TPU, ABS, ASA) | Raramente |
+| Lisa (filme de PEI) | Lisa e fosca | PLA com base lisa | Sim para tudo que não for PLA |
+| Dupla face | Texturizada de um lado, lisa do outro | Quem quer as duas | Conforme o lado |
+| Cool Plate | Lisa, para mesa fria | PLA | Conforme a Bambu Lab |
+| Engineering | Lisa | Materiais técnicos | Sim |
+
+Segundo a Bambu Lab, a placa **texturizada** é feita de PEI em pó sobre aço, gruda muito bem na maioria dos casos **sem adesivo** e tem revestimento resistente. Na **lisa**, só o **PLA** dispensa adesivo; os demais materiais pedem cola para não arrancar o filme.
+
+## Tamanho
+
+- **A1, P1P, P1S, X1C**: 257 × 257 mm (conforme os anúncios).
+- **A1 Mini**: placa própria, menor.
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i62", "i63", "i64"]} titulo="Placas para Bambu Lab" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<ProdutoRanking posicao={1} id="i62" selo="PEI 257 mm" resumo="Placa PEI/PEY 257 × 257 mm compatível com A1, P1 e X1." pros={["Preço", "Avaliações"]} contras={["Compatível, não original"]} paraQuem="Placa reserva ou segunda superfície." />
+
+<ProdutoRanking posicao={2} id="i63" selo="Mesa fria" resumo="BIQU Cryogrip Pro Frostbite 257 × 257 mm: superfície para imprimir com mesa mais fria." pros={["Aderência com mesa fria"]} contras={["Mais cara"]} paraQuem="Quem imprime muito PLA." />
+
+<ProdutoRanking posicao={3} id="i64" selo="A1 Mini" resumo="Placa PEI texturizada dupla face para a A1 Mini." pros={["Dupla face"]} contras={["Só A1 Mini"]} paraQuem="Donos da A1 Mini." />
+
+## Cuidados
+
+- **Lave** com água morna e detergente, com a placa **fria**: [como limpar a mesa](/manutencao/como-limpar-mesa-da-impressora-3d/).
+- **Não toque** a superfície com os dedos.
+- **PETG** gruda demais em superfícies lisas: use cola como separador.
+- **Escolha a placa certa no Bambu Studio**: a temperatura da mesa muda conforme o tipo.
+
+<Callout tipo="perigo">
+  <p>A mesa passa de 60 °C (e de 100 °C em ABS/ASA): espere esfriar antes de retirar a placa. Placas magnéticas podem prender os dedos ao encaixar: alinhe pelos pinos traseiros.</p>
+</Callout>
+
+Primeira camada perfeita: [guia](/problemas/primeira-camada-impressao-3d/). Outras peças: [peças de reposição Bambu Lab](/manutencao/pecas-de-reposicao-bambu-lab/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: placas de impressão (texturizada, lisa, adesivos) e tabela de temperaturas por placa.
+- All3DP: guia de placas da Bambu Lab.
+- Anúncios do Mercado Livre (nota, avaliações, preço e compatibilidade).

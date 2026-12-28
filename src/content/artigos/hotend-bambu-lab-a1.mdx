@@ -1,0 +1,88 @@
+---
+title: "Hotend da Bambu Lab A1 e A1 Mini: bico 0,2, 0,4, 0,6 ou aço endurecido?"
+seoTitle: "Hotend Bambu Lab A1 e A1 Mini: qual comprar e como trocar"
+description: "Qual hotend comprar para a Bambu Lab A1 e A1 Mini? Bico 0,2 para detalhe, 0,4 padrão, 0,6 e 0,8 para velocidade, aço endurecido e como trocar."
+categoria: manutencao
+subcategoria: "Peças"
+palavraChave: "hotend bambu lab a1"
+palavrasSecundarias: ["bico bambu lab a1", "hotend a1 mini", "bico 0.2 bambu lab", "hotend aço endurecido a1", "trocar bico bambu lab a1"]
+tags: ["bambu lab", "a1", "a1 mini", "hotend", "bico", "aço endurecido"]
+imagem: "/img/capas/hotend-bambu-lab-a1.webp"
+imagemAlt: "Ilustração de um hotend de troca rápida e bicos de tamanhos diferentes"
+tipo: guia
+popular: 68
+respostaCurta: "A Bambu Lab A1 e a A1 Mini usam hotend de troca rápida: o bico vem montado no conjunto e sai sem ferramentas complicadas, seguindo o guia oficial. O 0,4 mm é o padrão; o 0,2 mm dá mais detalhe para miniaturas (mais lento); 0,6 e 0,8 mm imprimem mais rápido peças grandes. Para filamentos abrasivos (fibra de carbono, brilha no escuro, metal), use aço endurecido. Esses hotends não servem na P1S nem na X1."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "Hotend de <strong>troca rápida</strong>."
+  - "<strong>0,4 mm</strong> padrão; <strong>0,2</strong> detalhe; <strong>0,6/0,8</strong> velocidade."
+  - "<strong>Aço endurecido</strong> para abrasivos."
+  - "Não serve na <strong>P1S/X1</strong>."
+  - "Informe o diâmetro no <strong>fatiador</strong>."
+faq:
+  - q: "Como trocar o bico da Bambu Lab A1?"
+    a: "Siga o guia oficial no wiki da Bambu Lab: o hotend da série A é de troca rápida, preso por uma trava. Faça com a impressora fria, conforme o procedimento, e depois rode a calibração."
+  - q: "Hotend 0,2 mm vale a pena?"
+    a: "Para miniaturas e detalhes finos, sim. Ele é mais lento e mais sujeito a entupir; não use com filamentos com fibra."
+  - q: "Preciso de bico de aço endurecido?"
+    a: "Só para filamentos abrasivos: com fibra de carbono ou vidro, que brilham no escuro ou com pó de metal. Para PLA, PETG e TPU, o bico padrão basta."
+  - q: "O hotend da A1 serve na A1 Mini?"
+    a: "Os anúncios do levantamento indicam compatibilidade entre A1 e A1 Mini (e alguns também a A2L). Confira no anúncio e no site da Bambu Lab."
+relacionados:
+  - pecas-de-reposicao-bambu-lab
+  - como-trocar-bico-impressora-3d
+  - altura-de-camada-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+
+O hotend da **Bambu Lab A1** e da **A1 Mini** é de **troca rápida**: o bico vem montado no conjunto e sai em poucos minutos. Isso facilita ter mais de um tamanho de bico e trocar conforme o projeto.
+
+## Qual diâmetro
+
+| Bico | Para quê | Atenção |
+|---|---|---|
+| 0,2 mm | Miniaturas, textos pequenos, detalhes | Lento, entope mais; sem fibra |
+| 0,4 mm | Padrão, quase tudo | — |
+| 0,6 mm | Peças grandes e funcionais, filamentos com fibra | Menos detalhe |
+| 0,8 mm | Peças enormes e rápidas | Detalhe baixo |
+
+A altura de camada acompanha o bico: [altura de camada](/primeiros-passos/altura-de-camada-impressao-3d/).
+
+## Aço inox ou endurecido
+
+- **Inox (padrão):** PLA, PETG, TPU.
+- **Endurecido:** filamentos abrasivos: [fibra de carbono](/filamentos/filamento-fibra-de-carbono/), [brilha no escuro](/filamentos/filamento-brilha-no-escuro/), [metálico](/filamentos/filamento-metalico/).
+
+## Opções no Mercado Livre
+
+<TabelaComparativa ids={["i32", "i59", "i60"]} titulo="Hotends para Bambu Lab A1 e A1 Mini" legenda="Mercado Livre. Clique no cabeçalho para ordenar." />
+
+<ProdutoRanking posicao={1} id="i32" selo="Padrão original" resumo="Hotend original Bambu Lab série A 0,4 mm em aço inox, o mesmo que vem na impressora." pros={["Original", "Uso geral"]} contras={["Não para abrasivos"]} paraQuem="Reserva para o dia a dia." />
+
+<ProdutoRanking posicao={2} id="i60" selo="Aço endurecido" resumo="Hotend 0,4 mm com bico de aço endurecido para A1 e A1 Mini, com centenas de avaliações." pros={["Abrasivos", "Avaliações"]} contras={["Confira no anúncio se é original"]} paraQuem="Quem usa PLA-CF, PETG-CF ou brilha no escuro." />
+
+<ProdutoRanking posicao={3} id="i59" selo="Detalhe" resumo="Hotend original Bambu Lab 0,2 mm para A1 e A1 Mini." pros={["Detalhe fino"]} contras={["Lento", "Sem fibra"]} paraQuem="Miniaturas e textos pequenos." />
+
+## Como trocar
+
+1. Siga o **guia oficial** do wiki da Bambu Lab para a A1 / A1 Mini.
+2. Faça com o hotend **frio**, conforme o procedimento.
+3. Depois de trocar, rode a **calibração** e escolha o **diâmetro** certo no Bambu Studio.
+
+Passo a passo geral em [como trocar o bico](/manutencao/como-trocar-bico-impressora-3d/).
+
+<Callout tipo="perigo">
+  <p>O hotend passa de 200 °C: troque só com ele frio, seguindo o guia da Bambu Lab. Não puxe cabos com força e não use o hotend da A1 em outras impressoras.</p>
+</Callout>
+
+Outras peças: [peças de reposição Bambu Lab](/manutencao/pecas-de-reposicao-bambu-lab/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: manutenção e troca do hotend da A1 e da A1 Mini; tabela de compatibilidade de filamentos e bicos.
+- Anúncios do Mercado Livre (nota, avaliações, preço e compatibilidade).
