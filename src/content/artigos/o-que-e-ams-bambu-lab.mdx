@@ -1,0 +1,117 @@
+---
+title: "O que é AMS na impressora 3D? AMS, AMS Lite e AMS 2 Pro explicados"
+seoTitle: "O que é AMS na impressora 3D? AMS Lite, AMS e AMS 2 Pro"
+description: "O que é o AMS da Bambu Lab, como funciona a troca de cores, diferenças entre AMS Lite, AMS e AMS 2 Pro, desperdício de filamento e se vale a pena."
+categoria: marcas-e-modelos
+subcategoria: "Bambu Lab"
+palavraChave: "o que é ams impressora 3d"
+palavrasSecundarias: ["o que é ams lite", "ams bambu lab", "ams lite vale a pena", "ams lite ou ams 2 pro", "ams lite tpu"]
+tags: ["bambu lab", "ams", "ams lite", "multicolor", "a1"]
+imagem: "/img/capas/o-que-e-ams-bambu-lab.webp"
+imagemAlt: "Ilustração de uma impressora 3D com quatro rolos de filamento coloridos num sistema multicolor"
+tipo: guia
+popular: 80
+respostaCurta: "AMS (Automatic Material System) é o sistema da Bambu Lab que segura até 4 rolos de filamento e troca o material sozinho durante a impressão, para imprimir em várias cores ou materiais e continuar quando um rolo acaba. O AMS Lite é a versão aberta para a linha A (A1 e A1 Mini); o AMS e o AMS 2 Pro são caixas fechadas para as linhas P e X, e o AMS 2 Pro também seca o filamento a até 65 °C. Nenhum deles aceita TPU comum: imprima TPU pelo carretel externo."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>AMS</strong> troca até 4 filamentos sozinho durante a impressão."
+  - "<strong>AMS Lite:</strong> aberto, para A1 e A1 Mini."
+  - "<strong>AMS e AMS 2 Pro:</strong> fechados; o 2 Pro seca a até 65 °C."
+  - "Cada troca de cor <strong>descarta filamento</strong> (purga)."
+  - "TPU comum vai pelo <strong>carretel externo</strong>, não pelo AMS."
+faq:
+  - q: "O que significa AMS na impressora 3D?"
+    a: "AMS é a sigla de Automatic Material System, o sistema automático de materiais da Bambu Lab. Ele guarda até 4 rolos, identifica o filamento e alimenta a impressora com o rolo certo a cada troca de cor ou material."
+  - q: "Qual a diferença entre AMS e AMS Lite?"
+    a: "O AMS Lite é aberto, com os rolos expostos, e foi feito para a linha A (A1 e A1 Mini). O AMS original é uma caixa fechada para as impressoras das linhas P e X, que protege melhor os rolos da umidade. Os dois seguram 4 rolos."
+  - q: "O AMS Lite imprime TPU?"
+    a: "TPU flexível comum (como o 95A) não é compatível com o AMS Lite nem com o AMS: ele dobra dentro dos tubos. Na A1, imprima TPU pelo suporte de carretel externo, com o tubo ligado direto ao cabeçote."
+  - q: "O AMS gasta muito filamento?"
+    a: "Cada troca de cor descarta um pouco de material para limpar o bico. Em peças com muitas camadas de cores alternadas, a purga pode passar do peso da própria peça. Dá para reduzir agrupando cores, imprimindo várias peças de uma vez ou purgando dentro do preenchimento."
+  - q: "Vale a pena comprar o AMS Lite depois?"
+    a: "Vale se você descobrir que quer imprimir colorido com frequência. Ele também ajuda ao trocar automaticamente para outro rolo igual quando o primeiro acaba. Se você imprime quase tudo em uma cor, não é necessário."
+relacionados:
+  - impressora-3d-multicolor-vale-a-pena
+  - bambu-lab-a1-vale-a-pena
+  - como-imprimir-tpu
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+
+Se você pesquisou impressoras da Bambu Lab, viu a palavra **Combo** e a sigla **AMS** em todo lugar. O AMS é o que permite às impressoras da marca **imprimir em até 4 cores ou materiais na mesma peça**, trocando o filamento sozinhas. Entender como ele funciona evita gastar mais do que precisa, e evita frustração com materiais que ele não aceita.
+
+## O que é o AMS
+
+**AMS** é a sigla de **Automatic Material System**. É uma unidade com 4 vagas para rolos de filamento, ligada à impressora por tubos. Durante a impressão, quando o fatiador pede outra cor:
+
+1. A impressora corta o filamento perto do bico.
+2. O AMS puxa o filamento atual de volta para o rolo.
+3. Empurra o novo filamento até o cabeçote.
+4. A impressora **descarta um pouco de material** (purga) até a cor nova sair limpa.
+5. Continua a impressão.
+
+Além das cores, o AMS **troca automaticamente para outro rolo do mesmo filamento** quando o primeiro acaba, o que ajuda em impressões longas.
+
+## AMS Lite, AMS e AMS 2 Pro
+
+| Item | AMS Lite | AMS (original) | AMS 2 Pro |
+|---|---|---|---|
+| Impressoras | Linha A (A1, A1 Mini) | Linhas P e X | Todas as linhas atuais |
+| Vagas | 4 | 4 por unidade | 4 por unidade |
+| Estrutura | Aberta | Fechada, com sílica | Fechada |
+| Secagem ativa | Não | Não | Sim, até 65 °C |
+| TPU comum | Não | Não | Só o TPU específico para AMS da Bambu |
+
+Fontes: páginas e wiki da Bambu Lab e comparativos de especificação. Confira a compatibilidade atual no site da fabricante antes de comprar, porque a lista de impressoras e materiais muda com atualizações.
+
+### AMS Lite
+É o mais barato e o único que funciona na **linha A** em configuração de série. Os rolos ficam **expostos**, presos em suportes com mola, ao lado ou em cima da impressora. Funciona bem com **PLA e PETG** em ambiente com umidade normal. Em lugares muito úmidos, os rolos absorvem umidade com o tempo: vale guardar fechado quando não estiver usando.
+
+<Produto id="i28" selo="Para A1 e A1 Mini" descricao="AMS Lite da Bambu Lab: 4 rolos, troca automática de cor e de rolo nas impressoras da linha A." />
+
+### AMS e AMS 2 Pro
+São **caixas fechadas**, pensadas para as impressoras fechadas das linhas P e X. Protegem melhor da umidade. O **AMS 2 Pro** acrescenta **secagem ativa** a até 65 °C, útil para PETG, nylon e outros materiais que absorvem água.
+
+## Quanto filamento o AMS desperdiça
+
+Esse é o ponto que mais surpreende quem compra o Combo. A cada troca de cor, a impressora precisa empurrar material suficiente para limpar a cor anterior do bico. Em uma peça com **cores diferentes a cada camada**, isso acontece centenas de vezes.
+
+**Como reduzir a purga:**
+- **Agrupe as cores** em camadas: um chaveiro com o nome em cima de uma base de outra cor troca só uma vez.
+- **Imprima várias peças juntas**: a mesma troca serve para todas na mesa.
+- **Purgue no preenchimento** ou em objetos de suporte, quando o fatiador permitir.
+- **Prefira cores próximas** na sequência (do claro para o escuro precisa de menos purga que o contrário).
+
+Leve isso em conta no custo: veja a [calculadora de custo de impressão](/calculadoras/custo-de-impressao/).
+
+## E o TPU?
+
+TPU flexível comum, como o 95A, **não deve passar pelo AMS nem pelo AMS Lite**: ele dobra dentro dos tubos longos. Na A1, use o **suporte de carretel externo**, com o tubo ligado direto ao cabeçote. O passo a passo está em [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+## Quais impressoras vêm com AMS
+
+<TabelaComparativa ids={["i1", "i3", "i4", "i5", "i8", "i11"]} titulo="Impressoras com sistema multicolor" legenda="Combo = impressora + sistema multicolor. Clique para ordenar." />
+
+A Creality (CFS) e a Elegoo têm sistemas parecidos com outros nomes. A comparação completa está em [impressora 3D multicolor vale a pena?](/comparativos/impressora-3d-multicolor-vale-a-pena/).
+
+## Vale a pena?
+
+- **Vale** se você quer imprimir **decoração, brinquedos, placas e presentes coloridos**, ou se faz impressões muito longas e quer a troca automática quando o rolo acaba.
+- **Não vale** se você imprime principalmente **peças funcionais em uma cor**. Nesse caso, compre a impressora simples; na linha A, dá para comprar o AMS Lite depois.
+
+<Callout tipo="atencao">
+  <p>O AMS Lite fica ao lado da impressora e os tubos se movem junto com o cabeçote. Deixe espaço livre em volta, longe de crianças e animais, e não mexa nos rolos durante uma troca de filamento.</p>
+</Callout>
+
+Veja a análise completa da [Bambu Lab A1](/marcas-e-modelos/bambu-lab-a1-vale-a-pena/) e a comparação [A1 ou A1 Mini](/marcas-e-modelos/bambu-lab-a1-ou-a1-mini/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab: página do AMS 2 Pro (materiais compatíveis, secagem a 65 °C).
+- Bambu Lab Wiki: guia de impressão de TPU (compatibilidade com AMS e AMS Lite).
+- Fórum oficial Bambu Lab: TPU 95A HF pelo carretel externo na A1.
+- Comparativos de especificação de AMS, AMS Lite e AMS 2 Pro (3dprinteddecor, StackSheriff).

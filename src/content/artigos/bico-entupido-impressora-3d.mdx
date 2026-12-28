@@ -1,0 +1,118 @@
+---
+title: "Bico entupido na impressora 3D: como desentupir e evitar"
+seoTitle: "Bico entupido na impressora 3D: como desentupir (A1 e Ender)"
+description: "Bico da impressora 3D entupido? Sinais, causas, como desentupir com agulha e cold pull, quando trocar o bico (Bambu Lab A1, Ender-3) e como evitar."
+categoria: problemas
+subcategoria: "Extrusão"
+palavraChave: "bico impressora 3d entupido"
+palavrasSecundarias: ["como desentupir bico impressora 3d", "bico entupido bambu lab a1", "cold pull", "hotend entupido", "impressora 3d não sai filamento"]
+tags: ["problemas", "bico", "hotend", "entupimento", "manutenção"]
+imagem: "/img/capas/bico-entupido-impressora-3d.webp"
+imagemAlt: "Ilustração de uma impressora 3D com sinal de erro"
+tipo: diagnostico
+popular: 82
+respostaCurta: "Para desentupir o bico: aqueça o bico na temperatura do último filamento, tente empurrar o filamento com a mão, passe uma agulha de limpeza do diâmetro do bico por baixo e faça uma limpeza a frio (cold pull) com PLA, puxando o filamento quando o bico estiver em torno de 70 a 90 °C. Se nada sair, troque o bico ou o hotend. Na Bambu Lab A1, o conjunto do bico é de troca rápida."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Sinais:</strong> filamento não sai, falhas, estalos na extrusora."
+  - "<strong>1º:</strong> aqueça e empurre o filamento."
+  - "<strong>2º:</strong> agulha de limpeza pela ponta do bico."
+  - "<strong>3º:</strong> cold pull com PLA (70–90 °C)."
+  - "Não resolveu: <strong>troque o bico</strong>."
+faq:
+  - q: "Como saber se o bico da impressora 3D está entupido?"
+    a: "O filamento não sai ou sai fino e falhando, a extrusora faz estalos ou 'clique' (o motor pulando), aparecem falhas e camadas faltando, ou o filamento sai torto para um lado. Um entupimento parcial às vezes só aparece no meio da impressão."
+  - q: "O que é cold pull?"
+    a: "É uma limpeza em que você derrete um pedaço de filamento dentro do bico, deixa esfriar até ficar firme e puxa. A ponta sai com a sujeira grudada. PLA é o mais usado por manter bem a forma da ponta."
+  - q: "Qual temperatura usar no cold pull?"
+    a: "Com PLA, aqueça na temperatura de impressão, empurre o filamento até sair, deixe esfriar e puxe quando o bico estiver em torno de 70 a 90 °C. Fabricantes como a Prusa e a Creality citam faixas nessa região."
+  - q: "Posso usar agulha em qualquer bico?"
+    a: "Use agulha do diâmetro do bico (0,4 mm para bico de 0,4 mm), com o bico quente, e sem forçar. Bicos com revestimento especial podem ser danificados: siga o manual do fabricante."
+  - q: "Por que o bico entope tanto?"
+    a: "Causas comuns: poeira e sujeira no filamento, filamento de baixa qualidade, retração exagerada, bico perto demais da mesa na primeira camada, calor subindo pelo hotend em ambiente quente (heat creep, comum com PLA em impressora fechada) e deixar o bico quente parado com filamento dentro."
+relacionados:
+  - impressao-3d-com-fios
+  - como-imprimir-tpu
+  - impressao-3d-soltando-da-mesa
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Bico entupido é um daqueles problemas que todo mundo que imprime vai enfrentar uma hora. A boa notícia é que **a maioria dos entupimentos sai sem trocar peça nenhuma**. Siga os passos abaixo na ordem, do mais simples para o mais trabalhoso.
+
+## Sinais de entupimento
+
+- O filamento **não sai** ao carregar ou sai bem fino.
+- A extrusora faz **estalos ou cliques** (o motor está pulando passos).
+- Aparecem **falhas, camadas faltando** ou linhas finas no meio da peça.
+- O filamento sai **torto** para um lado ao carregar.
+- A impressora avisa de **problema de extrusão** (em modelos com sensor).
+
+Um entupimento **parcial** às vezes só aparece no meio da impressão, mesmo carregando o filamento normalmente.
+
+## Passo 1: aqueça e empurre
+
+1. Aqueça o bico na temperatura do **último filamento usado** (ou um pouco acima, dentro da faixa).
+2. Tire o filamento, corte a ponta em diagonal e carregue de novo, **empurrando com a mão** se a impressora permitir.
+3. Se sair um fio fino que vai engrossando, o entupimento era leve.
+
+## Passo 2: agulha de limpeza
+
+1. Com o bico **quente**, passe uma **agulha do diâmetro do bico** (0,4 mm para bico 0,4) **por baixo**, pela ponta, empurrando com cuidado alguns milímetros.
+2. Tire a agulha e empurre filamento de novo.
+3. Repita algumas vezes.
+
+<Produto id="i33" selo="Agulhas" descricao="Kit com 10 agulhas de limpeza para desentupir bico, nota 5,0." />
+
+## Passo 3: cold pull (limpeza a frio)
+
+O cold pull tira a sujeira que fica **dentro** do bico. Use **PLA**, que mantém bem a forma da ponta.
+
+1. Aqueça o bico na temperatura de impressão do PLA e **empurre o filamento** até sair pela ponta.
+2. **Desligue o aquecimento** e continue empurrando de leve enquanto esfria, para o bico ficar cheio.
+3. Quando o bico estiver em torno de **70 a 90 °C**, **puxe o filamento** com firmeza, de uma vez.
+4. Olhe a ponta: se vier com a forma do interior do bico e sujeira escura, funcionou. **Repita** até a ponta sair limpa.
+
+Faixas de temperatura de referência da Prusa e da Creality. Algumas impressoras têm **cold pull automático** no menu. Bicos com revestimento especial podem não aceitar cold pull: confira o manual.
+
+## Passo 4: troque o bico ou o hotend
+
+Se nada saiu, é hora de trocar.
+
+- **Bambu Lab A1 e A1 Mini:** o conjunto do bico (hotend) é de **troca rápida**, preso por uma trava. Desligue, espere esfriar e troque seguindo o guia da Bambu Lab.
+- **Ender-3 e similares:** o bico é rosqueado. Troque **com o hotend quente**, segurando o bloco aquecedor com uma chave para não torcer os fios, e aperte de leve.
+
+<Produto id="i32" selo="Original" descricao="Hotend original Bambu Lab série A de 0,4 mm: reposição para A1 e A1 Mini." />
+
+Ter **um bico reserva** em casa evita parar a impressora por dias esperando entrega.
+
+## Por que o bico entope
+
+| Causa | Como evitar |
+|---|---|
+| Poeira e sujeira no filamento | Guarde os rolos fechados; um filtro de espuma no tubo ajuda |
+| Filamento úmido ou de baixa qualidade | Seque; use marcas bem avaliadas |
+| Retração exagerada | Use o perfil da impressora; ajuste aos poucos |
+| Bico muito perto da mesa | Calibre a primeira camada |
+| Calor subindo pelo hotend (heat creep) | Ventilação do hotend funcionando; não imprima PLA com a porta fechada em impressora fechada quente |
+| Bico quente parado com filamento | Não deixe aquecido sem imprimir |
+| TPU dobrado no caminho | Imprima devagar: veja [como imprimir TPU](/filamentos/como-imprimir-tpu/) |
+| Troca de material sem purgar | Ao passar de PETG/ABS para PLA, empurre bastante material na temperatura mais alta |
+
+<Callout tipo="perigo">
+  <p>O bico passa de 200 °C e queima na hora. Use pinça e luvas resistentes ao calor ao mexer no hotend quente, nunca toque no bloco aquecedor e desligue a impressora da tomada antes de desmontar qualquer peça. Agulhas de limpeza são finas e quebram: use proteção nos olhos.</p>
+</Callout>
+
+## Resumo
+
+**Aquecer e empurrar → agulha → cold pull → trocar o bico.** Na maioria das vezes, o entupimento sai nos dois primeiros passos. Para evitar, mantenha o filamento seco e limpo e não exagere na retração. Se os problemas forem fios e bolhas, veja [impressão 3D com fios](/problemas/impressao-3d-com-fios/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: cold pull e guia de bico e hotend entupido.
+- Creality: guia de cold pull (faixas de temperatura).
+- Polymaker Wiki: nozzle clogs (heat creep e causas de entupimento).
+- Bambu Lab Wiki: troca do hotend da linha A.

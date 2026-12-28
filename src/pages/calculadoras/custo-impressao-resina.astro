@@ -1,0 +1,65 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+const faq = [
+  { q: 'Como calcular o custo de uma peça em resina?', a: 'O fatiador da impressora de resina (Chitubox, Lychee ou o da marca) informa o volume de resina em mililitros, já com os suportes. Multiplique pelos gramas por mililitro da resina e pelo preço do grama, e some álcool de lavagem, luvas e o desgaste do filme FEP.' },
+  { q: 'Quantos ml tem 1 kg de resina?', a: 'Depende da densidade, que fica em geral perto de 1,1 g/ml nas resinas padrão; a ficha técnica do fabricante informa o valor exato. Com 1,1 g/ml, 1 kg dá cerca de 900 ml.' },
+  { q: 'Quanto de resina gasta uma miniatura?', a: 'Uma miniatura de RPG de 28 a 32 mm costuma gastar poucos mililitros, contando os suportes. O valor exato aparece no fatiador. Peças ocas gastam bem menos resina que peças maciças do mesmo tamanho.' },
+  { q: 'O álcool isopropílico pesa muito no custo?', a: 'Pesa mais do que parece quando você troca o álcool com frequência. Dá para reaproveitar: deixe o álcool sujo no sol num pote fechado transparente, a resina cura e decanta no fundo, e o álcool de cima pode ser filtrado e usado de novo para a primeira lavagem.' },
+];
+---
+<Calc slug="custo-impressao-resina"
+  title="Quanto custa imprimir em resina? Calculadora de custo da peça"
+  h1="Calculadora de custo de impressão em resina"
+  description="Calcule o custo de uma peça em resina: mililitros do fatiador, densidade e preço da resina, álcool isopropílico, luvas e desgaste do filme FEP, com reserva para falhas."
+  resumo={[
+    'Resina = <strong>ml × densidade × preço do grama</strong>.',
+    'Os ml vêm do <strong>fatiador</strong>, já com suportes.',
+    'Some <strong>álcool, luvas e desgaste do FEP</strong>.',
+    'Peças <strong>ocas</strong> gastam muito menos resina.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-cr">
+    <div class="row">
+      <div><label for="cr-ml">Resina da peça (ml)</label><input id="cr-ml" type="number" inputmode="decimal" min="0.1" max="5000" step="0.1" value="15" /></div>
+      <div><label for="cr-kg">Preço do frasco de 1 kg (R$)</label><input id="cr-kg" type="number" inputmode="decimal" min="1" max="3000" step="1" value="170" /></div>
+      <div><label for="cr-den">Densidade (g/ml)</label><input id="cr-den" type="number" inputmode="decimal" min="0.8" max="2" step="0.01" value="1.10" /></div>
+    </div>
+    <div class="row">
+      <div><label for="cr-alc">Álcool e luvas por impressão (R$)</label><input id="cr-alc" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="3" /></div>
+      <div><label for="cr-fep">Desgaste do FEP por impressão (R$)</label><input id="cr-fep" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1" /></div>
+      <div><label for="cr-n">Peças nesta impressão</label><input id="cr-n" type="number" inputmode="numeric" min="1" max="200" step="1" value="1" /></div>
+    </div>
+    <div class="row">
+      <div><label for="cr-f">Reserva para falhas (%)</label><input id="cr-f" type="number" inputmode="numeric" min="0" max="100" step="1" value="10" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Custo por peça:</p>
+      <p class="big" id="cr-res">—</p>
+      <p id="cr-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      function calc() {
+        var g = n('cr-ml') * n('cr-den'), res = g * n('cr-kg') / 1000, pecas = Math.max(1, n('cr-n'));
+        var fixos = (n('cr-alc') + n('cr-fep')) / pecas, base = res + fixos, total = base * (1 + n('cr-f') / 100);
+        $('cr-res').textContent = R(total);
+        $('cr-det').textContent = 'Resina ' + R(res) + ' (' + g.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' g) · álcool, luvas e FEP ' + R(fixos) + ' por peça · falhas ' + R(total - base) + '. Um frasco de 1 kg tem cerca de ' + Math.round(1000 / n('cr-den')) + ' ml.';
+      }
+      document.querySelectorAll('#calc-cr input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="como">De onde vêm os números</h2>
+  <ul>
+    <li><strong>Mililitros:</strong> o fatiador informa depois de posicionar a peça e gerar os suportes.</li>
+    <li><strong>Densidade:</strong> está na ficha técnica da resina; 1,1 g/ml é só um valor de exemplo.</li>
+    <li><strong>Álcool, luvas e FEP:</strong> divida o que você gasta por quantas impressões faz. Imprimir várias peças de uma vez dilui esses custos.</li>
+  </ul>
+  <p>Valores de exemplo: troque pelos seus. Para filamento, use a <a href="/calculadoras/custo-de-impressao/">calculadora de custo de impressão</a>. Escolhendo máquina? Veja a <a href="/comparativos/melhor-impressora-3d-de-resina/">melhor impressora 3D de resina</a>.</p>
+  <Callout tipo="perigo"><p>Resina líquida irrita a pele e os olhos: use luvas nitrílicas e óculos, em local ventilado. Não jogue resina nem álcool sujo na pia. Álcool isopropílico é inflamável: mantenha longe de chamas e do calor.</p></Callout>
+</Calc>

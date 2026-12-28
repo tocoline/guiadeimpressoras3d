@@ -1,0 +1,114 @@
+---
+title: "Impressão 3D com fios (teia de aranha): causas e como resolver"
+seoTitle: "Impressão 3D com fios ou teia de aranha: como resolver"
+description: "Impressão 3D com fios, fiapos ou teia de aranha (stringing)? As causas mais comuns, como resolver com secagem, temperatura e retração, e como limpar os fios."
+categoria: problemas
+subcategoria: "Acabamento"
+palavraChave: "impressão 3d com fios"
+palavrasSecundarias: ["impressão 3d com teia de aranha", "impressão 3d com fiapos", "stringing impressora 3d", "petg fazendo fios", "como tirar fios da impressão 3d"]
+tags: ["problemas", "stringing", "fios", "retração", "umidade"]
+imagem: "/img/capas/impressao-3d-com-fios.webp"
+imagemAlt: "Ilustração de duas torres impressas ligadas por fios finos de filamento"
+tipo: diagnostico
+popular: 80
+respostaCurta: "Fios ou teia de aranha entre as partes da peça (stringing) acontecem quando o plástico escorre do bico enquanto ele se move sem imprimir. As causas mais comuns são filamento úmido, temperatura do bico alta demais e retração curta ou lenta. Seque o rolo, baixe a temperatura de 5 em 5 °C, ajuste a retração com um teste e, no PETG, aceite um pouco de fios. Os que sobrarem saem com tesoura, estilete ou uma passada rápida de soprador térmico."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Causa nº 1:</strong> filamento úmido. Seque o rolo."
+  - "<strong>Causa nº 2:</strong> bico quente demais. Baixe 5 °C."
+  - "<strong>Causa nº 3:</strong> retração mal ajustada."
+  - "PETG e TPU fazem <strong>mais fios</strong> que o PLA."
+  - "Fios finos saem com tesoura ou soprador térmico rápido."
+faq:
+  - q: "Por que minha impressão 3D está com fios?"
+    a: "Porque o plástico derretido escorre do bico enquanto ele se desloca entre partes da peça sem imprimir. Filamento úmido, temperatura alta e retração insuficiente são as causas mais comuns."
+  - q: "Por que o PETG faz tantos fios?"
+    a: "O PETG fica mais 'grudento' derretido e absorve umidade com facilidade. Secar o rolo, baixar a temperatura dentro da faixa e ajustar a retração e a velocidade de deslocamento reduzem muito, mas um pouco de fio é normal nesse material."
+  - q: "Como tirar os fios da peça impressa?"
+    a: "Fios grossos saem com tesoura pequena ou estilete. Fios muito finos somem com uma passada rápida de soprador térmico (o de pintura), de longe e sem parar num ponto, para não deformar a peça."
+  - q: "Aumentar a retração sempre resolve?"
+    a: "Não. Retração demais pode causar entupimento e falhas no começo das linhas. Ajuste com um teste de retração, mudando um pouco por vez, e só depois de secar o filamento e conferir a temperatura."
+  - q: "Fios aparecem só em algumas cores. É normal?"
+    a: "Sim. Pigmentos e aditivos mudam o comportamento do plástico. Cores diferentes da mesma marca podem pedir alguns graus a menos ou a mais. Imprima uma torre de temperatura para cada rolo problemático."
+relacionados:
+  - como-secar-filamento
+  - temperatura-do-filamento
+  - bico-entupido-impressora-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Aqueles **fios finos entre as partes da peça**, que parecem teia de aranha ou cabelo, têm nome: **stringing**. Eles aparecem quando o bico se desloca de uma parte da peça para outra sem imprimir e, no caminho, **um pouco de plástico derretido escorre**. A boa notícia: quase sempre tem solução, e a mais comum nem envolve mexer em configuração.
+
+## Diagnóstico rápido
+
+| Sinal | Causa provável | O que fazer |
+|---|---|---|
+| Fios + estalos ou bolhas no bico | Filamento úmido | Seque o rolo |
+| Fios + pontas derretidas | Bico quente demais | Baixe 5 °C |
+| Fios grossos em todo deslocamento | Retração insuficiente | Teste de retração |
+| Fios só em PETG ou TPU | Comportamento do material | Seque, ajuste e aceite um pouco |
+| Fios + falhas no começo das linhas | Retração exagerada | Reduza a retração |
+
+## 1. Seque o filamento (primeiro sempre)
+
+Filamento que absorveu umidade **ferve dentro do bico**: a água vira vapor e empurra plástico para fora mesmo sem a extrusora pedir. Resultado: fios, bolhas e superfície áspera. Se você ouve **estalos** durante a impressão, é isso.
+
+Seque e teste de novo antes de mudar qualquer configuração. Temperaturas e tempos estão em [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Secador" descricao="Sunlu S2: seca e mantém o filamento seco enquanto imprime." />
+
+## 2. Baixe a temperatura do bico
+
+Plástico mais quente fica mais fluido e escorre mais. Baixe **5 °C por vez**, sem sair da faixa do material:
+
+| Material | Faixa do bico |
+|---|---|
+| PLA | 190 a 230 °C |
+| PETG | 220 a 250 °C |
+| TPU | 220 a 240 °C |
+
+Uma **torre de temperatura** mostra de uma vez qual temperatura faz menos fios sem enfraquecer as camadas. Veja [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## 3. Ajuste a retração
+
+Retração é o recuo do filamento quando o bico vai se deslocar sem imprimir. Ela alivia a pressão e evita que o plástico escorra.
+
+- **Impressoras de extrusão direta** (como a Bambu Lab A1) usam retrações curtas, em geral menos de 1 mm a cerca de 2 mm.
+- **Impressoras Bowden** (motor longe do bico) usam retrações mais longas.
+
+Use o perfil pronto da sua impressora como ponto de partida e faça um **teste de retração** (há modelos prontos no OrcaSlicer e em bibliotecas como Printables), mudando um pouco por vez. **Não exagere**: retração demais desgasta o filamento na extrusora e pode causar entupimento.
+
+## 4. Outros ajustes que ajudam
+
+- **Velocidade de deslocamento maior:** menos tempo para o plástico escorrer.
+- **Evitar cruzar perímetros** (opção do fatiador): o bico se desloca por dentro da peça.
+- **Limpar o bico por fora:** resíduo queimado na ponta arrasta plástico.
+- **Orientação e espaçamento:** imprimir várias peças muito afastadas aumenta os deslocamentos.
+
+## Por que PETG e TPU fazem mais fios
+
+O **PETG** fica mais pegajoso derretido e o **TPU** é mole e difícil de retrair. Nos dois, mesmo com tudo certo, alguns fios são normais. Seque bem, use o topo da ventilação permitida e aceite um pequeno acabamento depois. Veja [PLA ou PETG](/filamentos/pla-ou-petg/) e [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+## Como limpar os fios da peça pronta
+
+1. **Fios grossos:** tesoura pequena ou estilete, cortando rente.
+2. **Fios muito finos:** uma passada **rápida** de soprador térmico (o de pintura), de longe, sem parar num ponto. Teste numa peça de descarte antes.
+3. **Bolinhas:** lixa fina.
+
+<Callout tipo="perigo">
+  <p>Soprador térmico sai acima de 300 °C: não aponte para pessoas, não encoste na peça e deixe esfriar apoiado em superfície resistente ao calor. Não use isqueiro ou maçarico: a chama queima o plástico e pode pegar fogo. Para mexer no bico, espere esfriar.</p>
+</Callout>
+
+## Resumo
+
+**Seque o filamento**, **baixe a temperatura** e **ajuste a retração**, nessa ordem e um passo por vez. Isso resolve a maioria dos fios. Se aparecerem falhas e entupimentos depois de mexer na retração, veja [bico entupido](/problemas/bico-entupido-impressora-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: guias de secagem de filamento e de materiais.
+- Polymaker Wiki: problemas comuns de impressão.
+- Bambu Lab Wiki: perfis e calibrações da linha A.

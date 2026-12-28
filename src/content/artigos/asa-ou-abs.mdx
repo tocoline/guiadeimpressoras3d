@@ -1,0 +1,122 @@
+---
+title: "ASA ou ABS: diferenças, impressora aberta e qual usar"
+seoTitle: "ASA ou ABS: diferenças e se dá para imprimir em impressora aberta"
+description: "ASA ou ABS? Diferenças de resistência ao sol e ao calor, temperatura, empenamento, vapores e se dá para imprimir ASA em impressora aberta como a A1."
+categoria: filamentos
+subcategoria: "Comparativo de materiais"
+palavraChave: "asa ou abs"
+palavrasSecundarias: ["filamento asa", "filamento asa vs abs", "filamento asa precisa de impressora fechada", "filamento asa pode ser impresso em impressora aberta", "filamento abs"]
+tags: ["asa", "abs", "filamento", "impressora fechada", "materiais"]
+imagem: "/img/capas/asa-ou-abs.webp"
+imagemAlt: "Ilustração de rolos de filamento ao lado de um termômetro"
+tipo: comparativo
+popular: 72
+calculadora: temperatura-do-filamento
+respostaCurta: "ASA e ABS são primos: os dois aguentam bem mais calor que PLA e PETG e pedem mesa entre 90 e 110 °C. A diferença principal é o sol: o ASA resiste aos raios UV e é o indicado para peças externas, enquanto o ABS amarela e fica quebradiço no sol. Os dois encolhem ao esfriar, empenam e liberam vapores com cheiro forte, por isso o ideal é imprimir em impressora fechada e ambiente ventilado. Em impressora aberta dá para tentar peças pequenas, com brim e sem vento, mas o resultado é instável."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>ASA:</strong> resiste ao sol (UV); melhor para peças externas."
+  - "<strong>ABS:</strong> resiste ao calor, mas sofre no sol."
+  - "Os dois: mesa de <strong>90 a 110 °C</strong> e bico acima de 230 °C."
+  - "Pedem <strong>impressora fechada</strong> e <strong>ventilação</strong>."
+  - "Em impressora aberta: só peças pequenas, com brim e sem vento."
+faq:
+  - q: "Qual a diferença entre ASA e ABS?"
+    a: "Os dois têm resistência a calor e a impacto parecidas e imprimem de forma semelhante. O ASA tem resistência a raios ultravioleta: não amarela nem fica quebradiço no sol como o ABS. Por isso o ASA é o preferido para peças externas."
+  - q: "Filamento ASA precisa de impressora fechada?"
+    a: "É o recomendado. O ASA encolhe ao esfriar e empena com facilidade quando o ar em volta da peça é frio ou há corrente de ar. A impressora fechada mantém o ar quente e também ajuda a conter os vapores."
+  - q: "Dá para imprimir ASA em impressora aberta como a A1?"
+    a: "Dá para tentar peças pequenas, com mesa no máximo da faixa, brim largo, ventoinha baixa e sem nenhuma corrente de ar. Peças grandes e retas tendem a empenar e rachar entre camadas. A Bambu Lab indica a linha A principalmente para PLA, PETG e TPU."
+  - q: "ABS ou PETG para peças de carro?"
+    a: "Dentro do carro no sol, o PETG pode deformar em dias muito quentes. ASA é a melhor escolha para peças expostas a sol e calor; ABS para peças internas que esquentam mas não ficam no sol."
+  - q: "ABS e ASA fazem mal à saúde?"
+    a: "Ao serem derretidos, liberam vapores com cheiro forte e partículas finas. Imprima em local ventilado, de preferência com a impressora fechada e com filtro ou exaustão, e longe de quartos, crianças e animais."
+relacionados:
+  - temperatura-do-filamento
+  - pla-ou-petg
+  - impressao-3d-soltando-da-mesa
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quando PLA e PETG não aguentam o calor ou o sol, entram **ABS e ASA**. São os filamentos "de engenharia" mais comuns em casa: peças de carro, suportes externos, carcaças perto de motores, peças de jardim. Eles são parentes próximos e imprimem de forma parecida, mas **só o ASA aguenta sol por muito tempo**.
+
+## Comparação
+
+| Característica | ABS | ASA |
+|---|---|---|
+| Temperatura do bico | 230 a 255 °C | 235 a 260 °C |
+| Temperatura da mesa | 95 a 110 °C | 90 a 110 °C |
+| Resistência a calor | Alta | Alta |
+| Resistência ao sol (UV) | Baixa: amarela e fica quebradiço | Alta |
+| Empenamento | Alto | Alto |
+| Vapores e cheiro | Fortes | Fortes |
+| Impressora fechada | Recomendada | Recomendada |
+| Secagem | 65 a 80 °C, 4 a 8 h | 65 a 80 °C, 4 a 8 h |
+| Densidade | 1,04 g/cm³ | 1,07 g/cm³ |
+
+Valores da [tabela de temperatura do filamento](/filamentos/temperatura-do-filamento/). A faixa do rolo tem prioridade.
+
+## Quando usar cada um
+
+**ASA:**
+- Peças externas: suportes de antena, placas, peças de jardim, peças de bicicleta.
+- Peças de carro expostas ao sol (painel, retrovisor, grade).
+- Qualquer peça que vá passar anos ao ar livre.
+
+**ABS:**
+- Peças internas que esquentam: carcaças perto de motores, peças dentro de eletrodomésticos (sem contato com alimentos).
+- Peças que vão receber acabamento com vapor de acetona (técnica que alisa a superfície; exige muito cuidado e ventilação).
+- Quando o preço importa e a peça não fica no sol.
+
+## Impressora aberta ou fechada?
+
+Os dois materiais **encolhem bastante ao esfriar**. Numa impressora aberta, o ar frio em volta da peça faz as camadas de baixo esfriarem e puxarem os cantos para cima (warping), ou as camadas se separarem no meio (rachaduras). A **impressora fechada** mantém o ar quente, segura melhor a peça e ainda contém os vapores.
+
+### Dá para imprimir em impressora aberta?
+Peças **pequenas** dão certo com cuidado:
+
+1. Mesa no topo da faixa (100 a 110 °C, se a impressora chegar; a A1 Mini vai só até 80 °C).
+2. **Brim largo** e cantos arredondados.
+3. Ventoinha de peça baixa ou desligada.
+4. **Nenhuma corrente de ar**: feche portas e janelas, desligue ventilador e ar-condicionado.
+5. Uma caixa de papelão ou capa em volta da impressora ajuda, desde que não encoste em partes quentes.
+
+Para peças grandes ou funcionais, uma fechada faz muita diferença.
+
+<Produto id="i4" selo="Fechada" descricao="Bambu Lab P1S Combo: fechada, com AMS, preparada para ABS e ASA." />
+
+<Produto id="i11" selo="Fechada e multicolor" descricao="Elegoo Centauri Carbon 2 Combo: fechada e multicolorida segundo o anúncio." />
+
+## Filamentos mais bem avaliados
+
+<Produto id="i29" selo="ASA" descricao="ASA Masterprint 1 kg, nacional e muito vendido." />
+
+<Produto id="i30" selo="ABS mais avaliado" descricao="ABS Polimus 3D: muito bem avaliado e com bom preço." />
+
+<Produto id="i31" selo="ABS nacional" descricao="ABS Masterprint, nota 4,9." />
+
+## Dicas de impressão
+
+- **Seque o rolo** antes: ABS e ASA também absorvem umidade. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+- **Mesa limpa** com detergente e, em PEI liso, cola em bastão ajuda.
+- **Não abra a porta** da impressora fechada no meio da impressão: a entrada de ar frio pode rachar a peça.
+- **Espere esfriar** dentro da impressora antes de tirar a peça.
+- Se a peça solta, veja [impressão 3D soltando da mesa](/problemas/impressao-3d-soltando-da-mesa/).
+
+<Callout tipo="perigo">
+  <p>ABS e ASA liberam vapores com cheiro forte e partículas finas ao serem derretidos. Imprima em local ventilado, longe de quartos, crianças, animais e especialmente de pássaros, que são sensíveis a vapores. Mesa a 100 °C e bico acima de 230 °C queimam: espere esfriar antes de mexer. Acetona é inflamável e tóxica: o alisamento com vapor exige ambiente ventilado, sem chamas, e proteção.</p>
+</Callout>
+
+## Resumo
+
+Para peça **no sol**, **ASA**. Para peça **quente, mas na sombra**, **ABS** ou ASA. Para os dois, impressora **fechada** e ambiente **ventilado**. Se a peça não passa de 50 °C, PLA ou PETG são bem mais fáceis: veja [PLA ou PETG](/filamentos/pla-ou-petg/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: guia de materiais (ABS e ASA) e guia de secagem.
+- Fichas técnicas Polymaker (ABS) e Fillamentum (ASA): densidade.
+- Bambu Lab: materiais indicados para a linha A.

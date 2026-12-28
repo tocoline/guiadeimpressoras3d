@@ -19,15 +19,26 @@ Temas escolhidos pelo autocomplete do Google (pt-BR) em 28/12/2026. Marque [x] q
 - [x] custos-e-renda/como-ganhar-dinheiro-com-impressora-3d
 - [x] manutencao/como-limpar-mesa-da-impressora-3d
 
+## Lote 2
+- [x] marcas-e-modelos/o-que-e-ams-bambu-lab
+- [x] filamentos/como-imprimir-tpu
+- [x] filamentos/asa-ou-abs
+- [x] problemas/impressao-3d-com-fios
+- [x] problemas/bico-entupido-impressora-3d
+- [x] primeiros-passos/o-que-da-para-fazer-com-impressora-3d
+- [x] primeiros-passos/modelos-3d-gratis-para-imprimir
+- [x] custos-e-renda/impressora-3d-vale-a-pena
+- [x] comparativos/melhor-filamento-pla
+- [x] comparativos/impressora-3d-multicolor-vale-a-pena
+- [x] calculadoras/filamento-restante
+- [x] calculadoras/custo-impressao-resina
+
 ## Próximas ideias (autocomplete)
-- impressora 3d vale a pena (casa)
-- creality hi vale a pena / creality k1 / k2
-- filamento tpu: como imprimir
-- impressão 3d com fios (stringing)
-- melhor filamento pla
+- creality k1 / k2 / k3 vale a pena
+- impressão 3d com suporte (como usar suportes)
+- impressão 3d articulada
+- litofania (impressão 3d de foto)
+- bambu lab p2s ou p1s
+
 - secador de filamento vale a pena
 - como fazer o primeiro modelo 3d (Tinkercad)
-- sites de modelos 3d grátis
-- impressora 3d multicolor vale a pena
-- bico entupido: como desentupir
-- resina lavável em água

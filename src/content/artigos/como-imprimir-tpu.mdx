@@ -1,0 +1,119 @@
+---
+title: "Como imprimir TPU (filamento flexível): temperatura, velocidade e A1"
+seoTitle: "Como imprimir TPU: temperatura, velocidade e na Bambu Lab A1"
+description: "Como imprimir filamento TPU flexível: temperatura, velocidade, retração, secagem, mesa e como usar TPU na Bambu Lab A1 sem passar pelo AMS Lite."
+categoria: filamentos
+subcategoria: "TPU e flexíveis"
+palavraChave: "como imprimir tpu"
+palavrasSecundarias: ["filamento tpu", "tpu bambu lab a1", "filamento tpu pode ser usado na bambu lab a1", "tpu 95a", "temperatura tpu"]
+tags: ["tpu", "flexível", "filamento", "bambu lab", "a1"]
+imagem: "/img/capas/como-imprimir-tpu.webp"
+imagemAlt: "Ilustração de rolos de filamento flexível"
+tipo: tutorial
+popular: 78
+calculadora: temperatura-do-filamento
+respostaCurta: "Para imprimir TPU: seque o rolo antes (60 a 70 °C por 6 a 8 horas), use bico entre 220 e 240 °C e mesa entre 40 e 60 °C, imprima devagar (limite o fluxo volumétrico no fatiador), reduza a retração e prefira extrusão direta. Na Bambu Lab A1, o TPU 95A comum funciona pelo suporte de carretel externo, mas não passa pelo AMS Lite."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>Seque</strong> o TPU antes: ele absorve umidade rápido."
+  - "Bico <strong>220–240 °C</strong>, mesa <strong>40–60 °C</strong>."
+  - "Imprima <strong>devagar</strong> e com <strong>pouca retração</strong>."
+  - "Extrusão <strong>direta</strong> funciona bem melhor."
+  - "Na A1: <strong>carretel externo</strong>, não o AMS Lite."
+faq:
+  - q: "Filamento TPU pode ser usado na Bambu Lab A1?"
+    a: "Sim. A A1 tem extrusão direta e imprime TPU 95A. O filamento deve entrar pelo suporte de carretel externo, com o tubo direto ao cabeçote, porque o TPU comum não é compatível com o AMS Lite."
+  - q: "Qual a temperatura do TPU?"
+    a: "A faixa de referência é de 220 a 240 °C no bico e 40 a 60 °C na mesa. Siga a faixa do rolo do fabricante e ajuste com uma torre de temperatura."
+  - q: "Por que o TPU embola na extrusora?"
+    a: "Porque ele é mole: se a extrusora empurra rápido demais ou há folga no caminho, ele dobra em vez de entrar no bico. Imprima devagar, reduza a retração, confira se o tubo está bem encaixado e, se possível, use extrusão direta."
+  - q: "O que significa TPU 95A?"
+    a: "É a dureza Shore A. Quanto menor o número, mais macio e mais difícil de imprimir. O 95A é o mais comum e o mais fácil; 85A e mais macios pedem ainda mais cuidado."
+  - q: "TPU gruda na mesa?"
+    a: "Gruda bem, às vezes demais. Em PEI liso, use uma camada de cola em bastão como separador para não danificar a chapa ao tirar a peça."
+relacionados:
+  - temperatura-do-filamento
+  - como-secar-filamento
+  - o-que-e-ams-bambu-lab
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+O **TPU** é o filamento flexível mais usado na impressão 3D. Com ele dá para fazer capas de celular, pés antiderrapantes, vedações, pulseiras, peças que absorvem impacto e tudo que precisa **dobrar sem quebrar**. Ele é mais difícil que o PLA, mas com os ajustes certos imprime bem até em impressoras de entrada.
+
+## Configurações de referência
+
+| Ajuste | Valor de partida |
+|---|---|
+| Temperatura do bico | 220 a 240 °C |
+| Temperatura da mesa | 40 a 60 °C |
+| Secagem | 60 a 70 °C por 6 a 8 h |
+| Velocidade | Baixa: limite o fluxo volumétrico no fatiador |
+| Retração | Curta ou desligada |
+| Ventoinha | Média |
+| Densidade | 1,21 g/cm³ |
+
+Valores da [tabela de temperatura do filamento](/filamentos/temperatura-do-filamento/). A faixa do rolo tem prioridade.
+
+## Passo a passo
+
+### 1. Seque o rolo
+O TPU absorve umidade muito rápido. Filamento úmido estala, faz bolhas e muitos fios. Seque antes de cada uso longo e, se puder, **imprima direto do secador**. Veja [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i22" selo="Imprime de dentro" descricao="Sunlu S2: secador que permite alimentar a impressora com o rolo dentro da caixa aquecida." />
+
+### 2. Prefira extrusão direta
+Na **extrusão direta**, o motor que empurra o filamento fica junto do bico, com pouco caminho para o TPU dobrar. É o caso da Bambu Lab A1, da A1 Mini e de muitas impressoras atuais. Em impressoras **Bowden** (motor longe do bico, com tubo comprido), o TPU 95A pode funcionar bem devagar, mas os mais macios costumam embolar.
+
+### 3. Imprima devagar
+O erro mais comum é imprimir TPU na velocidade do PLA. No fatiador, use o perfil de TPU da sua impressora ou **limite o fluxo volumétrico máximo** (mm³/s). Comece baixo e suba aos poucos.
+
+### 4. Reduza a retração
+Retração longa puxa e empurra o filamento mole, que acaba dobrando. Use retração curta ou desligue e aceite alguns fios, que saem fácil com uma tesoura pequena depois.
+
+### 5. Mesa e adesão
+O TPU gruda bem. Em **PEI liso**, passe cola em bastão como separador; em **PEI texturizado**, normalmente não precisa. Espere a mesa esfriar para tirar a peça.
+
+## TPU na Bambu Lab A1 e A1 Mini
+
+A linha A imprime TPU 95A sem problema, **mas pelo carretel externo**:
+
+1. Coloque o rolo no suporte de carretel externo (ou no secador).
+2. Ligue o tubo direto ao cabeçote, sem passar pelo AMS Lite. Se tiver o AMS Lite instalado, desconecte o tubo de uma das vagas do cabeçote ou use um divisor.
+3. Escolha o perfil de TPU no Bambu Studio e marque o carretel externo.
+4. Seque o filamento antes.
+
+Usuários no fórum da Bambu Lab relatam TPU 95A, inclusive de outras marcas, funcionando na A1 pelo carretel externo. A explicação completa do sistema multicolor está em [o que é AMS](/marcas-e-modelos/o-que-e-ams-bambu-lab/).
+
+## Filamentos TPU mais bem avaliados
+
+<Produto id="i20" selo="95A" descricao="TPU 95A da Elegoo, nota 4,9: dureza mais fácil de imprimir." />
+
+<Produto id="i21" selo="Nacional" descricao="TPU Multfila, nacional, também com nota 4,9." />
+
+## Problemas comuns
+
+| Problema | Causa | Solução |
+|---|---|---|
+| Filamento embola na extrusora | Velocidade alta ou retração longa | Baixe o fluxo e a retração |
+| Muitos fios | Umidade ou temperatura alta | Seque e baixe 5 °C |
+| Peça com falhas e buracos | Falta de material (extrusão irregular) | Mais devagar, filamento seco |
+| Peça grudada demais | TPU em PEI liso | Cola em bastão como separador |
+| Bico entupido | TPU dobrado no caminho | Veja [bico entupido](/problemas/bico-entupido-impressora-3d/) |
+
+<Callout tipo="perigo">
+  <p>O bico passa de 200 °C. Para desenrolar TPU preso na extrusora, desligue o aquecimento e espere esfriar antes de mexer perto do cabeçote. Nunca use chama aberta para tirar fios de peças: use tesoura ou estilete com cuidado.</p>
+</Callout>
+
+## Resumo
+
+**Seco, devagar, pouca retração e extrusão direta.** Com isso o TPU imprime bem. Na Bambu Lab A1, use o carretel externo. Para comparar com outros materiais, veja [PLA ou PETG](/filamentos/pla-ou-petg/) e [ASA ou ABS](/filamentos/asa-ou-abs/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: guia de impressão de TPU (compatibilidade com AMS e AMS Lite, bico recomendado).
+- Fórum oficial Bambu Lab: TPU 95A na A1 pelo carretel externo.
+- Prusa Research: guia de materiais e de secagem (TPU).

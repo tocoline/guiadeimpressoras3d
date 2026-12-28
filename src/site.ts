@@ -116,6 +116,8 @@ export const CALCULADORAS: Ferramenta[] = [
   { slug: 'consumo-de-energia', icone: '⚡', nome: 'Calculadora de energia da impressora 3D', curto: 'Quanto gasta de luz?', descricao: 'Estima kWh e custo em reais pelo modelo da impressora, horas de impressão e tarifa da sua cidade.' },
   { slug: 'metros-de-filamento', icone: '📏', nome: 'Metros e gramas de filamento', curto: 'Quantos metros tem 1 kg?', descricao: 'Converte gramas em metros de filamento (e vice-versa) pelo material e pelo diâmetro.' },
   { slug: 'temperatura-do-filamento', icone: '🌡️', nome: 'Temperatura por filamento', curto: 'Qual temperatura usar?', descricao: 'Temperatura de bico, mesa e secagem de PLA, PETG, TPU, ABS e ASA, pelas tabelas dos fabricantes.' },
+  { slug: 'filamento-restante', icone: '🧵', nome: 'Quanto filamento sobrou no rolo', curto: 'Dá para imprimir a peça?', descricao: 'Pesa o rolo, desconta o carretel e mostra quantos gramas e metros sobraram e se dá para imprimir a próxima peça.' },
+  { slug: 'custo-impressao-resina', icone: '💧', nome: 'Calculadora de custo de impressão em resina', curto: 'Quanto custa a peça em resina?', descricao: 'Calcula o custo de resina, álcool isopropílico e desgaste do FEP por peça a partir dos mililitros informados pelo fatiador.' },
 ];
 
 export const FERRAMENTAS_EXTRAS: Ferramenta[] = [

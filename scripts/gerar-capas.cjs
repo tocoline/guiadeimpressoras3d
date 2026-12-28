@@ -61,6 +61,16 @@ function arte(slug, cat) {
   if (s === 'quanto-custa-imprimir-em-3d') return fdm(1060, 0.9) + moeda(1440, 260, 0.9) + raio(1450, 620, 0.6);
   if (s === 'como-ganhar-dinheiro-com-impressora-3d') return fdm(1000, 0.85) + caixa(1400, 600) + moeda(1420, 230, 0.8);
   if (s === 'como-limpar-mesa-da-impressora-3d') return `<rect x="880" y="620" width="520" height="34" rx="10" fill="#CFC9E0"/><rect x="900" y="590" width="480" height="30" rx="8" fill="#2A1F5C"/>` + esponja(1050, 500) + gota(1450, 260, 0.7);
+  if (s === 'o-que-e-ams-bambu-lab') return fdm(1020, 0.8, '#F472B6') + ams(1300, 220);
+  if (s === 'impressora-3d-multicolor-vale-a-pena') return fdm(1040, 0.85, '#38BDF8') + ams(1300, 200) + trofeu(1470, 640);
+  if (s === 'como-imprimir-tpu') return rolo(1080, 470, 170, '#86EFAC') + gota(1430, 260, 0.6) + `<path d="M1300 640 q60 -80 120 0 t120 0" stroke="#86EFAC" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+  if (s === 'asa-ou-abs') return rolo(1010, 460, 160, '#94A3B8') + rolo(1360, 540, 140, '#FB923C') + termometro(1470, 260);
+  if (s === 'impressao-3d-com-fios') return fios(1120, 470) + placa(1450, 230, false);
+  if (s === 'bico-entupido-impressora-3d') return fdm(1060, 0.9) + placa(1450, 240, false) + engrenagem(1450, 620, 60);
+  if (s === 'o-que-da-para-fazer-com-impressora-3d') return fdm(1060, 0.9) + lampada(1440, 230) + caixa(1430, 620);
+  if (s === 'modelos-3d-gratis-para-imprimir') return fdm(1060, 0.9, '#86EFAC') + `<g transform="translate(1440 300)"><rect x="-90" y="-110" width="180" height="220" rx="16" fill="#EEECF5"/><path d="M-50 -40 h100 M-50 0 h100 M-50 40 h60" stroke="#6D28D9" stroke-width="14" stroke-linecap="round"/></g>`;
+  if (s === 'impressora-3d-vale-a-pena') return fdm(1060, 0.9) + moeda(1440, 260, 0.85) + placa(1440, 620, true);
+  if (s === 'melhor-filamento-pla') return rolo(1040, 470, 170) + rolo(1340, 560, 120, '#38BDF8') + trofeu(1450, 230);
   if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
   if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');
   if (cat === 'comparativos' || cat === 'marcas-e-modelos') return (s.includes('fechada') || s.includes('p1s') ? fechada(1080) : fdm(1080)) + trofeu(1450, 240);

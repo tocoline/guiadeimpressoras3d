@@ -1,0 +1,67 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { FILAMENTOS } from '../../data/filamentos';
+const faq = [
+  { q: 'Como saber quanto filamento sobrou no rolo?', a: 'Pese o rolo numa balança de cozinha e desconte o peso do carretel vazio. O que sobra são os gramas de filamento. Com a densidade do material, dá para converter em metros.' },
+  { q: 'Quanto pesa o carretel vazio?', a: 'Varia por marca e material do carretel. Muitos carretéis de plástico de rolos de 1 kg ficam entre 150 e 250 g, e os de papelão costumam ser mais leves. O mais confiável é pesar um carretel vazio da mesma marca ou consultar o site do fabricante.' },
+  { q: 'Dá para imprimir se o filamento for acabar no meio?', a: 'Algumas impressoras pausam ao detectar o fim do filamento, e sistemas como o AMS podem trocar para outro rolo igual. Se a sua não tem isso, não arrisque: troque o rolo antes ou divida a peça.' },
+  { q: 'Por que somar uma margem de segurança?', a: 'O fatiador estima o consumo, mas purgas, brim, falhas na primeira camada e a ponta do filamento presa no tubo também gastam material. Uma margem de 10 a 15% evita ficar sem filamento a poucos centímetros do fim.' },
+];
+---
+<Calc slug="filamento-restante"
+  title="Quanto filamento sobrou no rolo? Calculadora de filamento restante"
+  h1="Calculadora de filamento restante no rolo"
+  description="Pese o rolo, desconte o carretel e veja quantos gramas e metros de filamento sobraram e se dá para imprimir a próxima peça com margem de segurança."
+  resumo={[
+    'Filamento restante = <strong>peso do rolo − peso do carretel vazio</strong>.',
+    'Use uma <strong>balança de cozinha</strong>.',
+    'Compare com os gramas do <strong>fatiador</strong> mais 10 a 15% de margem.',
+    'Densidade do material converte gramas em metros.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-fr">
+    <div class="row">
+      <div><label for="fr-mat">Material</label><select id="fr-mat">{FILAMENTOS.map((f) => <option value={f.densidade}>{f.nome}</option>)}</select></div>
+      <div><label for="fr-d">Diâmetro</label><select id="fr-d"><option value="1.75">1,75 mm</option><option value="2.85">2,85 mm</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="fr-p">Peso do rolo agora (g)</label><input id="fr-p" type="number" inputmode="decimal" min="0" max="5000" step="1" value="420" /></div>
+      <div><label for="fr-c">Peso do carretel vazio (g)</label><input id="fr-c" type="number" inputmode="decimal" min="0" max="1000" step="1" value="200" /></div>
+    </div>
+    <div class="row">
+      <div><label for="fr-g">Gramas da próxima peça (fatiador)</label><input id="fr-g" type="number" inputmode="decimal" min="0" max="5000" step="1" value="150" /></div>
+      <div><label for="fr-m">Margem de segurança (%)</label><input id="fr-m" type="number" inputmode="numeric" min="0" max="100" step="1" value="15" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Filamento restante:</p>
+      <p class="big" id="fr-res">—</p>
+      <p id="fr-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var F = function (v, d) { return v.toLocaleString('pt-BR', { maximumFractionDigits: d }); };
+      function calc() {
+        var d = +$('fr-d').value, gpm = +$('fr-mat').value * Math.PI * Math.pow(d / 2, 2);
+        var resto = Math.max(0, n('fr-p') - n('fr-c')), precisa = n('fr-g') * (1 + n('fr-m') / 100);
+        $('fr-res').textContent = F(resto, 0) + ' g · ' + F(resto / gpm, 0) + ' metros';
+        var ok = resto >= precisa;
+        $('fr-det').textContent = (n('fr-g') > 0 ? (ok ? '✅ Dá para imprimir: a peça precisa de cerca de ' + F(precisa, 0) + ' g com a margem, e sobram ' + F(resto - precisa, 0) + ' g.' : '⚠️ Não arrisque: com a margem, a peça precisa de cerca de ' + F(precisa, 0) + ' g e faltam ' + F(precisa - resto, 0) + ' g. Troque o rolo ou divida a peça.') : '') ;
+      }
+      document.querySelectorAll('#calc-fr input, #calc-fr select').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="como">Como pesar o rolo</h2>
+  <ol>
+    <li>Tire o rolo da impressora (ou do AMS) e pese numa balança de cozinha.</li>
+    <li>Descubra o peso do carretel vazio: pese um carretel vazio da mesma marca ou veja no site do fabricante.</li>
+    <li>Digite os dois pesos acima. O resultado mostra gramas e metros restantes.</li>
+    <li>No fatiador, veja quantos gramas a próxima peça vai usar e compare.</li>
+  </ol>
+  <p>Para converter qualquer quantidade, use a <a href="/calculadoras/metros-de-filamento/">calculadora de metros de filamento</a>. Para saber quanto a peça vai custar, use a <a href="/calculadoras/custo-de-impressao/">calculadora de custo de impressão</a>.</p>
+  <Callout tipo="dica"><p>Sobras pequenas de vários rolos podem virar peças multicoloridas, suportes de teste ou calibrações. Guarde-as fechadas com sílica para não absorverem umidade.</p></Callout>
+</Calc>
