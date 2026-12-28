@@ -71,6 +71,16 @@ function arte(slug, cat) {
   if (s === 'modelos-3d-gratis-para-imprimir') return fdm(1060, 0.9, '#86EFAC') + `<g transform="translate(1440 300)"><rect x="-90" y="-110" width="180" height="220" rx="16" fill="#EEECF5"/><path d="M-50 -40 h100 M-50 0 h100 M-50 40 h60" stroke="#6D28D9" stroke-width="14" stroke-linecap="round"/></g>`;
   if (s === 'impressora-3d-vale-a-pena') return fdm(1060, 0.9) + moeda(1440, 260, 0.85) + placa(1440, 620, true);
   if (s === 'melhor-filamento-pla') return rolo(1040, 470, 170) + rolo(1340, 560, 120, '#38BDF8') + trofeu(1450, 230);
+  if (s === 'tipos-de-filamento') return rolo(960, 420, 120, '#FB923C') + rolo(1220, 420, 120, '#38BDF8') + rolo(1090, 640, 120, '#86EFAC') + rolo(1350, 640, 120, '#F472B6');
+  if (s === 'pla-ou-abs') return rolo(1010, 460, 160, '#FB923C') + rolo(1370, 540, 140, '#94A3B8') + setas(1190, 770);
+  if (s === 'petg-ou-abs') return rolo(1010, 460, 160, '#38BDF8') + rolo(1370, 540, 140, '#94A3B8') + termometro(1470, 240);
+  if (s === 'petg-ou-asa') return rolo(1010, 500, 150, '#38BDF8') + rolo(1340, 560, 130, '#E2E8F0') + `<g transform="translate(1430 220)"><circle r="60" fill="#FACC15"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-8" y="-110" width="16" height="34" rx="8" fill="#FACC15" transform="rotate(${i * 45})"/>`).join('')}</g>`;
+  if (s === 'filamento-mais-resistente') return rolo(1060, 480, 170, '#38BDF8') + engrenagem(1420, 600, 70) + trofeu(1440, 230);
+  if (s === 'filamento-resistente-ao-calor') return rolo(1060, 480, 170, '#94A3B8') + termometro(1430, 420);
+  if (s === 'melhor-filamento-petg') return rolo(1040, 470, 170, '#38BDF8') + rolo(1340, 560, 120, '#86EFAC') + trofeu(1450, 230);
+  if (s === 'melhor-filamento-para-bambu-lab-a1') return fdm(1020, 0.8) + rolo(1400, 600, 100, '#38BDF8') + trofeu(1440, 230);
+  if (s === 'tipos-de-pla') return rolo(1000, 450, 140, '#FACC15') + rolo(1300, 450, 140, '#C4B5FD') + rolo(1150, 660, 110, '#FB923C');
+  if (s === 'filamento-mais-barato') return rolo(1060, 480, 170, '#FB923C') + moeda(1430, 260, 0.9) + moeda(1460, 600, 0.6);
   if (cat === 'resina') return resinaImp(1100) + garrafa(1440, 600);
   if (cat === 'filamentos') return rolo(1100, 470, 180) + rolo(1430, 640, 90, '#38BDF8');
   if (cat === 'comparativos' || cat === 'marcas-e-modelos') return (s.includes('fechada') || s.includes('p1s') ? fechada(1080) : fdm(1080)) + trofeu(1450, 240);

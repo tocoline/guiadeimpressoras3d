@@ -1,0 +1,122 @@
+---
+title: "Tipos de filamento para impressora 3D: guia completo com tabela"
+seoTitle: "Tipos de filamento para impressora 3D: PLA, PETG, ABS, TPU e mais"
+description: "Tipos de filamento para impressora 3D: PLA, PETG, ABS, ASA, TPU, nylon, PC e compostos comparados em resistência, calor, facilidade e uso, com tabela."
+categoria: filamentos
+subcategoria: "Guia de materiais"
+palavraChave: "tipos de filamento para impressora 3d"
+palavrasSecundarias: ["tipos de filamento", "tipos de filamento 3d", "diferença entre pla petg e abs", "filamentos para impressora 3d", "tipos de filamento para bambu lab a1"]
+tags: ["filamento", "pla", "petg", "abs", "asa", "tpu", "nylon", "materiais"]
+imagem: "/img/capas/tipos-de-filamento.webp"
+imagemAlt: "Ilustração de vários rolos de filamento coloridos"
+tipo: guia
+popular: 92
+calculadora: temperatura-do-filamento
+respostaCurta: "Os principais tipos de filamento são PLA (o mais fácil, para peças decorativas e protótipos), PETG (mais resistente a impacto e calor moderado, para peças funcionais), ABS (aguenta mais calor, pede impressora fechada), ASA (como o ABS, mas resiste ao sol), TPU (flexível como borracha) e os técnicos nylon e policarbonato (muito resistentes, difíceis de imprimir). Há ainda variações de PLA (silk, matte, alta velocidade) e compostos com fibra de carbono ou vidro, que pedem bico de aço endurecido."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PLA:</strong> fácil e bonito; amolece perto de 55–60 °C."
+  - "<strong>PETG:</strong> peças funcionais; aguenta mais calor e impacto."
+  - "<strong>ABS e ASA:</strong> calor alto; ASA resiste ao sol. Pedem impressora fechada."
+  - "<strong>TPU:</strong> flexível. <strong>Nylon e PC:</strong> técnicos e difíceis."
+  - "Compostos com fibra pedem <strong>bico de aço endurecido</strong>."
+faq:
+  - q: "Qual o tipo de filamento mais usado?"
+    a: "O PLA. É o mais fácil de imprimir, tem pouco cheiro e quase não empena, por isso é o padrão para começar e para a maioria das peças decorativas e protótipos."
+  - q: "Qual a diferença entre PLA, PETG e ABS?"
+    a: "O PLA é o mais fácil e rígido, mas amolece perto de 55 a 60 °C. O PETG é mais tenaz, aguenta mais calor e umidade e faz mais fios. O ABS aguenta ainda mais calor e impacto, mas empena e pede impressora fechada e ventilação."
+  - q: "Quais filamentos a Bambu Lab A1 imprime?"
+    a: "A Bambu Lab indica a linha A principalmente para PLA, PETG e TPU. ABS e ASA podem ser impressos em peças pequenas, mas por ser aberta a máquina não é a ideal para eles. Compostos abrasivos pedem bico de aço endurecido."
+  - q: "Qual filamento é próprio para alimentos?"
+    a: "Alguns PLA e PETG têm certificação para contato com alimentos, mas a peça impressa em casa tem frestas entre camadas que acumulam bactérias e pode ser contaminada pelo bico. Não use peças impressas para contato contínuo com alimentos."
+  - q: "Filamento de 1,75 mm ou 2,85 mm?"
+    a: "1,75 mm é o padrão da grande maioria das impressoras atuais, inclusive Bambu Lab, Creality e Elegoo. O 2,85 mm é usado em poucas marcas. Confira no manual da sua impressora."
+relacionados:
+  - pla-ou-petg
+  - asa-ou-abs
+  - filamento-mais-resistente
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Escolher o filamento certo é metade do sucesso de uma peça. Um suporte de PLA esquecido no carro pode entortar; uma peça decorativa em ABS dá trabalho à toa. Este guia reúne os **tipos de filamento mais usados**, com o que cada um faz bem, o que ele não aguenta e como imprimir.
+
+## Tabela geral
+
+| Filamento | Facilidade | Calor | Impacto | Sol (UV) | Impressora fechada | Uso típico |
+|---|---|---|---|---|---|---|
+| PLA | Muito fácil | Baixo | Médio | Baixo | Não precisa | Decoração, protótipos, miniaturas |
+| PETG | Fácil a média | Médio | Alto | Médio | Não precisa | Peças funcionais, suportes |
+| ABS | Difícil | Alto | Alto | Baixo | Recomendada | Peças que esquentam |
+| ASA | Difícil | Alto | Alto | Alto | Recomendada | Peças externas |
+| TPU | Média | Médio | Muito alto (flexível) | Médio | Não precisa | Capas, vedações, pés |
+| Nylon (PA) | Difícil | Alto | Muito alto | Médio | Recomendada | Engrenagens, peças técnicas |
+| Policarbonato (PC) | Muito difícil | Muito alto | Muito alto | Médio | Necessária | Peças técnicas exigentes |
+
+Comparação qualitativa com base nos guias de materiais de fabricantes. Temperaturas de impressão de cada um estão na [tabela de temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## Quando cada material amolece
+
+A temperatura de transição vítrea é o ponto em que o plástico começa a amolecer. As referências mais citadas ficam em torno de:
+
+| Material | Começa a amolecer (aprox.) |
+|---|---|
+| PLA | 55 a 60 °C |
+| PETG | 80 a 85 °C |
+| ABS | 100 a 110 °C |
+| ASA | uso até cerca de 93 °C, segundo a Prusa |
+
+Cada fórmula varia; para peças críticas, consulte a ficha técnica do fabricante. Guia completo em [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/).
+
+## PLA: o padrão
+
+Fácil, barato, cores vivas, pouco cheiro. É o melhor para começar e resolve a maioria das peças de casa. Limite: **calor** (carro ao sol, perto do fogão) e peças que levam pancada forte. Há variações: silk (brilhante), matte (fosco), alta velocidade, PLA+ e com carga de madeira ou mármore. Veja [tipos de PLA](/filamentos/tipos-de-pla/) e o [melhor filamento PLA](/comparativos/melhor-filamento-pla/).
+
+<Produto id="i15" selo="PLA mais avaliado" descricao="PLA Lite da Bambu Lab: o rolo mais avaliado do levantamento." />
+
+## PETG: o funcional
+
+Mais tenaz e resistente a calor e umidade que o PLA, quase tão fácil de imprimir. Faz mais fios e gruda muito em PEI liso. Ótimo para suportes, ganchos, peças de reposição e uso em área externa coberta. Veja [PLA ou PETG](/filamentos/pla-ou-petg/) e o [melhor filamento PETG](/comparativos/melhor-filamento-petg/).
+
+<Produto id="i19" selo="PETG mais vendido" descricao="PETG Masterprint: um dos filamentos mais vendidos do Mercado Livre." />
+
+## ABS e ASA: calor e sol
+
+Aguentam bem mais calor. O **ASA** também resiste ao sol. Os dois encolhem ao esfriar, empenam e soltam vapores com cheiro forte: pedem **impressora fechada** e **ventilação**. Veja [ASA ou ABS](/filamentos/asa-ou-abs/), [PLA ou ABS](/filamentos/pla-ou-abs/) e [PETG ou ABS](/filamentos/petg-ou-abs/).
+
+## TPU: o flexível
+
+Dobra como borracha: capas de celular, pés, vedações, pulseiras. Imprima devagar e seco. Veja [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+## Nylon e policarbonato: os técnicos
+
+Muito resistentes a impacto, desgaste e calor, usados em engrenagens e peças mecânicas. Absorvem muita umidade, empenam e pedem temperaturas altas e impressora fechada. Não são para começar.
+
+## Compostos (fibra de carbono, fibra de vidro, madeira, metal)
+
+São filamentos com partículas misturadas ao plástico base (PLA, PETG, nylon). Dão acabamento especial ou mais rigidez. As fibras são **abrasivas**: desgastam bicos de latão rapidamente e pedem **bico de aço endurecido**.
+
+## Como escolher em 3 perguntas
+
+1. **A peça vai esquentar ou ficar no sol?** Sim → PETG (calor moderado), ASA (sol), ABS (calor sem sol).
+2. **Precisa dobrar?** Sim → TPU.
+3. **Nenhuma das duas?** → PLA.
+
+Ainda em dúvida sobre resistência? Veja [filamento mais resistente](/filamentos/filamento-mais-resistente/).
+
+<Callout tipo="perigo">
+  <p>Todos os filamentos derretidos liberam partículas finas; ABS, ASA, nylon e PC liberam também vapores com cheiro forte. Imprima em local ventilado, longe de quartos, crianças e animais. O bico passa de 200 °C e a mesa pode passar de 100 °C: não toque durante a impressão.</p>
+</Callout>
+
+## Resumo
+
+**PLA** para começar e decorar, **PETG** para peças que trabalham, **ASA** para o sol, **ABS** para o calor, **TPU** para o flexível. Seja qual for, guarde o rolo **seco**: veja [como secar filamento](/filamentos/como-secar-filamento/). Quer saber quantos metros tem cada rolo? Use a [calculadora de metros de filamento](/calculadoras/metros-de-filamento/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Prusa Research: guia de materiais (ABS, ASA, PETG, PC, nylon) e artigo do ASA (resistência a temperatura).
+- All3DP: temperatura de transição vítrea de PLA, PETG e ABS.
+- Bambu Lab: materiais indicados para a linha A.

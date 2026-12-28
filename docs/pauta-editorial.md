@@ -33,7 +33,25 @@ Temas escolhidos pelo autocomplete do Google (pt-BR) em 28/12/2026. Marque [x] q
 - [x] calculadoras/filamento-restante
 - [x] calculadoras/custo-impressao-resina
 
+## Lote 3 (comparativos de filamentos)
+- [x] filamentos/tipos-de-filamento
+- [x] filamentos/pla-ou-abs
+- [x] filamentos/petg-ou-abs
+- [x] filamentos/petg-ou-asa
+- [x] filamentos/filamento-mais-resistente
+- [x] filamentos/filamento-resistente-ao-calor
+- [x] filamentos/tipos-de-pla
+- [x] comparativos/melhor-filamento-petg
+- [x] comparativos/melhor-filamento-para-bambu-lab-a1
+- [x] comparativos/filamento-mais-barato
+
 ## Próximas ideias (autocomplete)
+- pla ou petg para chaveiros
+- filamento resistente a gasolina / química
+- nylon: como imprimir
+- filamento transparente
+- filamento para caneta 3d
+
 - creality k1 / k2 / k3 vale a pena
 - impressão 3d com suporte (como usar suportes)
 - impressão 3d articulada

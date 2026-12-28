@@ -1,0 +1,107 @@
+---
+title: "Filamento resistente ao calor: qual aguenta carro, sol e alta temperatura"
+seoTitle: "Filamento resistente ao calor e alta temperatura: qual usar"
+description: "Qual filamento aguenta calor? Temperatura em que PLA, PETG, ABS, ASA, nylon e PC começam a amolecer, peças para carro e cozinha e como aumentar a resistência."
+categoria: filamentos
+subcategoria: "Resistência"
+palavraChave: "filamento resistente ao calor"
+palavrasSecundarias: ["filamento resistente a temperatura", "filamento resistente alta temperatura", "filamento mais resistente a temperatura", "pla derrete no carro", "petg aguenta calor"]
+tags: ["calor", "temperatura", "filamento", "carro", "abs", "asa", "petg"]
+imagem: "/img/capas/filamento-resistente-ao-calor.webp"
+imagemAlt: "Ilustração de rolos de filamento com termômetro"
+tipo: guia
+popular: 80
+calculadora: temperatura-do-filamento
+respostaCurta: "Do menos para o mais resistente ao calor entre os comuns: PLA começa a amolecer perto de 55 a 60 °C, PETG perto de 80 a 85 °C, ASA aguenta uso até cerca de 93 °C e ABS amolece perto de 100 a 110 °C; nylon e policarbonato vão além. Para peças dentro do carro, PLA não serve: use ASA (se houver sol) ou ABS. Para calor moderado, como perto de eletrônicos mornos, PETG resolve."
+publicado: 2026-12-28
+atualizado: 2026-12-28
+resumo:
+  - "<strong>PLA:</strong> amolece perto de 55–60 °C."
+  - "<strong>PETG:</strong> perto de 80–85 °C."
+  - "<strong>ASA:</strong> uso até ≈93 °C (Prusa)."
+  - "<strong>ABS:</strong> perto de 100–110 °C."
+  - "Carro ao sol: <strong>ASA</strong>."
+faq:
+  - q: "PLA derrete no carro?"
+    a: "Não chega a derreter, mas amolece e deforma. O PLA começa a amolecer perto de 55 a 60 °C, e um carro fechado no sol passa facilmente disso, principalmente no painel. Use ASA para peças de carro."
+  - q: "PETG aguenta quanto de calor?"
+    a: "A transição vítrea do PETG fica em torno de 80 a 85 °C, e a Prusa cita uso externo até cerca de 80 °C. Aguenta bem mais que o PLA, mas pode deformar no painel de um carro em dias muito quentes."
+  - q: "Qual filamento aguenta mais calor?"
+    a: "Entre os comuns de impressoras domésticas, policarbonato e nylon são os que aguentam mais, seguidos por ABS e ASA. Existem materiais de engenharia ainda mais resistentes, mas exigem impressoras industriais."
+  - q: "Posso imprimir peças para a cozinha que esquentam?"
+    a: "Evite peças em contato com panelas, forno, fogão ou alimentos quentes. Peças impressas em casa não são próprias para contato contínuo com alimentos e podem deformar com calor."
+  - q: "O que é recozimento (annealing)?"
+    a: "É aquecer a peça pronta numa temperatura controlada para reorganizar o plástico e aumentar a resistência ao calor. Funciona com alguns PLAs e outros materiais, mas a peça pode encolher e deformar. Siga as instruções do fabricante do filamento."
+relacionados:
+  - petg-ou-asa
+  - petg-ou-abs
+  - filamento-mais-resistente
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+O erro mais comum de quem começa a imprimir peças funcionais é usar **PLA em lugar quente**: o suporte de celular do carro entorta, a peça perto da lâmpada amolece. Cada filamento tem um **limite de temperatura**, e escolher certo evita retrabalho.
+
+## Até quanto cada filamento aguenta
+
+| Material | Começa a amolecer (aprox.) | Bom para |
+|---|---|---|
+| PLA | 55 a 60 °C | Ambientes internos sem calor |
+| PETG | 80 a 85 °C (uso externo até ≈80 °C, segundo a Prusa) | Calor moderado, área externa coberta |
+| ASA | Uso até ≈93 °C, segundo a Prusa | Calor e sol |
+| ABS | 100 a 110 °C | Calor alto, na sombra |
+| Nylon e PC | Acima do ABS | Peças técnicas |
+
+Referências gerais de temperatura de transição vítrea e de uso; cada fórmula varia. Para peças críticas, consulte a ficha técnica do fabricante. Lembre: a peça começa a perder rigidez **antes** de chegar a esse número, principalmente se estiver sob carga.
+
+## Peças de carro
+
+Dentro de um carro fechado no sol, o painel e as superfícies escuras esquentam muito mais que o ar.
+
+| Peça | Material |
+|---|---|
+| Suporte de celular no painel | ASA |
+| Peças externas (grade, retrovisor, emblema) | ASA |
+| Peças internas na sombra (porta-objetos, presilhas) | ABS ou ASA |
+| Peças no porta-malas | PETG ou ABS |
+
+<Produto id="i29" selo="ASA" descricao="ASA Masterprint 1 kg: resiste ao sol e ao calor." />
+
+<Produto id="i30" selo="ABS" descricao="ABS Polimus 3D, bem avaliado." />
+
+## Perto de eletrônicos e lâmpadas
+
+- **LED:** esquenta pouco; PLA geralmente aguenta luminárias de LED.
+- **Lâmpada incandescente ou halógena:** esquenta muito; use ABS e mantenha distância.
+- **Fontes, carregadores e motores mornos:** PETG em geral resolve; para motores quentes, ABS.
+
+## Na cozinha e na lava-louças
+
+Evite peças impressas perto de fogão, forno, panelas e na lava-louças: o calor deforma o PLA e muitas peças, e peças impressas em casa **não são próprias para contato contínuo com alimentos**.
+
+## Como aumentar a resistência ao calor
+
+1. **Troque o material** (o mais eficaz).
+2. **Mais paredes e preenchimento**: a peça demora mais a deformar.
+3. **Cores claras** esquentam menos no sol.
+4. **Recozimento (annealing)**: aquecer a peça pronta de forma controlada pode aumentar a resistência ao calor de alguns materiais, mas ela pode encolher e entortar. Siga a orientação do fabricante do filamento.
+
+Para imprimir ABS e ASA sem empenar, você vai precisar de uma impressora fechada:
+
+<Produto id="i4" selo="Fechada" descricao="Bambu Lab P1S Combo: fechada, preparada para ABS e ASA." />
+
+<Callout tipo="perigo">
+  <p>Não use peças impressas em contato com chamas, resistências, escapamento ou superfícies muito quentes: plástico superaquecido deforma, solta fumaça e pode pegar fogo. ABS e ASA liberam vapores com cheiro forte durante a impressão: imprima em local ventilado. Se for recozer peças no forno, não use o forno da cozinha ao mesmo tempo que alimentos e nunca deixe sem supervisão.</p>
+</Callout>
+
+## Veredito
+
+**Sem calor → PLA. Calor moderado → PETG. Sol e carro → ASA. Calor alto na sombra → ABS.** Compare os materiais lado a lado em [tipos de filamento](/filamentos/tipos-de-filamento/) e, para peças externas, [PETG ou ASA](/filamentos/petg-ou-asa/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- All3DP: temperatura de transição vítrea de PLA, PETG e ABS.
+- Prusa Research: artigo do ASA (uso até cerca de 93 °C) e base de conhecimento do PETG (uso externo até cerca de 80 °C).
+- Snapmaker: guia de filamentos resistentes ao calor.
