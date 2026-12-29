@@ -1,0 +1,112 @@
+---
+title: "Como usar o Bambu Studio: tutorial do fatiador para iniciantes"
+seoTitle: "Como usar o Bambu Studio: tutorial passo a passo"
+description: "Tutorial do Bambu Studio: instalar, escolher impressora e filamento, posicionar a peça, suportes, preenchimento, pintar cores, fatiar e enviar para a impressora."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "como usar bambu studio"
+palavrasSecundarias: ["bambu studio tutorial", "bambu studio para iniciantes", "configurar bambu studio", "bambu studio pintar cores", "bambu studio suporte"]
+tags: ["bambu studio", "fatiador", "tutorial", "iniciantes", "bambu lab"]
+imagem: "/img/capas/como-usar-bambu-studio.webp"
+imagemAlt: "Ilustração de tela de computador com uma peça 3D fatiada em camadas"
+tipo: tutorial
+popular: 78
+respostaCurta: "Para usar o Bambu Studio: instale o programa, entre com a conta da Bambu Lab, escolha sua impressora e a placa, selecione o filamento de cada slot, importe o modelo (STL ou 3MF), posicione e oriente a peça, ajuste qualidade (altura de camada), paredes, preenchimento e suportes, clique em Fatiar (Slice) e confira o tempo e o filamento previstos, e depois envie para a impressora pela rede ou salve no cartão. Para cores, use a ferramenta de pintura e escolha o filamento de cada parte."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Escolha <strong>impressora, placa e filamento</strong>."
+  - "<strong>Oriente</strong> a peça antes de tudo."
+  - "Ajuste <strong>camada, paredes, preenchimento, suporte</strong>."
+  - "<strong>Fatie</strong> e confira tempo e gramas."
+  - "Envie pela <strong>rede</strong> ou cartão."
+faq:
+  - q: "O Bambu Studio é grátis?"
+    a: "Sim. É gratuito para Windows, macOS e Linux e funciona também com impressoras de outras marcas que aceitam G-code."
+  - q: "Preciso de conta da Bambu Lab?"
+    a: "Para enviar à impressora pela nuvem e usar o MakerWorld integrado, sim. Também é possível usar no modo local (LAN) ou salvar no cartão."
+  - q: "Qual a diferença entre Bambu Studio e OrcaSlicer?"
+    a: "O OrcaSlicer nasceu do Bambu Studio e traz mais calibrações e perfis de outras marcas. Para quem tem Bambu Lab, o Bambu Studio é o caminho mais simples."
+relacionados:
+  - melhor-fatiador-impressao-3d
+  - arquivo-stl-3mf-gcode
+  - altura-de-camada-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+
+O **Bambu Studio** é o programa gratuito que transforma o modelo 3D em instruções para a impressora (o *fatiador*). Ele já vem com perfis prontos para as impressoras e filamentos da Bambu Lab, então dá para imprimir bem mudando pouca coisa.
+
+## 1. Instalação e primeira configuração
+
+1. Baixe no site oficial da Bambu Lab (Windows, macOS ou Linux).
+2. Entre com a conta da Bambu Lab (a mesma do app Bambu Handy).
+3. Escolha sua impressora e os bicos instalados.
+4. Na aba de dispositivos, vincule a impressora para enviar arquivos pela rede.
+
+## 2. Escolha impressora, placa e filamento
+
+No painel da esquerda:
+
+- **Impressora** e **diâmetro do bico**.
+- **Placa:** texturizada, lisa, Cool Plate ou Engineering. A temperatura da mesa muda conforme a placa: veja [placa de impressão Bambu Lab](/manutencao/placa-de-impressao-bambu-lab/).
+- **Filamento** de cada slot. Com AMS, clique em sincronizar para puxar os rolos carregados.
+
+## 3. Importe e posicione a peça
+
+1. Arraste o arquivo STL ou 3MF para a tela. Não sabe a diferença? Veja [STL, 3MF e G-code](/primeiros-passos/arquivo-stl-3mf-gcode/).
+2. Use **Colocar na face** (lay on face) para escolher a face que fica na mesa.
+3. **Orientação** é a decisão mais importante: ela define suportes, resistência e acabamento.
+4. Use **Organizar** (arrange) para distribuir várias peças.
+
+Modelos do MakerWorld abrem direto no Bambu Studio já configurados: veja [como funciona o MakerWorld](/primeiros-passos/makerworld-como-funciona/).
+
+## 4. Ajustes principais
+
+| Ajuste | Onde | Para começar |
+|---|---|---|
+| Altura de camada | Qualidade | 0,2 mm (padrão); 0,12 mm para detalhes |
+| Paredes | Resistência | 2 a 3; mais para peças funcionais |
+| Preenchimento | Resistência | 15% decorativo; 25% a 40% funcional |
+| Suporte | Suporte | Ativar só se houver partes no ar |
+| Brim | Outros | Automático |
+
+Explicações: [altura de camada](/primeiros-passos/altura-de-camada-impressao-3d/), [preenchimento](/primeiros-passos/preenchimento-impressao-3d/), [suporte](/primeiros-passos/suporte-impressao-3d/) e [brim, raft e skirt](/primeiros-passos/brim-raft-skirt-impressao-3d/).
+
+## 5. Pintar cores
+
+Com AMS ou impressora multicolor:
+
+1. Selecione a peça e clique na ferramenta de **pintura**.
+2. Escolha o filamento (cor) e pinte faces, ou use o preenchimento por área.
+3. Para peças separadas, atribua um filamento a cada objeto na lista.
+
+A cada troca de cor há descarte de filamento: o Bambu Studio mostra quanto em "flush". Veja [filamento para AMS](/filamentos/filamento-para-ams/).
+
+## 6. Fatie e confira
+
+Clique em **Fatiar** (Slice plate). Confira:
+
+- **Tempo** estimado e **gramas** de filamento.
+- A **pré-visualização** camada por camada: veja se a primeira camada e os suportes estão certos.
+- Use o custo na [calculadora de custo](/calculadoras/custo-de-impressao/).
+
+## 7. Envie para a impressora
+
+- **Imprimir:** envia pela rede ou nuvem. Marque as calibrações (nivelamento, fluxo) quando trocar de filamento.
+- **Exportar:** salva o arquivo para o cartão.
+
+## Recursos úteis
+
+- **Cortar** peças grandes com conectores para colar depois: [como colar peças](/primeiros-passos/como-colar-pecas-impressas-3d/).
+- **Pintar costura** e **suportes**: [costura Z](/problemas/costura-z-impressao-3d/).
+- **Ironing** para topo liso: [ironing](/primeiros-passos/ironing-impressao-3d/).
+- **Calibrações** de fluxo e pressão: [calibrar filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+
+<Callout tipo="perigo">
+  <p>Antes de enviar uma impressão remota, confira se a mesa está livre e a placa certa está encaixada: a impressora vai aquecer o bico acima de 200 °C e mover a mesa. Não envie impressões pela nuvem se houver crianças ou animais perto da impressora sem ninguém acompanhando.</p>
+</Callout>
+
+## Fontes
+
+- Bambu Lab Wiki: guia do Bambu Studio (instalação, placas, pintura, fatiamento e envio).
+- Documentação do Bambu Studio no GitHub.
