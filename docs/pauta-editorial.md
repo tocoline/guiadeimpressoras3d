@@ -198,3 +198,9 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 
 - elegoo-saturn-4-ultra-vale-a-pena, creality-halot-mage-vale-a-pena, bambu-lab-a2l-vale-a-pena, anycubic-kobra-s1-ou-bambu-lab-p1s, elegoo-centauri-carbon-2-ou-bambu-lab-p1s, anycubic-kobra-s1-ou-elegoo-centauri-carbon-2, creality-k1c-ou-bambu-lab-p1s, bambu-lab-a1-ou-ender-3-v3-ke, melhor-impressora-3d-silenciosa, impressora-3d-para-presente
 - Bing: 1 URL deste lote fica para amanhã (cota do dia esgotada).
+
+## Negócio de impressão 3D (publicado)
+
+- como-abrir-negocio-de-impressao-3d, mei-para-impressao-3d, como-precificar-pecas-impressas-3d, onde-vender-pecas-impressas-3d, produtos-impressos-3d-que-mais-vendem, licenca-modelos-3d-uso-comercial, quanto-investir-negocio-impressao-3d, print-farm-impressao-3d, impressao-3d-para-empresas
+- Calculadora nova: /calculadoras/preco-de-venda-impressao-3d/ (custo + embalagem + tempo, taxa e tarifa fixa do marketplace, margem sobre o preço).
+- Regras usadas: LC 238/2026 (MEI R$ 110 mil em 2027, R$ 140 mil em 2028 condicionado; até 2 empregados), não existe ocupação "impressão 3D" (artesão em plástico 2229-3/99 / outros materiais 3299-0/99 citados por sites especializados), DAS = 5% SM + R$ 1 ICMS / R$ 5 ISS. Revisar quando houver nova resolução do CGSN.

@@ -117,6 +117,7 @@ export const CALCULADORAS: Ferramenta[] = [
   { slug: 'metros-de-filamento', icone: '📏', nome: 'Metros e gramas de filamento', curto: 'Quantos metros tem 1 kg?', descricao: 'Converte gramas em metros de filamento (e vice-versa) pelo material e pelo diâmetro.' },
   { slug: 'temperatura-do-filamento', icone: '🌡️', nome: 'Temperatura por filamento', curto: 'Qual temperatura usar?', descricao: 'Temperatura de bico, mesa e secagem de PLA, PETG, TPU, ABS e ASA, pelas tabelas dos fabricantes.' },
   { slug: 'filamento-restante', icone: '🧵', nome: 'Quanto filamento sobrou no rolo', curto: 'Dá para imprimir a peça?', descricao: 'Pesa o rolo, desconta o carretel e mostra quantos gramas e metros sobraram e se dá para imprimir a próxima peça.' },
+  { slug: 'preco-de-venda-impressao-3d', icone: '🏷️', nome: 'Calculadora de preço de venda de impressão 3D', curto: 'Quanto cobrar pela peça?', descricao: 'Calcula o preço de venda com custo da peça, embalagem, seu tempo, taxa do marketplace e margem de lucro real.' },
   { slug: 'impressora-3d-paraguai', icone: '🧾', nome: 'Calculadora de impressora 3D do Paraguai', curto: 'Compensa trazer do Paraguai?', descricao: 'Calcula cota de US$ 500, imposto de 50% sobre o excedente, IOF, câmbio e viagem, e compara com o preço no Brasil.' },
   { slug: 'custo-impressao-resina', icone: '💧', nome: 'Calculadora de custo de impressão em resina', curto: 'Quanto custa a peça em resina?', descricao: 'Calcula o custo de resina, álcool isopropílico e desgaste do FEP por peça a partir dos mililitros informados pelo fatiador.' },
 ];

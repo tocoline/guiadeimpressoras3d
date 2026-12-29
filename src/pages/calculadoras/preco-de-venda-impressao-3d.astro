@@ -1,0 +1,86 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+const faq = [
+  { q: 'Como calcular o preço de venda de uma peça impressa em 3D?', a: 'Some o custo da peça (filamento, energia, desgaste e falhas), a embalagem e o seu tempo de trabalho. Depois divida pelo que sobra do preço após a taxa do marketplace e a margem desejada. Assim a taxa e o lucro são calculados sobre o preço final, e não sobre o custo.' },
+  { q: 'Por que não basta multiplicar o custo por 2?', a: 'Porque a taxa do marketplace é cobrada sobre o preço de venda. Se você soma 100% sobre o custo e o marketplace fica com uma parte do preço, o lucro real pode ser bem menor que o esperado.' },
+  { q: 'Quanto cobrar pela minha hora?', a: 'Inclua o tempo de preparar o arquivo, tirar a peça, remover suportes, dar acabamento, embalar e atender o cliente. O valor da hora é seu; um ponto de partida é o que você ganharia por hora em outro trabalho.' },
+  { q: 'Qual a taxa do Mercado Livre e da Shopee?', a: 'As taxas variam por categoria, tipo de anúncio e faixa de preço, e mudam com frequência. Consulte a tabela atual de cada marketplace e preencha o percentual e a tarifa fixa na calculadora.' },
+];
+---
+<Calc slug="preco-de-venda-impressao-3d"
+  title="Calculadora de preço de venda de peças impressas em 3D (com taxa de marketplace)"
+  h1="Calculadora de preço de venda de impressão 3D"
+  description="Calcule o preço de venda de uma peça impressa em 3D: custo de filamento e energia, embalagem, seu tempo, taxa do marketplace, tarifa fixa e margem de lucro real."
+  resumo={[
+    'Preço = <strong>(custo + tarifa fixa) ÷ (1 − taxa − margem)</strong>.',
+    'Inclua <strong>embalagem</strong> e o <strong>seu tempo</strong>.',
+    'A taxa do marketplace incide sobre o <strong>preço</strong>, não sobre o custo.',
+    'Mostra o <strong>lucro real</strong> por peça.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-pv">
+    <div class="row">
+      <div><label for="pv-g">Filamento da peça (g)</label><input id="pv-g" type="number" inputmode="decimal" min="1" max="5000" step="1" value="30" /></div>
+      <div><label for="pv-kg">Preço do rolo de 1 kg (R$)</label><input id="pv-kg" type="number" inputmode="decimal" min="1" max="2000" step="1" value="100" /></div>
+      <div><label for="pv-h">Tempo de impressão (h)</label><input id="pv-h" type="number" inputmode="decimal" min="0.05" max="500" step="0.05" value="1.5" /></div>
+    </div>
+    <div class="row">
+      <div><label for="pv-w">Potência média (W)</label><input id="pv-w" type="number" inputmode="numeric" min="1" max="2000" step="1" value="95" /></div>
+      <div><label for="pv-t">Tarifa de energia (R$/kWh)</label><input id="pv-t" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.90" /></div>
+      <div><label for="pv-d">Desgaste da máquina (R$/h)</label><input id="pv-d" type="number" inputmode="decimal" min="0" max="50" step="0.05" value="0.50" /></div>
+    </div>
+    <div class="row">
+      <div><label for="pv-f">Reserva para falhas (%)</label><input id="pv-f" type="number" inputmode="numeric" min="0" max="100" step="1" value="10" /></div>
+      <div><label for="pv-emb">Embalagem por unidade (R$)</label><input id="pv-emb" type="number" inputmode="decimal" min="0" max="500" step="0.1" value="1.5" /></div>
+      <div><label for="pv-min">Seu tempo por unidade (min)</label><input id="pv-min" type="number" inputmode="numeric" min="0" max="600" step="1" value="5" /></div>
+    </div>
+    <div class="row">
+      <div><label for="pv-hr">Valor da sua hora (R$)</label><input id="pv-hr" type="number" inputmode="decimal" min="0" max="1000" step="1" value="30" /></div>
+      <div><label for="pv-tx">Taxa do marketplace (% do preço)</label><input id="pv-tx" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="14" /><small>Valor de exemplo: confira a tabela atual.</small></div>
+      <div><label for="pv-fx">Tarifa fixa por venda (R$)</label><input id="pv-fx" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" /></div>
+    </div>
+    <div class="row">
+      <div><label for="pv-m">Margem de lucro (% do preço)</label><input id="pv-m" type="number" inputmode="numeric" min="0" max="80" step="1" value="30" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Preço de venda sugerido:</p>
+      <p class="big" id="pv-res">—</p>
+      <p id="pv-det"></p>
+      <p id="pv-lucro"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      function calc() {
+        var fil = n('pv-g') * n('pv-kg') / 1000, ene = n('pv-w') / 1000 * n('pv-h') * n('pv-t'), des = n('pv-d') * n('pv-h');
+        var maq = (fil + ene + des) * (1 + n('pv-f') / 100);
+        var mao = n('pv-min') / 60 * n('pv-hr');
+        var custo = maq + n('pv-emb') + mao;
+        var tx = n('pv-tx') / 100, mg = n('pv-m') / 100;
+        if (tx + mg >= 0.95) { $('pv-res').textContent = '—'; $('pv-det').textContent = 'Taxa + margem muito altas: reduza para menos de 95%.'; $('pv-lucro').textContent = ''; return; }
+        var preco = (custo + n('pv-fx')) / (1 - tx - mg);
+        var taxa = preco * tx + n('pv-fx');
+        var lucro = preco - taxa - custo;
+        $('pv-res').textContent = R(preco);
+        $('pv-det').textContent = 'Custo da máquina e material ' + R(maq) + ' · embalagem ' + R(n('pv-emb')) + ' · seu tempo ' + R(mao) + ' · taxa do marketplace ' + R(taxa) + '.';
+        $('pv-lucro').innerHTML = '<strong>Lucro por peça: ' + R(lucro) + '</strong> (além do seu tempo já pago). Frete, se você pagar, entra à parte.';
+      }
+      document.querySelectorAll('#calc-pv input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="como">Como o preço é calculado</h2>
+  <ul>
+    <li><strong>Custo da máquina e do material:</strong> filamento (gramas × preço do quilo ÷ 1000), energia e desgaste, mais uma reserva para falhas. É a mesma conta da <a href="/calculadoras/custo-de-impressao/">calculadora de custo de impressão</a>.</li>
+    <li><strong>Embalagem e seu tempo:</strong> o tempo de preparar, retirar, dar acabamento, embalar e atender.</li>
+    <li><strong>Taxa do marketplace:</strong> percentual sobre o preço e, se houver, uma tarifa fixa por venda. Os valores padrão são só exemplos.</li>
+    <li><strong>Margem:</strong> calculada sobre o preço final, para que o lucro real seja o que você escolheu.</li>
+  </ul>
+  <p>Fórmula: <strong>preço = (custo + tarifa fixa) ÷ (1 − taxa − margem)</strong>. Compare o resultado com os preços de peças parecidas antes de anunciar.</p>
+  <Callout tipo="atencao"><p>As taxas dos marketplaces mudam por categoria, tipo de anúncio e faixa de preço. Confira a tabela atual de cada plataforma. Esta calculadora não inclui impostos além do DAS fixo do MEI nem o frete.</p></Callout>
+  <p>Guia completo em <a href="/custos-e-renda/como-precificar-pecas-impressas-3d/">como precificar peças impressas em 3D</a> e <a href="/custos-e-renda/como-abrir-negocio-de-impressao-3d/">como abrir um negócio de impressão 3D</a>.</p>
+</Calc>

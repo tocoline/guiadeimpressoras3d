@@ -1,0 +1,106 @@
+---
+title: "Como precificar peças impressas em 3D: fórmula, taxas e exemplos"
+seoTitle: "Como precificar peças impressas em 3D (com taxas e margem)"
+description: "Como calcular o preço de uma peça impressa em 3D: material, energia, desgaste, falhas, embalagem, seu tempo, taxa do marketplace e margem. Com calculadora."
+categoria: custos-e-renda
+subcategoria: "Negócio"
+palavraChave: "como precificar impressão 3d"
+palavrasSecundarias: ["preço peça impressa 3d", "quanto cobrar impressão 3d", "precificação impressão 3d", "margem impressão 3d", "quanto cobrar por hora impressora 3d"]
+tags: ["preço", "precificação", "margem", "marketplace", "negócio"]
+imagem: "/img/capas/como-precificar-pecas-impressas-3d.webp"
+imagemAlt: "Ilustração de peça impressa com etiqueta de preço e calculadora"
+tipo: guia
+popular: 76
+respostaCurta: "Para precificar uma peça impressa em 3D, some o custo de máquina e material (filamento, energia, desgaste e uma reserva para falhas), a embalagem e o seu tempo de trabalho. Depois, para que a taxa do marketplace e a margem fiquem certas, divida esse custo por (1 − taxa − margem): preço = (custo + tarifa fixa) ÷ (1 − taxa − margem). Multiplicar o custo por 2 parece seguro, mas a taxa do marketplace incide sobre o preço e corrói o lucro. Por fim, compare com os preços de peças parecidas."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Custo = <strong>material + máquina + falhas</strong>."
+  - "Some <strong>embalagem e seu tempo</strong>."
+  - "Preço = <strong>(custo + tarifa) ÷ (1 − taxa − margem)</strong>."
+  - "Taxa do marketplace incide sobre o <strong>preço</strong>."
+  - "Compare com o <strong>mercado</strong>."
+faq:
+  - q: "Quanto cobrar por hora de impressora?"
+    a: "Muita gente usa um valor por hora de máquina que cobre energia, desgaste e falhas. O tempo da máquina não é o seu tempo: cobre também o tempo que você gasta preparando, dando acabamento e embalando."
+  - q: "Posso cobrar por grama?"
+    a: "Funciona para orçamentos rápidos, mas engana: peças com muito tempo de impressão e pouco material ficam baratas demais. Prefira somar material e tempo."
+  - q: "Como precificar peça personalizada?"
+    a: "Some o tempo de criar ou editar o modelo e de falar com o cliente. Personalização costuma valer mais que o produto padrão."
+relacionados:
+  - quanto-custa-imprimir-em-3d
+  - como-abrir-negocio-de-impressao-3d
+  - onde-vender-pecas-impressas-3d
+---
+import Callout from '../../components/Callout.astro';
+
+O preço é onde muita gente perde dinheiro na impressão 3D: cobra o filamento, esquece o resto e descobre no fim do mês que trabalhou de graça. Este guia mostra uma fórmula que inclui tudo.
+
+<Callout tipo="dica" titulo="🧮 Calcule agora">
+  <p>Use a <a href="/calculadoras/preco-de-venda-impressao-3d/">calculadora de preço de venda</a>: ela já inclui taxa do marketplace, tarifa fixa, embalagem, seu tempo e margem real.</p>
+</Callout>
+
+## As partes do custo
+
+| Parte | Como calcular | Onde ver |
+|---|---|---|
+| Filamento | gramas × preço do kg ÷ 1000 | Fatiador |
+| Energia | potência × horas × tarifa | [Calculadora de energia](/calculadoras/consumo-de-energia/) |
+| Desgaste | horas × valor por hora | Preço da máquina ÷ horas de vida |
+| Falhas | % sobre o custo da máquina | Seu histórico |
+| Embalagem | por unidade | Caixa, saco, etiqueta |
+| Seu tempo | minutos × valor da hora | Preparar, retirar, acabamento, embalar |
+
+## A fórmula
+
+**Preço = (custo + tarifa fixa) ÷ (1 − taxa do marketplace − margem)**
+
+Assim a taxa e a margem são calculadas sobre o preço final.
+
+### Exemplo
+
+Chaveiro com 30 g, 1,5 h de impressão, embalagem de R$ 1,50 e 5 minutos do seu tempo a R$ 30/h:
+
+| Item | Valor |
+|---|---|
+| Filamento (R$ 100/kg) | R$ 3,00 |
+| Energia (95 W, R$ 0,90/kWh) | R$ 0,13 |
+| Desgaste (R$ 0,50/h) | R$ 0,75 |
+| Falhas (10%) | R$ 0,39 |
+| Embalagem | R$ 1,50 |
+| Seu tempo | R$ 2,50 |
+| **Custo total** | **≈ R$ 8,27** |
+
+Com taxa de 14% (exemplo) e margem de 30%: 8,27 ÷ (1 − 0,14 − 0,30) = **≈ R$ 14,77**. Desse preço, cerca de R$ 2,07 vão para o marketplace e cerca de R$ 4,43 ficam de lucro, além do seu tempo já pago.
+
+Agora compare com o erro clássico: cobrar **o dobro do filamento** (R$ 6,00). Depois da taxa, sobram cerca de R$ 5,16, abaixo do custo total de R$ 8,27: cada venda dá **prejuízo**.
+
+## Erros comuns
+
+1. Cobrar só o filamento.
+2. Esquecer a **taxa do marketplace** e a **tarifa fixa** de produtos baratos.
+3. Esquecer o **frete** quando você paga.
+4. Não cobrar o **tempo de acabamento**.
+5. Vender abaixo do custo para "ganhar avaliação" por tempo demais.
+
+## Estratégias
+
+- **Kits e combos:** aumentam o valor por venda e diluem tarifa fixa e embalagem.
+- **Personalização** (nome, cor) vale mais.
+- **Lotes na mesma placa** reduzem tempo por peça.
+- **Peças maiores e de nicho** costumam ter menos concorrência por preço.
+
+Onde anunciar: [onde vender peças impressas em 3D](/custos-e-renda/onde-vender-pecas-impressas-3d/). Custo só da impressão: [quanto custa imprimir em 3D](/custos-e-renda/quanto-custa-imprimir-em-3d/).
+
+<Callout tipo="atencao">
+  <p>Taxas de marketplaces variam por categoria, tipo de anúncio e faixa de preço e mudam com frequência. Os percentuais deste guia são exemplos: confira a tabela atual de cada plataforma.</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>Na pressa de produzir mais barato, não corte segurança: não deixe impressoras sem supervisão com a casa vazia, use tomadas adequadas e não aumente velocidade e temperatura além do recomendado pelo fabricante do filamento.</p>
+</Callout>
+
+## Fontes
+
+- Fatiadores Bambu Studio e OrcaSlicer: estimativa de gramas e tempo.
+- Tabelas de tarifas publicadas pelos marketplaces (consulte a versão atual).
