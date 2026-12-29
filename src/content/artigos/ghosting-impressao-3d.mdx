@@ -1,0 +1,96 @@
+---
+title: "Ghosting (ringing) na impressão 3D: ondulações nas paredes e como corrigir"
+seoTitle: "Ghosting na impressão 3D: o que é e como corrigir"
+description: "Ondulações nas paredes depois de cantos e letras? Veja o que é ghosting (ringing), as causas (aceleração, correias, vibração) e o input shaping."
+categoria: problemas
+subcategoria: "Qualidade"
+palavraChave: "ghosting impressão 3d"
+palavrasSecundarias: ["ringing impressão 3d", "ondulações na parede impressão 3d", "input shaping", "ecos na impressão 3d", "vibração impressora 3d"]
+tags: ["ghosting", "ringing", "input shaping", "vibração", "correias", "qualidade"]
+imagem: "/img/capas/ghosting-impressao-3d.webp"
+imagemAlt: "Ilustração de parede impressa com ondulações depois de um canto"
+tipo: diagnostico
+popular: 50
+respostaCurta: "Ghosting (ou ringing) são ondulações que aparecem nas paredes logo depois de cantos, furos ou letras em relevo, como um eco. É vibração: o cabeçote muda de direção rápido e a estrutura balança. Para corrigir, reduza aceleração e velocidade das paredes externas, aperte correias e parafusos, coloque a impressora em superfície firme e, nas impressoras com Klipper ou nas Bambu Lab, rode a calibração de vibração (input shaping)."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Ondulações <strong>depois de cantos</strong>."
+  - "Causa: <strong>vibração</strong> na mudança de direção."
+  - "Reduza <strong>aceleração</strong> nas paredes externas."
+  - "<strong>Correias</strong> e bancada firmes."
+  - "Rode o <strong>input shaping</strong>."
+faq:
+  - q: "Ghosting é a mesma coisa que ringing?"
+    a: "Sim, são nomes para o mesmo defeito: ondulações repetidas na parede depois de mudanças bruscas de direção."
+  - q: "O que é input shaping?"
+    a: "É uma compensação de software: a impressora mede as frequências de vibração e ajusta os movimentos para cancelá-las. Bambu Lab, Creality K1/K2 e impressoras com Klipper fazem isso com sensor."
+  - q: "Bancada influencia?"
+    a: "Muito. Móvel que balança amplifica a vibração. Coloque a impressora no chão ou numa base pesada para testar."
+relacionados:
+  - camadas-deslocadas-impressao-3d
+  - velocidade-de-impressao-3d
+  - impressora-3d-barulho
+---
+import Callout from '../../components/Callout.astro';
+
+O **ghosting** (também chamado de *ringing*) aparece como "ecos" na parede: depois de um canto, de um furo ou de letras em relevo, surgem ondulações que vão sumindo. Não é falta de filamento nem problema de temperatura: é **vibração**.
+
+## Como reconhecer
+
+| Defeito | Aparência |
+|---|---|
+| Ghosting | Ondulações paralelas logo depois de cantos e detalhes |
+| [Camadas deslocadas](/problemas/camadas-deslocadas-impressao-3d/) | A peça "escorrega" de lado numa altura |
+| Z-wobble | Ondulação regular em toda a altura |
+| [Fios](/problemas/impressao-3d-com-fios/) | Teias de plástico entre partes |
+
+## Causas
+
+1. **Aceleração e velocidade altas** nas paredes externas.
+2. **Correias frouxas** ou polias soltas.
+3. **Parafusos e rodas** com folga.
+4. **Bancada que balança**.
+5. **Input shaping** não calibrado ou desativado.
+
+## Como corrigir
+
+### 1. Calibre o input shaping
+
+Muitas impressoras modernas fazem isso com acelerômetro:
+
+- **Bambu Lab:** marque a calibração de vibração no início ou rode a calibração completa pelo menu.
+- **Creality K1, K2 e Ender-3 V3:** calibração de input shaping no menu.
+- **Klipper:** comando de calibração com acelerômetro (ADXL).
+
+Repita depois de mudar a impressora de lugar.
+
+### 2. Reduza a aceleração das paredes externas
+
+Os fatiadores permitem aceleração diferente só para a parede externa. Reduzir ali melhora a aparência sem deixar a impressão toda lenta. Veja [velocidade de impressão](/primeiros-passos/velocidade-de-impressao-3d/).
+
+### 3. Aperte correias e parafusos
+
+Correia deve "tocar uma nota" firme, sem estar esticada demais. Siga o manual da impressora; muitas têm tensionador simples. Checklist em [manutenção da impressora 3D](/manutencao/manutencao-impressora-3d/).
+
+### 4. Bancada firme
+
+Teste com a impressora no chão ou sobre uma laje de piso pesada com pés de borracha. Se o ghosting diminuir, o problema é a bancada. Isso também ajuda com [barulho](/problemas/impressora-3d-barulho/).
+
+### 5. Peças altas e finas
+
+Peças altas balançam sozinhas. Use [brim](/primeiros-passos/brim-raft-skirt-impressao-3d/) e reduza a velocidade nas camadas de cima.
+
+## Impressora com mesa no Y
+
+Impressoras em que a mesa se move para frente e para trás (como A1, Ender-3) sofrem mais com peças pesadas e altas, porque a massa na mesa aumenta a inércia. Reduza a aceleração no eixo Y nessas peças.
+
+<Callout tipo="perigo">
+  <p>Desligue a impressora da tomada antes de ajustar correias, polias e parafusos. Nunca coloque os dedos perto das correias com os motores ligados: elas podem prender a pele. Não mexa com o bico ou a mesa quentes.</p>
+</Callout>
+
+## Fontes
+
+- Klipper: documentação de resonance compensation (input shaping).
+- Prusa Knowledge Base: ringing/ghosting.
+- Bambu Lab Wiki: calibração de vibração.

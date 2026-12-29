@@ -1,0 +1,91 @@
+---
+title: "Ironing na impressão 3D: como deixar o topo da peça liso"
+seoTitle: "Ironing (passar a ferro) na impressão 3D: como usar"
+description: "O que é ironing na impressão 3D, como ativar no Bambu Studio, OrcaSlicer, Cura e PrusaSlicer, configurações de fluxo e espaçamento e quando vale a pena usar."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "ironing impressão 3d"
+palavrasSecundarias: ["passar a ferro impressão 3d", "topo liso impressão 3d", "ironing bambu studio", "ironing cura", "superfície lisa impressão 3d"]
+tags: ["ironing", "acabamento", "fatiador", "topo", "qualidade"]
+imagem: "/img/capas/ironing-impressao-3d.webp"
+imagemAlt: "Ilustração de bico passando sobre a superfície da peça como um ferro"
+tipo: tutorial
+popular: 48
+respostaCurta: "Ironing (passar a ferro) é uma passada extra do bico quente sobre a última camada, com muito pouco plástico, que alisa e fecha as linhas do topo. Ative na aba de qualidade do fatiador (Bambu Studio, OrcaSlicer, Cura e PrusaSlicer têm). Funciona melhor em superfícies planas e horizontais, como placas, chaveiros e tampas. Aumenta o tempo de impressão e não ajuda em topos curvos. Se aparecerem riscos, reduza o fluxo; se ficarem falhas, aumente um pouco."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Passada extra que <strong>alisa o topo</strong>."
+  - "Melhor em <strong>superfícies planas</strong>."
+  - "Ative em <strong>qualidade</strong> no fatiador."
+  - "<strong>Fluxo baixo</strong> (cerca de 10% a 15%)."
+  - "Aumenta o <strong>tempo</strong> de impressão."
+faq:
+  - q: "Ironing funciona com qualquer filamento?"
+    a: "Funciona bem em PLA. Em PETG pode arrastar material; em TPU geralmente não compensa. Teste em uma peça pequena."
+  - q: "Por que o ironing deixou riscos?"
+    a: "Fluxo alto demais ou bico raspando. Reduza o fluxo do ironing e confira se a última camada não tem excesso de material."
+  - q: "Ironing aumenta muito o tempo?"
+    a: "Depende da área do topo. Em placas grandes pode adicionar bastante tempo; em peças pequenas, pouco."
+relacionados:
+  - altura-de-camada-impressao-3d
+  - chaveiros-impressao-3d-para-vender
+  - melhor-fatiador-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+
+O topo de uma peça impressa costuma mostrar as linhas do preenchimento. O **ironing** (passar a ferro) resolve isso: o bico passa de novo sobre a última camada, quase sem plástico, e alisa a superfície.
+
+## Como funciona
+
+1. A impressora termina a camada de topo normalmente.
+2. O bico volta, bem perto da superfície, com fluxo muito baixo.
+3. Ele faz linhas bem juntas, derretendo e espalhando o plástico.
+4. As pequenas falhas entre as linhas são preenchidas.
+
+## Onde ativar
+
+| Fatiador | Onde fica |
+|---|---|
+| Bambu Studio / OrcaSlicer | Qualidade → Ironing (tipo: topo, todas as superfícies ou só a mais alta) |
+| Cura | Top/Bottom → Enable Ironing |
+| PrusaSlicer | Infill → Ironing |
+
+Veja qual fatiador usar em [melhor fatiador](/primeiros-passos/melhor-fatiador-impressao-3d/).
+
+## Configurações de partida
+
+| Ajuste | Ponto de partida |
+|---|---|
+| Fluxo do ironing | 10% a 15% |
+| Espaçamento das linhas | 0,1 a 0,15 mm |
+| Velocidade | Moderada (cerca de 20 a 40 mm/s) |
+| Tipo | Só a superfície mais alta, para economizar tempo |
+
+Os valores padrão do fatiador costumam ser bons. Mude um de cada vez.
+
+## Quando vale a pena
+
+- **Vale:** placas com texto, chaveiros, tampas, [litofanias](/primeiros-passos/litofania-impressao-3d/) com base plana, peças para vender: [chaveiros para vender](/custos-e-renda/chaveiros-impressao-3d-para-vender/).
+- **Não vale:** topos curvos ou inclinados, miniaturas, peças funcionais que serão escondidas.
+
+## Problemas e soluções
+
+| Problema | Solução |
+|---|---|
+| Riscos e sulcos | Reduza o fluxo; confira se a última camada não está com excesso |
+| Falhas e linhas visíveis | Aumente um pouco o fluxo ou reduza o espaçamento |
+| Material arrastado nas bordas | Reduza a velocidade; use "só topo" |
+| Brilho irregular | Normal em PLA silk e matte; teste outro filamento |
+
+Antes do ironing, a primeira coisa é ter topo bem preenchido: mais camadas de topo e [preenchimento](/primeiros-passos/preenchimento-impressao-3d/) adequado.
+
+<Callout tipo="perigo">
+  <p>Durante o ironing o bico continua acima de 200 °C e muito próximo da peça. Não tente remover a peça nem limpar o bico enquanto a impressão não termina e a mesa não esfria.</p>
+</Callout>
+
+## Fontes
+
+- Prusa Knowledge Base: ironing.
+- Documentação do OrcaSlicer e do Bambu Studio: ironing.
+- Ultimaker (Cura): Enable Ironing.

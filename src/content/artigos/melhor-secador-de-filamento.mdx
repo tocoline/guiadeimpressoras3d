@@ -1,0 +1,105 @@
+---
+title: "Melhor secador de filamento: qual comprar para PLA, PETG, TPU e nylon"
+seoTitle: "Melhor secador de filamento: 5 opções comparadas"
+description: "Comparamos secadores de filamento do Mercado Livre: Sunlu S2, Creality Space Pi, YaMeite e eSun eBox. Temperatura, rolos, nota e qual comprar."
+categoria: comparativos
+subcategoria: "Acessórios"
+palavraChave: "melhor secador de filamento"
+palavrasSecundarias: ["secador de filamento", "secadora de filamento 3d", "sunlu s2 vale a pena", "creality space pi", "estufa para filamento"]
+tags: ["secador", "umidade", "filamento", "sunlu", "creality", "comparativo"]
+imagem: "/img/capas/melhor-secador-de-filamento.webp"
+imagemAlt: "Ilustração de secador de filamento com rolo dentro e termômetro"
+tipo: comparativo
+popular: 68
+respostaCurta: "Para a maioria das pessoas, um secador de um rolo como o Sunlu S2 resolve PLA, PETG e TPU. Quem usa nylon, PC ou dois rolos ao mesmo tempo deve olhar a Creality Space Pi, de dois rolos e com muitas avaliações (confira no anúncio a temperatura máxima). Os modelos YaMeite são opções mais baratas com boa avaliação. O que mais importa é a temperatura máxima (nylon pede 70 °C ou mais), se você consegue imprimir direto do secador e o número de rolos."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>PLA, PETG e TPU:</strong> secador de 1 rolo basta."
+  - "<strong>Nylon e PC:</strong> precisa de 70 °C ou mais."
+  - "<strong>2 rolos:</strong> Space Pi ou YaMeite SH01."
+  - "Imprimir <strong>direto do secador</strong> ajuda."
+  - "Secador <strong>não substitui</strong> guardar bem o rolo."
+faq:
+  - q: "Vale a pena comprar secador de filamento?"
+    a: "Vale se você usa PETG, TPU, nylon ou mora em lugar úmido. Filamento úmido causa fios, bolhas, estalos e peças fracas. Para quem só usa PLA e guarda bem, pode esperar."
+  - q: "Posso secar filamento no forno?"
+    a: "Dá, mas é arriscado: fornos domésticos oscilam muito de temperatura e podem amolecer o carretel. O secador mantém a temperatura estável."
+  - q: "Quanto tempo deixar o filamento no secador?"
+    a: "Depende do material: algumas horas para PLA e PETG, mais para TPU e nylon. Veja a tabela de temperaturas e tempos no guia de como secar filamento."
+  - q: "Secador serve para guardar filamento?"
+    a: "Serve por pouco tempo, durante a impressão. Para guardar, use caixa vedada com sílica: veja o guia de como guardar filamento."
+relacionados:
+  - como-secar-filamento
+  - como-guardar-filamento
+  - filamento-nylon
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+export const tpu = filamento('tpu');
+export const nylon = filamento('nylon');
+export const pc = filamento('pc');
+
+Filamento úmido é a causa número um de [fios](/problemas/impressao-3d-com-fios/), estalos, bolhas e [subextrusão](/problemas/sub-extrusao-impressao-3d/). Um **secador de filamento** resolve isso e, em muitos modelos, você imprime direto dele.
+
+<Callout tipo="dica" titulo="🔎 Como comparamos">
+  <p>Nota, avaliações e preço de referência dos anúncios no Mercado Livre; temperaturas de secagem da nossa tabela de materiais, baseada nas recomendações dos fabricantes. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+</Callout>
+
+## Comparativo
+
+<TabelaComparativa ids={["i22", "i23", "i70", "i71", "i72"]} titulo="Secadores de filamento no Mercado Livre" legenda="Clique no cabeçalho para ordenar." />
+
+## Que temperatura cada material pede
+
+| Material | Secagem | Tempo |
+|---|---|---|
+| PLA | {fmtFaixa(pla.secagem)} | {fmtFaixa(pla.horas, ' h')} |
+| PETG | {fmtFaixa(petg.secagem)} | {fmtFaixa(petg.horas, ' h')} |
+| TPU | {fmtFaixa(tpu.secagem)} | {fmtFaixa(tpu.horas, ' h')} |
+| Nylon | {fmtFaixa(nylon.secagem)} | {fmtFaixa(nylon.horas, ' h')} |
+| PC | {fmtFaixa(pc.secagem)} | {fmtFaixa(pc.horas, ' h')} |
+
+Confira sempre a etiqueta do rolo. Se o secador não chega à temperatura do material, ele seca mais devagar ou não seca direito. Detalhes em [como secar filamento](/filamentos/como-secar-filamento/).
+
+## Ranking
+
+<ProdutoRanking posicao={1} id="i22" selo="Mais indicado" resumo="Sunlu S2: secador de um rolo com tela, até 70 °C, nota máxima no anúncio. Permite imprimir com o rolo dentro." pros={["Nota alta", "Imprime direto", "Preço razoável"]} contras={["Um rolo só"]} paraQuem="Quem usa PLA, PETG e TPU." />
+
+<ProdutoRanking posicao={2} id="i23" selo="Dois rolos" resumo="Creality Space Pi: secador de dois rolos com muitas avaliações. Confira no anúncio se a temperatura máxima atende ao seu material." pros={["2 rolos", "Avaliações"]} contras={["Mais caro"]} paraQuem="Quem imprime com dois materiais ou quer secar dois rolos." />
+
+<ProdutoRanking posicao={3} id="i71" selo="2 rolos, mais barato" resumo="YaMeite SH01: dois suportes, bivolt, com mais de cem avaliações." pros={["2 rolos", "Bivolt"]} contras={["Marca menos conhecida"]} paraQuem="Quem quer dois rolos gastando menos." />
+
+<ProdutoRanking posicao={4} id="i70" selo="Mais barato" resumo="YaMeite FilaBox D100: um rolo, faixa informada no anúncio de 45 a 65 °C." pros={["Preço", "Boa nota"]} contras={["Pode não alcançar a temperatura ideal do nylon"]} paraQuem="PLA, PETG e TPU com orçamento curto." />
+
+<ProdutoRanking posicao={5} id="i72" selo="Alternativa" resumo="eSun eBox Lite: secador de um rolo da eSun, conhecida pelos filamentos." pros={["Marca de filamento"]} contras={["Poucas avaliações no anúncio"]} paraQuem="Quem prefere a eSun." />
+
+## O que olhar antes de comprar
+
+- **Temperatura máxima:** 70 °C cobre PLA, PETG e TPU; nylon e PC pedem mais.
+- **Número de rolos:** um para uso geral; dois se você imprime com suporte solúvel ou multimaterial.
+- **Saída de filamento:** permite imprimir direto do secador.
+- **Higrômetro:** mostra a umidade dentro da caixa.
+- **Voltagem:** confira 127 V, 220 V ou bivolt no anúncio.
+
+## Com AMS ou CFS?
+
+Sistemas multicolor guardam o filamento, mas a maioria não seca de verdade. Seque antes e use sílica nos compartimentos. Veja [filamento para AMS](/filamentos/filamento-para-ams/).
+
+<Callout tipo="perigo">
+  <p>Secadores esquentam por horas: deixe-os em superfície firme, longe de cortinas e papel, sem cobrir as saídas de ar. Não use forno de cozinha para secar filamento sem controle de temperatura: o carretel pode derreter e soltar fumaça. Use a voltagem correta do aparelho.</p>
+</Callout>
+
+Depois de seco, guarde bem: [como guardar filamento](/filamentos/como-guardar-filamento/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Anúncios de catálogo no Mercado Livre (nota, avaliações, preço, temperatura e rolos).
+- Recomendações de secagem de fabricantes de filamento (Bambu Lab, Polymaker, eSun), consolidadas na nossa tabela de materiais.

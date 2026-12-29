@@ -1,0 +1,84 @@
+---
+title: "Costura Z (Z seam) na impressão 3D: como esconder a linha na peça"
+seoTitle: "Costura Z (Z seam): como esconder a linha na peça"
+description: "O que é a costura Z (Z seam), por que aparece uma linha ou pontinhos na parede e como escondê-la: posição alinhada, traseira, pintada e retração."
+categoria: problemas
+subcategoria: "Qualidade"
+palavraChave: "costura z impressão 3d"
+palavrasSecundarias: ["z seam", "linha vertical na peça impressa", "emenda impressão 3d", "pontinhos na parede impressão 3d", "seam painting"]
+tags: ["costura z", "z seam", "acabamento", "fatiador", "qualidade"]
+imagem: "/img/capas/costura-z-impressao-3d.webp"
+imagemAlt: "Ilustração de cilindro impresso com uma linha vertical de emenda"
+tipo: diagnostico
+popular: 50
+respostaCurta: "A costura Z (Z seam) é o ponto onde cada camada começa e termina. Como o bico para e recomeça, fica uma pequena marca, e a soma delas forma uma linha vertical ou pontinhos espalhados na parede. Ela não some, mas dá para esconder: escolha a posição 'alinhada' ou 'traseira' para colocá-la em um canto ou lado que não aparece, pinte a costura no fatiador (Bambu Studio, OrcaSlicer, PrusaSlicer) e ajuste retração e wipe para reduzir a bolinha."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Marca de <strong>início e fim</strong> de cada camada."
+  - "<strong>Não some</strong>, mas pode ser escondida."
+  - "<strong>Alinhada</strong> ou <strong>traseira</strong> em cantos."
+  - "<strong>Pinte a costura</strong> no fatiador."
+  - "Retração e wipe reduzem a bolinha."
+faq:
+  - q: "Qual a melhor posição da costura?"
+    a: "Para peças com cantos, 'alinhada', que coloca a costura num canto. Para peças redondas, 'traseira' ou pintada em um lado escondido."
+  - q: "Costura aleatória é melhor?"
+    a: "Ela espalha a marca em pontinhos pela peça. Fica menos visível como linha, mas deixa a superfície inteira um pouco áspera."
+  - q: "A costura enfraquece a peça?"
+    a: "Muito pouco. Em peças funcionais, coloque-a onde não haja esforço concentrado."
+relacionados:
+  - retracao-impressao-3d
+  - ironing-impressao-3d
+  - como-lixar-peca-impressa-3d
+---
+import Callout from '../../components/Callout.astro';
+
+Repare numa peça impressa: quase sempre há uma **linha vertical** de pequenos relevos ou pontinhos na parede. É a **costura Z** (Z seam): o ponto onde cada camada começa e termina.
+
+## Por que aparece
+
+Ao fechar o perímetro, o bico para de extrudar, sobe para a próxima camada e recomeça. Nesse ponto:
+
+- sobra um pouco de material (bolinha), ou
+- falta um pouco (pequeno buraco).
+
+Camada sobre camada, isso vira uma linha.
+
+## Posições da costura
+
+| Opção | Resultado | Quando usar |
+|---|---|---|
+| Alinhada | Linha num canto da peça | Peças com cantos |
+| Traseira | Linha no lado de trás | Peças redondas e com frente definida |
+| Mais próxima | Onde for mais rápido | Peças funcionais escondidas |
+| Aleatória | Pontinhos espalhados | Peças redondas sem lado escondido |
+| Pintada | Onde você desenhar | Controle total |
+
+No **Bambu Studio**, **OrcaSlicer** e **PrusaSlicer** existe a ferramenta de **pintar costura**: você desenha a linha onde quer que ela fique.
+
+## Como reduzir a marca
+
+1. **Retração certa:** retração demais deixa buraco; de menos, bolinha. Veja [retração](/problemas/retracao-impressao-3d/).
+2. **Wipe (limpeza):** o bico passa sobre a parede ao terminar, espalhando a sobra.
+3. **Velocidade da parede externa** mais baixa.
+4. **Filamento seco:** umidade aumenta as bolinhas: [como secar filamento](/filamentos/como-secar-filamento/).
+5. **Pressure advance / linear advance** calibrado: as calibrações automáticas das impressoras modernas já ajudam; outras pedem teste no fatiador ([calibrar filamento](/primeiros-passos/calibrar-filamento-impressao-3d/)).
+
+## Esconda no projeto
+
+Ao modelar, deixe um **canto** ou um **detalhe** onde a costura possa ficar. Peças totalmente redondas são as mais difíceis de esconder.
+
+## Acabamento
+
+Uma passada de lixa ou rebarbador remove a linha: [como lixar](/primeiros-passos/como-lixar-peca-impressa-3d/). Para o topo da peça, use [ironing](/primeiros-passos/ironing-impressao-3d/).
+
+<Callout tipo="perigo">
+  <p>Ao tirar a costura com estilete ou rebarbador, corte para longe da mão e apoie a peça na bancada. Use máscara ao lixar seco e não lixe peças de materiais com fibra sem proteção.</p>
+</Callout>
+
+## Fontes
+
+- Prusa Knowledge Base: seam position e seam painting.
+- Documentação do OrcaSlicer: seam e wipe.
+- Bambu Lab Wiki: pintura de costura no Bambu Studio.

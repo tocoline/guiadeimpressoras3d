@@ -159,3 +159,9 @@ Próximas ideias: manutenção da P1S, peças do AMS Lite, cortador de filamento
 
 - melhor-impressora-3d-grande, nivelar-mesa-impressora-3d, sub-extrusao-impressao-3d, pe-de-elefante-impressao-3d, brim-raft-skirt-impressao-3d, como-colar-pecas-impressas-3d, arquivo-stl-3mf-gcode, cola-na-mesa-impressora-3d, impressao-resina-falhou, rosca-impressao-3d
 - Produtos: i65 Creality K2 Plus Combo, i66 Kobra 3 Max Combo, i67 Neptune 4 Max (só 2 avaliações), i68 fixador Printalot, i69 Super Bonder Power Flex Gel.
+
+## Lote 13 (publicado)
+
+- creality-k2-plus-vale-a-pena, melhor-secador-de-filamento, melhor-filamento-tpu, melhor-resina-3d, acessorios-impressora-3d, ironing-impressao-3d, ghosting-impressao-3d, costura-z-impressao-3d, pontes-e-overhangs-impressao-3d, impressora-3d-usada-vale-a-pena
+- Produtos: i70–i72 secadores (YaMeite D100, YaMeite SH01, eSun eBox Lite), i73–i75 TPU (Polimus, Masterprint, Sunlu), i76 resina Anycubic, i77 paquímetro MTX, i78 rebarbador, i79 kit 47 ferramentas.
+- Ideias: melhor filamento ABS/ASA, Anycubic Photon Mono, Bambu Lab H2D, impressora 3D com câmera, Klipper.
