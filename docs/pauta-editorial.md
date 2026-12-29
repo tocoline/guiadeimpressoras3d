@@ -193,3 +193,8 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 
 - melhor-impressora-3d-barata, bambu-lab-a1-combo-vale-a-pena, bambu-lab-p1s-vale-a-pena, ender-3-v3-se-vale-a-pena, creality-hi-combo-vale-a-pena, flashforge-ad5x-vale-a-pena, anycubic-kobra-x-vale-a-pena, elegoo-mars-5-ultra-vale-a-pena, melhor-impressora-3d-para-cosplay, onde-comprar-impressora-3d
 - Próximas ideias de compra: Saturn 4 Ultra vale a pena, Kobra S1 Combo x P1S, Centauri Carbon 2 x P1S, A2L vale a pena, Halot Mage vale a pena, melhor impressora 3D silenciosa.
+
+## Lote 16 — intenção de compra (publicado)
+
+- elegoo-saturn-4-ultra-vale-a-pena, creality-halot-mage-vale-a-pena, bambu-lab-a2l-vale-a-pena, anycubic-kobra-s1-ou-bambu-lab-p1s, elegoo-centauri-carbon-2-ou-bambu-lab-p1s, anycubic-kobra-s1-ou-elegoo-centauri-carbon-2, creality-k1c-ou-bambu-lab-p1s, bambu-lab-a1-ou-ender-3-v3-ke, melhor-impressora-3d-silenciosa, impressora-3d-para-presente
+- Bing: 1 URL deste lote fica para amanhã (cota do dia esgotada).
