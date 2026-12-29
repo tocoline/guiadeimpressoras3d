@@ -233,3 +233,7 @@ melhor-caneta-3d (comparativos), como-usar-caneta-3d (primeiros-passos). Produto
 ## Assistência técnica — publicado
 
 assistencia-tecnica-impressora-3d (manutencao): artigo nacional único (decisão: não criar páginas por capital, risco de doorway pages). Páginas de cidade só se houver dado verificável (ex.: revenda autorizada com assistência).
+
+## Sites de modelos 3D — atualizado
+
+modelos-3d-gratis-para-imprimir ampliado (mesma URL, para não canibalizar): grátis, pagos, buscadores, acervos (Smithsonian, NASA, NIH, GrabCAD), compra do Thingiverse pela MyMiniFactory (fev/2026).
