@@ -182,3 +182,4 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 - comprar-impressora-3d-no-paraguai + calculadora /calculadoras/impressora-3d-paraguai/ (cota US$ 500/30 dias, 50% no excedente, IOF 3,5%, spread, viagem, preço BR do produtos.json; cotação via AwesomeAPI com fallback 5,68).
 - Revisar regras de cota/IOF a cada alteração da Receita ou do decreto do IOF.
 - bambu-lab-h3c (lançamento 03/11/2026, US$ 2.499; sem preço oficial BR; anúncio ML avulso a R$ 39.900 não recomendado). Revisar quando chegar oficialmente ao Brasil e criar P3C.
+- bambu-lab-p3c (lançamento 24/11/2026, US$ 1.149; sem venda no ML Brasil). Atualizar H3C/P3C quando chegarem oficialmente.
