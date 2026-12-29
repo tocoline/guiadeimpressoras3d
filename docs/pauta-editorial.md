@@ -204,3 +204,11 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 - como-abrir-negocio-de-impressao-3d, mei-para-impressao-3d, como-precificar-pecas-impressas-3d, onde-vender-pecas-impressas-3d, produtos-impressos-3d-que-mais-vendem, licenca-modelos-3d-uso-comercial, quanto-investir-negocio-impressao-3d, print-farm-impressao-3d, impressao-3d-para-empresas
 - Calculadora nova: /calculadoras/preco-de-venda-impressao-3d/ (custo + embalagem + tempo, taxa e tarifa fixa do marketplace, margem sobre o preço).
 - Regras usadas: LC 238/2026 (MEI R$ 110 mil em 2027, R$ 140 mil em 2028 condicionado; até 2 empregados), não existe ocupação "impressão 3D" (artesão em plástico 2229-3/99 / outros materiais 3299-0/99 citados por sites especializados), DAS = 5% SM + R$ 1 ICMS / R$ 5 ISS. Revisar quando houver nova resolução do CGSN.
+
+## Conteúdo para IAs (GEO) — publicado
+
+- Dados próprios gerados de produtos.json (atualizam sozinhos): componentes TabelaPrecoFilamento e TabelaMaisAvaliadas (src/lib/levantamentos.ts).
+- Artigos: preco-do-filamento-no-brasil, impressoras-3d-mais-vendidas, melhor-impressora-3d-2027, marcas-de-impressora-3d, impressao-3d-perguntas-e-respostas.
+- Glossário: 27 → 53 termos (DefinedTermSet).
+- llms.txt: seções "Recomendações diretas", "Dados próprios", "Regras e números úteis" e "Como citar"; llms-full.txt troca as tabelas de dados por texto.
+- Regra para novos artigos: respostaCurta direta (1ª frase já responde), tabelas com números, "Como fizemos" quando houver dados próprios, bloco "Para citar estes dados".

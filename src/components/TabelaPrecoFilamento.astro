@@ -1,0 +1,18 @@
+---
+// Levantamento de preço do filamento de 1 kg por material (dados de produtos.json).
+import { precosFilamento } from '../lib/levantamentos';
+import { fmtPreco } from '../lib/produtos';
+const linhas = precosFilamento();
+---
+<figure class="tabela-comp">
+  <figcaption class="tc-tit">Preço de referência do filamento de 1 kg por material</figcaption>
+  <div class="tc-scroll">
+    <table>
+      <thead><tr><th scope="col">Material</th><th scope="col">Rolos analisados</th><th scope="col">Menor</th><th scope="col">Mediana</th><th scope="col">Maior</th><th scope="col">Marcas</th></tr></thead>
+      <tbody>
+        {linhas.map((l) => <tr><td><strong>{l.material}</strong></td><td>{l.n}</td><td>{fmtPreco(l.menor)}</td><td>{fmtPreco(l.mediana)}</td><td>{fmtPreco(l.maior)}</td><td>{l.marcas.join(', ')}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="tc-nota">Rolos de 1 kg e 1,75 mm acompanhados pelo Guia de Impressoras 3D em anúncios de catálogo do Mercado Livre. Preços de referência: mudam com frequência e variam por cor. Amostra pequena em alguns materiais.</p>
+</figure>

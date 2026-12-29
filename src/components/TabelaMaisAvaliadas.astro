@@ -1,0 +1,19 @@
+---
+// Impressoras 3D mais avaliadas no Mercado Livre (dados de produtos.json).
+import { impressorasMaisAvaliadas } from '../lib/levantamentos';
+import { fmtPreco, fmtNum, nomeTipo, recursos } from '../lib/produtos';
+interface Props { limite?: number }
+const lista = impressorasMaisAvaliadas(Astro.props.limite ?? 15);
+---
+<figure class="tabela-comp">
+  <figcaption class="tc-tit">Impressoras 3D com mais avaliações no Mercado Livre</figcaption>
+  <div class="tc-scroll">
+    <table>
+      <thead><tr><th scope="col">#</th><th scope="col">Modelo</th><th scope="col">Tipo</th><th scope="col">Avaliações</th><th scope="col">Nota</th><th scope="col">Preço*</th><th scope="col"><span class="visually-hidden">Ver</span></th></tr></thead>
+      <tbody>
+        {lista.map((p, i) => <tr><td>{i + 1}</td><td><strong>{p.titulo.split(' · ')[0]}</strong>{recursos(p).length > 0 && <small> · {recursos(p).join(', ')}</small>}</td><td>{nomeTipo(p.tipo)}</td><td>{(p.avaliacoes ?? 0).toLocaleString('pt-BR')}</td><td>{fmtNum(p.nota)}</td><td>{fmtPreco(p.preco)}</td><td><a class="tc-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank">Ver anúncio</a></td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="tc-nota">*Preço de referência do anúncio de catálogo; confira o valor atual. Número de avaliações e nota segundo o Mercado Livre. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+</figure>

@@ -1,11 +1,16 @@
 import { SITE, CATEGORIAS, CATEGORIA_SLUGS } from '../site';
 import { getPublicados, urlArtigo } from '../lib/conteudo';
+import { precosFilamento, impressorasMaisAvaliadas } from '../lib/levantamentos';
+import { fmtPreco } from '../lib/produtos';
+
+const txtPrecos = () => 'Preço de referência do filamento de 1 kg por material (menor / mediana / maior):\n' + precosFilamento().map((l) => `- ${l.material}: ${fmtPreco(l.menor)} / ${fmtPreco(l.mediana)} / ${fmtPreco(l.maior)} (${l.n} rolos; marcas: ${l.marcas.join(', ')})`).join('\n');
+const txtAval = () => 'Impressoras 3D com mais avaliações no Mercado Livre:\n' + impressorasMaisAvaliadas(15).map((p, i) => `${i + 1}. ${p.titulo.split(' · ')[0]}: ${(p.avaliacoes ?? 0).toLocaleString('pt-BR')} avaliações, nota ${p.nota}, ${fmtPreco(p.preco)} (referência)`).join('\n');
 
 // Versão completa para assistentes de IA: o texto integral de cada artigo, em Markdown limpo.
 function limpar(md: string): string {
   return md
     .replace(/^import .*$/gm, '')
-    .replace(/<(Produto|ProdutoRanking|TabelaComparativa|Carrossel)\b[\s\S]*?\/>/g, '')
+    .replace(/<(Produto|ProdutoRanking|TabelaComparativa|TabelaPrecoFilamento|TabelaMaisAvaliadas|Carrossel)\b[\s\S]*?\/>/g, '')
     .replace(/<figure>[\s\S]*?<\/figure>/g, '')
     .replace(/<svg[\s\S]*?<\/svg>/g, '')
     .replace(/<Callout[^>]*>/g, '> ')
@@ -25,7 +30,7 @@ export async function GET() {
   for (const slug of CATEGORIA_SLUGS) {
     for (const a of artigos.filter((x) => x.data.categoria === slug)) {
       const d = a.data;
-      out += `\n\n---\n\n# ${d.title}\n\nURL: ${SITE.url}${urlArtigo(a)}\nCategoria: ${CATEGORIAS[slug].nome}\nAtualizado em: ${d.atualizado.toISOString().slice(0, 10)}\n\n**Resposta rápida:** ${d.respostaCurta}\n\n${limpar(a.body ?? '')}\n`;
+      out += `\n\n---\n\n# ${d.title}\n\nURL: ${SITE.url}${urlArtigo(a)}\nCategoria: ${CATEGORIAS[slug].nome}\nAtualizado em: ${d.atualizado.toISOString().slice(0, 10)}\n\n**Resposta rápida:** ${d.respostaCurta}\n\n${limpar((a.body ?? '').replace(/<TabelaPrecoFilamento\s*\/>/g, txtPrecos()).replace(/<TabelaMaisAvaliadas[^>]*\/>/g, txtAval()))}\n`;
       if (d.faq.length) out += `\n## Perguntas frequentes\n\n` + d.faq.map((f) => `**${f.q}**\n${f.a}`).join('\n\n') + '\n';
     }
   }
