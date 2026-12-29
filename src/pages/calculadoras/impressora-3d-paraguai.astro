@@ -1,0 +1,103 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import produtos from '../../data/produtos.json';
+const br = produtos.filter((p) => p.cat === 'fdm' && p.marca === 'Bambu Lab');
+const faq = [
+  { q: 'Qual a cota para trazer impressora 3D do Paraguai?', a: 'Quem volta ao Brasil por via terrestre, fluvial ou lacustre tem cota de isenção de US$ 500 por pessoa, que só pode ser usada uma vez a cada 30 dias. A cota é individual e não pode ser somada entre pessoas da família.' },
+  { q: 'Quanto de imposto pago se passar da cota?', a: 'Imposto de Importação de 50% sobre o valor que passar da cota, pago em reais. Exemplo: compras de US$ 700 por terra geram excedente de US$ 200 e imposto de US$ 100.' },
+  { q: 'E se eu não declarar?', a: 'Quem deveria declarar e passa pelo "Nada a declarar" fica sujeito, além do imposto, a multa de 50% sobre o excedente. A Receita informa que a multa pode ser reduzida se paga no prazo.' },
+  { q: 'Cartão ou dólar em espécie?', a: 'Os dois têm IOF de 3,5%. A diferença fica na cotação usada pelo banco ou pela casa de câmbio. Pagar em reais na loja evita o IOF, mas a loja usa a própria cotação, que costuma ser pior. Compare as três opções na calculadora.' },
+];
+---
+<Calc slug="impressora-3d-paraguai"
+  title="Calculadora: impressora 3D do Paraguai vale a pena? Imposto, cota e câmbio"
+  h1="Calculadora de impressora 3D do Paraguai: imposto, cota e câmbio"
+  description="Calcule quanto custa trazer uma impressora 3D do Paraguai: cota de US$ 500, imposto de 50% sobre o excedente, IOF, câmbio, viagem e a economia em relação ao preço no Brasil."
+  resumo={[
+    'Cota por terra: <strong>US$ 500 por pessoa a cada 30 dias</strong>.',
+    'Passou da cota: <strong>50% de imposto</strong> sobre o excedente.',
+    'Cartão e dólar em espécie: <strong>IOF de 3,5%</strong>.',
+    'Some a <strong>viagem</strong> e compare com o preço no Brasil.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-py">
+    <div class="row">
+      <div><label for="py-imp">Preço da impressora no Paraguai (US$)</label><input id="py-imp" type="number" inputmode="decimal" min="1" max="20000" step="1" value="489" /></div>
+      <div><label for="py-out">Outras compras na mesma viagem (US$)</label><input id="py-out" type="number" inputmode="decimal" min="0" max="50000" step="1" value="0" /></div>
+      <div><label for="py-cota">Cota de US$ 500</label><select id="py-cota"><option value="500">Disponível (não usei nos últimos 30 dias)</option><option value="0">Já usei nos últimos 30 dias</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="py-usd">Cotação do dólar (R$)</label><input id="py-usd" type="number" inputmode="decimal" min="1" max="20" step="0.01" value="5.68" /><small id="py-usd-info">Valor de exemplo; troque pela cotação do dia.</small></div>
+      <div><label for="py-pag">Forma de pagamento</label><select id="py-pag"><option value="cartao">Cartão internacional (IOF 3,5%)</option><option value="especie">Dólar em espécie comprado no Brasil (IOF 3,5%)</option><option value="reais">Reais na loja (sem IOF, cotação da loja)</option></select></div>
+      <div><label for="py-spread" id="py-spread-lb">Acréscimo do banco/câmbio sobre a cotação (%)</label><input id="py-spread" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="3" /></div>
+    </div>
+    <div class="row">
+      <div><label for="py-viagem">Custos da viagem (R$)</label><input id="py-viagem" type="number" inputmode="decimal" min="0" max="20000" step="10" value="300" /><small>Combustível, ônibus, pedágio, hotel, alimentação.</small></div>
+      <div><label for="py-br-sel">Mesmo modelo no Brasil</label><select id="py-br-sel">{br.map((p) => <option value={p.preco} selected={p.id === 'i3'}>{p.titulo.split(' · ')[0]} (Mercado Livre)</option>)}<option value="">Outro</option></select></div>
+      <div><label for="py-br">Preço no Brasil (R$)</label><input id="py-br" type="number" inputmode="decimal" min="0" max="100000" step="1" value={br.find((p) => p.id === 'i3')?.preco ?? 4000} /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Custo final da impressora trazida do Paraguai:</p>
+      <p class="big" id="py-res">—</p>
+      <p id="py-eco"></p>
+      <p id="py-det"></p>
+      <p id="py-alerta"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      var U = function (v) { return 'US$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+      $('py-br-sel').addEventListener('input', function () { if (this.value) $('py-br').value = this.value; calc(); });
+      $('py-pag').addEventListener('input', function () {
+        $('py-spread-lb').textContent = this.value === 'reais' ? 'Diferença da cotação da loja sobre a comercial (%)' : 'Acréscimo do banco/câmbio sobre a cotação (%)';
+        if (this.value === 'reais' && n('py-spread') < 4) $('py-spread').value = 5;
+        calc();
+      });
+      function calc() {
+        var imp = n('py-imp'), out = n('py-out'), cota = n('py-cota'), usd = n('py-usd');
+        var total = imp + out, exc = Math.max(0, total - cota), impostoUSD = exc * 0.5;
+        var parteImp = total > 0 ? impostoUSD * imp / total : 0;
+        var iof = $('py-pag').value === 'reais' ? 0 : 0.035;
+        var cambio = usd * (1 + n('py-spread') / 100);
+        var pagoR = imp * cambio * (1 + iof);
+        var impostoR = parteImp * usd;
+        var viagem = n('py-viagem');
+        var final = pagoR + impostoR + viagem;
+        var br = n('py-br');
+        $('py-res').textContent = R(final);
+        if (br > 0) {
+          var dif = br - final;
+          $('py-eco').innerHTML = dif > 0 ? '<strong>Economia de ' + R(dif) + '</strong> (' + Math.round(dif / br * 100) + '%) em relação a ' + R(br) + ' no Brasil.' : '<strong>Sai ' + R(-dif) + ' mais caro</strong> que comprar no Brasil por ' + R(br) + '.';
+        } else { $('py-eco').textContent = ''; }
+        $('py-det').textContent = 'Impressora: ' + U(imp) + ' = ' + R(pagoR) + (iof ? ' (com IOF de 3,5%)' : ' (cotação da loja)') + ' · imposto: ' + R(impostoR) + (exc > 0 ? ' (50% de ' + U(exc) + ' de excedente, parte proporcional da impressora)' : ' (dentro da cota)') + ' · viagem: ' + R(viagem) + '.';
+        $('py-alerta').innerHTML = exc > 0 ? '⚠️ Passou da cota: declare na e-DBV e pague ' + U(impostoUSD) + ' de imposto no total. Sem declarar, a multa é de mais 50% do excedente (' + U(exc * 0.5) + ').' : 'Dentro da cota de isenção. Guarde a nota fiscal da loja.';
+      }
+      document.querySelectorAll('#calc-py input, #calc-py select').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+      try {
+        fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL').then(function (r) { return r.json(); }).then(function (j) {
+          var v = parseFloat(j && j.USDBRL && j.USDBRL.bid);
+          if (v > 1 && v < 20) {
+            $('py-usd').value = v.toFixed(2);
+            $('py-usd-info').textContent = 'Dólar comercial de agora (AwesomeAPI). O dólar turismo e o do cartão costumam ser mais altos.';
+            calc();
+          }
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+  <h2 id="como">Como a conta é feita</h2>
+  <ul>
+    <li><strong>Cota:</strong> US$ 500 por pessoa para quem entra no Brasil por via terrestre, fluvial ou lacustre, uma vez a cada 30 dias. Se você já usou a cota no período, escolha "Já usei".</li>
+    <li><strong>Imposto:</strong> 50% sobre o que passar da cota, somando tudo o que você comprou. A calculadora atribui à impressora a parte proporcional do imposto.</li>
+    <li><strong>Pagamento:</strong> no cartão e no dólar em espécie comprado no Brasil incide IOF de 3,5%, mais a margem do banco ou da casa de câmbio. Em reais na loja não há IOF, mas a cotação é a da loja.</li>
+    <li><strong>Viagem:</strong> se você vai só pela impressora, some tudo. Se a viagem já ia acontecer, deixe em zero.</li>
+  </ul>
+  <p>Os preços do Brasil vêm de anúncios do Mercado Livre e mudam; o preço do Paraguai é você quem informa, conforme a loja. Na hora da declaração, a Receita usa a própria cotação, então o imposto real pode variar um pouco.</p>
+  <Callout tipo="atencao"><p>Esta calculadora é uma estimativa para uso pessoal e não substitui as regras oficiais. Confira os limites e a e-DBV no site da Receita Federal antes da viagem. A cota não vale para mercadoria de revenda.</p></Callout>
+  <p>Vantagens, riscos e comparação com o Brasil em <a href="/custos-e-renda/comprar-impressora-3d-no-paraguai/">comprar impressora 3D no Paraguai vale a pena?</a></p>
+</Calc>

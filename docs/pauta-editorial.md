@@ -176,3 +176,8 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 - pecas-impressas-3d-para-piscina → piscinas (ralo antiaprisionamento, skimmer)
 - imprimir-peca-de-ventilador → ventiladores (barulho)
 - Links de volta: micro-ondas (como saber se o pote pode), airfryer (o que não pode), ventiladores (barulho, quarto sem janela), piscinas (ralo antiaprisionamento).
+
+## Paraguai (publicado)
+
+- comprar-impressora-3d-no-paraguai + calculadora /calculadoras/impressora-3d-paraguai/ (cota US$ 500/30 dias, 50% no excedente, IOF 3,5%, spread, viagem, preço BR do produtos.json; cotação via AwesomeAPI com fallback 5,68).
+- Revisar regras de cota/IOF a cada alteração da Receita ou do decreto do IOF.
