@@ -1,0 +1,118 @@
+---
+title: "Filamento tem validade? Quanto tempo dura fechado e aberto"
+seoTitle: "Filamento tem validade? Quanto tempo dura PLA, PETG e TPU"
+description: "Filamento de impressora 3D vence? Quanto tempo dura fechado e aberto, por que o PLA fica quebradiço, como saber se o rolo estragou e como recuperar secando."
+categoria: filamentos
+subcategoria: "Filamentos"
+palavraChave: "filamento tem validade"
+palavrasSecundarias: ["filamento quanto tempo dura", "filamento pla vence", "filamento estraga", "pla quebradiço", "filamento velho", "quanto tempo dura filamento aberto"]
+tags: ["filamento", "validade", "umidade", "armazenamento", "pla"]
+imagem: "/img/capas/filamento-tem-validade.webp"
+imagemAlt: "Ilustração de rolo de filamento ao lado de um calendário e uma gota de água"
+tipo: guia
+popular: 70
+respostaCurta: "Filamento não tem data de vencimento como comida, mas degrada com o tempo, principalmente por absorver umidade do ar. Fechado a vácuo, num lugar seco, fresco e escuro, dura cerca de 2 anos ou mais em bom estado (é o prazo citado em muitas fichas de fabricantes). Aberto e exposto ao ar úmido, PLA, PETG, TPU e principalmente nylon podem piorar em semanas ou meses: ficam quebradiços, fazem bolhas e fios. Na maioria dos casos, secar o rolo recupera; se o filamento quebra só de dobrar mesmo depois de seco, é melhor usar em testes ou descartar."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Não vence, mas <strong>degrada</strong> com umidade, calor e luz."
+  - "Fechado e seco: <strong>~2 anos ou mais</strong>."
+  - "Aberto no ar úmido: <strong>semanas a meses</strong>."
+  - "Sinais: <strong>quebra, estalos, bolhas, fios</strong>."
+  - "<strong>Secar</strong> recupera a maioria dos rolos."
+faq:
+  - q: "Filamento PLA vence?"
+    a: "Não tem prazo de validade como alimento, mas absorve umidade e fica quebradiço com o tempo. Fechado e seco, dura cerca de dois anos ou mais; aberto em ambiente úmido, pode piorar em semanas."
+  - q: "Quanto tempo dura um rolo de filamento aberto?"
+    a: "Depende do material e da umidade. PLA aberto num lugar úmido pode dar problema em algumas semanas ou meses; guardado com sílica em pote fechado, dura muito mais. Nylon e TPU absorvem umidade mais rápido."
+  - q: "Como saber se o filamento estragou?"
+    a: "Quebra ao dobrar ou dentro do tubo, estala e solta vapor no bico, deixa bolhas, fios e superfície áspera. Se a peça sai fraca e com camadas mal grudadas, suspeite de umidade."
+  - q: "Dá para recuperar filamento velho?"
+    a: "Na maioria das vezes, sim: secar no secador de filamento, na temperatura indicada para o material, tira a umidade. Se continuar quebrando só de dobrar depois de seco, o plástico pode ter degradado e é melhor usar em testes."
+  - q: "Filamento novo pode vir úmido?"
+    a: "Pode. Mesmo lacrado, o rolo pode chegar com umidade, dependendo de como foi guardado. Se a primeira impressão estalar ou fizer fios, seque antes de concluir que o filamento é ruim."
+relacionados:
+  - como-guardar-filamento
+  - como-secar-filamento
+  - filamento-quebrando
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+export const tpu = filamento('tpu');
+
+Achou aquele rolo de PLA esquecido no armário e ficou na dúvida se ainda serve? Filamento **não vence** como comida, mas **envelhece**, e o principal culpado é a **umidade do ar**. A boa notícia: quase sempre dá para recuperar.
+
+## Quanto tempo dura
+
+| Situação | PLA | PETG | TPU | Nylon |
+|---|---|---|---|---|
+| Lacrado a vácuo, lugar seco e fresco | ~2 anos ou mais | ~2 anos ou mais | ~2 anos | Menos; absorve umidade rápido |
+| Aberto, guardado com sílica em pote fechado | Muitos meses a anos | Muitos meses a anos | Meses | Semanas a meses |
+| Aberto, no ar de casa úmida | Semanas a meses | Meses | Semanas | Dias a semanas |
+
+Os prazos são **estimativas**: fabricantes e lojas citam cerca de 24 meses para rolos fechados, mas o que manda é **como o rolo é guardado**. Em clima úmido e quente, como em boa parte do Brasil, o filamento aberto piora mais rápido.
+
+## Por que o filamento estraga
+
+- **Umidade:** a maioria dos filamentos absorve água do ar. No bico, essa água vira vapor e estoura em bolhas; o PLA úmido também fica **quebradiço**.
+- **Calor:** acelera a degradação e pode deformar o rolo.
+- **Luz solar (UV):** desbota e enfraquece, principalmente PLA.
+- **Poeira:** gruda no filamento e ajuda a entupir o bico.
+
+## Sinais de que o rolo está ruim
+
+| Sinal | O que indica |
+|---|---|
+| Quebra ao dobrar ou dentro do tubo | Umidade (PLA) ou degradação |
+| Estalos e vapor saindo do bico | Umidade |
+| Fios e "cabelo" entre as partes | Umidade (principalmente PETG e TPU) |
+| Superfície áspera, com bolhas | Umidade |
+| Camadas mal grudadas, peça fraca | Umidade ou degradação |
+| Cor desbotada só na parte de fora | Exposição à luz |
+
+Se o filamento está quebrando no tubo e a impressora parou de puxar, veja [filamento quebrando](/problemas/filamento-quebrando/) e [impressora 3D não sai filamento](/problemas/impressora-3d-nao-sai-filamento/).
+
+## Como recuperar
+
+**Seque o rolo** no secador de filamento, na temperatura indicada para o material:
+
+- **PLA:** {fmtFaixa(pla.secagem)}
+- **PETG:** {fmtFaixa(petg.secagem)}
+- **TPU:** {fmtFaixa(tpu.secagem)}
+
+A faixa impressa no rolo ou na ficha do fabricante tem prioridade. Passo a passo e tempos em [como secar filamento](/filamentos/como-secar-filamento/).
+
+<Produto id="i70" selo="Secador" descricao="Secador de filamento com aquecimento até 65 °C, segundo o anúncio: recupera rolos úmidos e pode imprimir com o rolo dentro." />
+
+Se, **depois de seco**, o filamento ainda quebra só de dobrar, o plástico pode ter degradado. Use para testes, peças sem esforço ou descarte.
+
+## Como fazer o filamento durar
+
+1. **Guarde fechado** em saco com zíper ou pote com **sílica gel**.
+2. **Longe do sol** e de lugares quentes (perto de janela, garagem fechada).
+3. **Não deixe o rolo na impressora** dias parado, principalmente em tempo úmido.
+4. **Compre a quantidade que usa**: se imprime pouco, rolos menores ou menos cores.
+5. **Anote a data** de abertura no rolo.
+
+Guia completo em [como guardar filamento](/filamentos/como-guardar-filamento/). Preço por material em [preço do filamento no Brasil](/filamentos/preco-do-filamento-no-brasil/).
+
+<Callout tipo="perigo">
+  <p>Nunca seque filamento no forno do fogão: a temperatura oscila e pode derreter o rolo ou soltar fumaça. Use secador próprio ou equipamento com temperatura controlada e confiável. Ao imprimir, bico e mesa queimam; o vapor do filamento úmido estoura no bico quente.</p>
+</Callout>
+
+## Resumo
+
+Filamento **não vence**, mas **degrada**, principalmente por umidade. Fechado e seco, dura **uns 2 anos ou mais**; aberto no ar úmido, pode piorar em **semanas**. Na maioria das vezes, **secar recupera**. Guarde com sílica, longe do sol, e anote a data de abertura.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Creality: filamento estraga? Vida útil e recuperação.
+- QIDI: quanto tempo dura o filamento (cerca de 24 meses fechado em fichas de fabricantes).
+- Snapmaker: quanto tempo dura o PLA, aberto e fechado.
+- JLC3DP: vida útil de PLA, ABS e PETG por condição de armazenamento.
+- Fórum da Bambu Lab: relatos de PLA quebradiço e rolos antigos lacrados.

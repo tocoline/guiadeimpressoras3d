@@ -218,3 +218,10 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 consumo-de-energia-impressora-3d, impressora-3d-nao-sai-filamento, impressora-3d-nao-le-cartao-sd, orca-slicer-como-usar, creality-print-como-usar, tinkercad-impressao-3d, klipper-o-que-e, bambu-lab-x2d, creality-k3 (sem anúncio no ML; alternativas K2 Combo/K2 Pro Combo), curso-de-impressao-3d.
 Produtos novos: i80 X2D Combo, i81 K2 Combo, i82 K2 Pro Combo, i83 wattímetro Ikema, i84 microSD SanDisk 32 GB.
 Temas de demanda (autocomplete): "impressora 3d consumo de energia", "não puxa filamento", "não reconhece cartão de memória", "orca slicer português", "creality print", "tinkercad", "klipper ender 3", "bambu lab x2d", "creality k3", "curso impressora 3d senai".
+
+## Lote 18 — publicado
+
+impressora-3d-pode-pegar-fogo, estabilizador-ou-nobreak-impressora-3d, impressora-3d-precisa-de-computador, quanto-tempo-dura-impressora-3d, impressora-3d-dois-bicos, stlflix-vale-a-pena, modelo-3d-com-ia, calibrar-exposicao-resina, filamento-tem-validade, pecas-impressas-3d-para-aquario.
+Produtos novos: i85 detector de fumaça Segurimax, i86 nobreak Intelbras Attiv Seno 1000 VA.
+Temas de demanda (autocomplete): "impressora 3d pode pegar fogo / ficar ligada direto / trabalhar 24 horas", "precisa de estabilizador / nobreak senoidal", "precisa de notebook / internet", "dura quanto tempo", "bico duplo / 2 bicos / 4 bicos", "stlflix", "modelo 3d ia", "como calibrar impressora 3d resina", "filamento quanto tempo dura", "impressão 3d para aquário".
+Ideias para próximos lotes: NCM e nota fiscal de peças (pesquisar com fonte oficial), presentes por data (dia dos professores, Natal), vaso autoirrigável, Bambu Handy no PC.

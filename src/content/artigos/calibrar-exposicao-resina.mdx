@@ -1,0 +1,125 @@
+---
+title: "Como calibrar a exposição da impressora de resina (RERF e AmeraLabs Town)"
+seoTitle: "Como calibrar a exposição da resina: RERF e AmeraLabs Town"
+description: "Como calibrar a exposição da impressora de resina: camadas normais e de base, testes RERF, AmeraLabs Town e XP2, como ler o resultado e quando recalibrar."
+categoria: resina
+subcategoria: "Resina"
+palavraChave: "calibrar impressora 3d resina"
+palavrasSecundarias: ["tempo de exposição resina", "como calibrar resina", "rerf anycubic", "ameralabs town", "exposição camada de base resina", "resina subexposta superexposta"]
+tags: ["resina", "exposição", "calibração", "rerf", "ameralabs town"]
+imagem: "/img/capas/calibrar-exposicao-resina.webp"
+imagemAlt: "Ilustração de impressora de resina com peças de teste de calibração lado a lado"
+tipo: tutorial
+popular: 72
+respostaCurta: "Calibrar a resina é achar o tempo de exposição de cada camada para aquela combinação de resina, impressora e altura de camada. Comece pelo valor da resina ou do perfil da impressora, imprima um teste de exposição (o RERF que vem nas Anycubic imprime oito tempos de uma vez; o AmeraLabs Town e o XP2 Validation Matrix servem para qualquer marca) e escolha o tempo com detalhes nítidos sem fechar furos. Mantenha a mesma altura de camada no teste e na impressão e recalibre ao trocar de resina, de altura de camada ou depois de meses de uso."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Calibre para <strong>cada resina + impressora + camada</strong>."
+  - "Teste: <strong>RERF</strong> (Anycubic), <strong>AmeraLabs Town</strong>, <strong>XP2</strong>."
+  - "Pouca exposição: <strong>detalhes somem</strong>, peças falham."
+  - "Muita exposição: <strong>furos fecham</strong>, peça incha."
+  - "Mude <strong>um ajuste por vez</strong>."
+faq:
+  - q: "Como saber o tempo de exposição certo da resina?"
+    a: "Comece pelo valor sugerido pelo fabricante da resina ou pelo perfil da impressora no fatiador e imprima um teste de exposição. O tempo certo é o que reproduz os detalhes pequenos sem fechar furos e frestas."
+  - q: "O que é o RERF da Anycubic?"
+    a: "É o Resin Exposure Range Finder, um arquivo de teste que vem no pendrive das impressoras de resina da Anycubic. Ele imprime oito amostras com tempos de exposição diferentes de uma vez, e você escolhe a melhor."
+  - q: "Qual a diferença entre exposição normal e de base?"
+    a: "A exposição de base vale para as primeiras camadas, que precisam grudar na plataforma, e é bem mais longa. A exposição normal vale para o resto da peça e é a que define os detalhes."
+  - q: "Peça de resina com detalhes faltando é exposição baixa?"
+    a: "Muitas vezes sim, principalmente se partes finas não aparecem ou se a peça solta dos suportes. Mas confira também a temperatura da resina, a mistura e os suportes antes de aumentar o tempo."
+  - q: "De quanto em quanto tempo recalibrar?"
+    a: "Ao trocar de resina, de cor ou de altura de camada, e periodicamente, porque a fonte de luz envelhece. A AmeraLabs sugere refazer a cada 3 a 6 meses."
+relacionados:
+  - impressao-resina-falhou
+  - tipos-de-resina-3d
+  - lavagem-e-cura-resina
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Na impressora de resina, cada camada é curada por luz UV durante alguns segundos. Esse tempo, a **exposição**, muda de resina para resina, de cor para cor e até com o envelhecimento da tela. Acertar a exposição é a diferença entre uma miniatura com detalhes nítidos e uma peça borrada ou que falha no meio. Veja como calibrar.
+
+## Os ajustes de exposição
+
+| Ajuste | Para que serve | Efeito se errar |
+|---|---|---|
+| **Exposição normal** | Cura de cada camada da peça | Baixa: detalhes somem; alta: furos fecham e a peça incha |
+| **Exposição de base** | Primeiras camadas grudarem na plataforma | Baixa: peça solta e fica no tanque; alta: difícil de tirar, "pé" largo |
+| **Número de camadas de base** | Quantas camadas usam a exposição de base | Muitas: base grossa e deformada |
+| **Altura de camada** | Espessura de cada camada | Mudou a camada, recalibre |
+
+A calibração principal é a da **exposição normal**. A de base costuma funcionar com o valor sugerido; ajuste só se a peça não grudar ou grudar demais.
+
+## Os testes mais usados
+
+| Teste | De quem | Vantagem |
+|---|---|---|
+| **RERF** (Resin Exposure Range Finder) | Anycubic | Vem no pendrive das impressoras da marca e imprime 8 tempos numa única impressão |
+| **AmeraLabs Town** | AmeraLabs | Teste completo, com vários desafios (frestas de 0,1 a 1 mm, pinos, furos) |
+| **XP2 Validation Matrix** | Comunidade | Mostra claramente sub e superexposição |
+| **Calibricks** | AmeraLabs | Confere a precisão das medidas depois de acertar a exposição |
+
+## Passo a passo
+
+1. **Prepare a impressora:** plataforma nivelada, tanque limpo, película FEP em bom estado. Veja [resina falhou](/resina/impressao-resina-falhou/).
+2. **Prepare a resina:** agite bem o frasco. Resina fria cura pior: deixe o ambiente na faixa indicada pelo fabricante.
+3. **Defina a altura de camada** que você vai usar de verdade (por exemplo, 0,05 mm) e não mude durante os testes.
+4. **Ponto de partida:** use o tempo sugerido pela resina ou pelo perfil da impressora no fatiador.
+5. **Imprima o teste:**
+   - Anycubic: RERF, informando o tempo inicial.
+   - Outras marcas: AmeraLabs Town ou XP2 em dois ou três tempos ao redor do sugerido.
+6. **Lave e cure** do mesmo jeito que faria numa peça normal. Veja [lavagem e cura](/resina/lavagem-e-cura-resina/).
+7. **Compare** com boa luz e, se possível, lupa.
+8. **Escolha** o menor tempo que reproduz todos os detalhes sem fechar furos.
+9. **Salve** o tempo no perfil daquela resina, com a cor e a altura de camada.
+
+## Como ler o resultado
+
+| Sinal | Indica |
+|---|---|
+| Pinos e partes finas faltando | Subexposição |
+| Peça soltou dos suportes no meio | Subexposição (ou suportes fracos) |
+| Superfície mole ou pegajosa depois da cura | Subexposição ou lavagem insuficiente |
+| Furos e frestas finas fechados | Superexposição |
+| Detalhes "inchados", letras borradas | Superexposição (vazamento de luz) |
+| Peça maior que o desenho | Superexposição ou falta de compensação de medida |
+
+<Callout tipo="dica" titulo="Medida errada não se resolve só com exposição">
+  <p>Se a exposição já está boa e a peça sai um pouco maior ou menor, use a compensação de medida do fatiador e um teste dimensional (como o Calibricks), em vez de mexer de novo no tempo.</p>
+</Callout>
+
+## Quando recalibrar
+
+- **Nova resina**, mesmo da mesma marca: cores diferentes curam diferente.
+- **Nova altura de camada.**
+- **Troca da película FEP ou da tela.**
+- **Com o tempo:** a fonte de luz perde força; a AmeraLabs sugere refazer a cada 3 a 6 meses.
+- **Mudança forte de temperatura** no ambiente (inverno e verão).
+
+## Mude um ajuste por vez
+
+Se você mexe em exposição, velocidade de subida e suportes ao mesmo tempo, não sabe o que resolveu. Mude **um ajuste**, imprima o mesmo teste e compare.
+
+<Produto id="i12" selo="Resina para iniciantes" descricao="Elegoo Mars 5 Ultra: tela 9K e perfis prontos no fatiador da marca, bom ponto de partida para calibrar." />
+
+<Produto id="i76" selo="Resina" descricao="Resina 3D Anycubic de 1 kg, cura UV. Calibre a exposição para cada cor e altura de camada." />
+
+<Callout tipo="perigo">
+  <p>Resina líquida irrita a pele e os olhos e libera vapores: use luvas nitrílicas, óculos e ambiente ventilado, e mantenha a impressora fora do alcance de crianças e animais. Peças de teste também devem ser lavadas e curadas antes do descarte. Nunca jogue resina líquida nem álcool sujo na pia: cure os restos ao sol ou na estação de cura e descarte como resíduo sólido.</p>
+</Callout>
+
+## Resumo
+
+Calibrar a resina é achar o **tempo de exposição normal** para cada combinação de **resina + impressora + camada**. Use o **RERF** (Anycubic) ou o **AmeraLabs Town**, escolha o menor tempo que mostra todos os detalhes sem fechar furos, salve no perfil e recalibre ao trocar de resina ou a cada alguns meses. Escolha de resina em [melhor resina 3D](/comparativos/melhor-resina-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- AmeraLabs: guia de calibração da impressora de resina, AmeraLabs Town e Calibricks.
+- Anycubic: Resin Exposure Range Finder (RERF).
+- 3DPrinterly: calibração de exposição com RERF, AmeraLabs Town e XP2 Validation Matrix.
+- All3DP: melhores modelos de teste para impressoras de resina.
+- Prusa Research: calibração de resina na SL1/SL1S.
