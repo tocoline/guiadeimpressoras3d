@@ -1,0 +1,86 @@
+---
+title: "Imprimir peça de ventilador em 3D: o que dá certo e o que é perigoso"
+seoTitle: "Imprimir peça de ventilador em 3D: botão, trava, pé e grade?"
+description: "Dá para imprimir peça de ventilador? Botão, trava da hélice, pé e presilha funcionam com o material certo. Hélice e grade impressas são arriscadas."
+categoria: primeiros-passos
+subcategoria: "Projetos práticos"
+palavraChave: "imprimir peça de ventilador"
+palavrasSecundarias: ["peça de ventilador impressão 3d", "trava da hélice ventilador", "botão de ventilador quebrado", "hélice impressa 3d", "pé de ventilador quebrado"]
+tags: ["ventilador", "peças de reposição", "petg", "asa", "projetos práticos", "segurança"]
+imagem: "/img/capas/imprimir-peca-de-ventilador.webp"
+imagemAlt: "Ilustração de ventilador com peças impressas ao lado"
+tipo: guia
+popular: 52
+respostaCurta: "Dá para imprimir várias peças pequenas de ventilador que quebram com o uso: botão de velocidade, trava (spinner) da hélice, presilha da grade, pé, capa da base e suporte de parede leve. Use PETG ou ASA, que aguentam o calor do motor melhor que o PLA, e meça a peça original com paquímetro. Hélice e grade impressas são arriscadas: hélice desbalanceada vibra, pode rachar e soltar pedaços em alta rotação, e grade fraca deixa os dedos alcançarem as pás. Nesses casos, compre a peça original."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Botão, trava, presilha, pé:</strong> dá certo."
+  - "<strong>Hélice e grade:</strong> compre original."
+  - "<strong>PETG ou ASA</strong>; PLA perto do motor amolece."
+  - "Meça com <strong>paquímetro</strong>."
+  - "Teste com o ventilador <strong>fora da tomada</strong>."
+faq:
+  - q: "Posso imprimir a hélice do ventilador?"
+    a: "Não é recomendado. A hélice gira rápido e precisa estar perfeitamente balanceada. Uma hélice impressa vibra, pode rachar entre as camadas e soltar pedaços. Use a peça original."
+  - q: "Qual filamento usar para peças de ventilador?"
+    a: "PETG ou ASA. O motor esquenta e o PLA amolece perto de 55 a 60 °C. Para peças longe do motor, como o pé, PLA pode servir."
+  - q: "Onde acho o modelo da peça?"
+    a: "Procure pelo modelo do ventilador no Printables, MakerWorld e Thingiverse. Se não houver, modele a partir da peça quebrada medida com paquímetro."
+relacionados:
+  - pecas-de-reposicao-impressao-3d
+  - modelagem-3d-para-iniciantes
+  - filamento-resistente-ao-calor
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Botão que quebrou, trava da hélice perdida, pé rachado: o ventilador ainda funciona, mas falta uma pecinha de plástico que nem sempre se acha para comprar. A impressora 3D resolve muitos desses casos, **desde que a peça não seja de segurança**.
+
+<Callout tipo="perigo">
+  <p>Sempre tire o ventilador da tomada antes de desmontar ou testar o encaixe de uma peça. Não imprima hélices nem grades: hélice desbalanceada ou rachada pode se partir em alta rotação, e grade com vãos maiores ou frágil deixa dedos de crianças alcançarem as pás. Nunca mexa na parte elétrica, capacitor ou motor por conta própria.</p>
+</Callout>
+
+## O que dá certo imprimir
+
+| Peça | Viável? | Material | Observação |
+|---|---|---|---|
+| Botão de velocidade | Sim | PETG ou PLA | Meça o eixo com cuidado |
+| Trava da hélice (spinner) | Sim | PETG | Muitas têm rosca invertida |
+| Presilha da grade | Sim | PETG | Deve fechar firme |
+| Pé, base, capa da base | Sim | PETG ou PLA | Peça grande, preenchimento alto |
+| Suporte de parede leve | Com cuidado | PETG ou ASA | Só se o projeto for testado |
+| Hélice | Não | — | Compre original |
+| Grade | Não | — | Compre original |
+| Peças internas do motor | Não | — | Assistência técnica |
+
+## Por que a hélice não
+
+A hélice gira a centenas de rotações por minuto. Qualquer diferença de peso entre as pás faz o ventilador vibrar, e as camadas da impressão são o ponto fraco: uma rachadura pode lançar um pedaço. Barulho e vibração já são sinais de hélice com problema; o Guia de Ventiladores tem um [mapa dos barulhos do ventilador](https://guiadeventiladores.com.br/problemas/ventilador-fazendo-barulho/) com as causas mais comuns, inclusive a trava solta.
+
+## Passo a passo
+
+1. **Procure o modelo pronto** pelo nome e modelo do ventilador em [sites de modelos grátis](/primeiros-passos/modelos-3d-gratis-para-imprimir/).
+2. **Se não houver, meça** a peça quebrada com paquímetro e modele: [modelagem 3D para iniciantes](/primeiros-passos/modelagem-3d-para-iniciantes/).
+3. **Considere a folga** de encaixe: [tolerância de encaixe](/primeiros-passos/tolerancia-encaixe-impressao-3d/).
+4. **Para roscas**, como a trava da hélice, veja [rosca na impressão 3D](/primeiros-passos/rosca-impressao-3d/). Imprima de pé e confira o sentido da rosca.
+5. **Imprima em PETG** com paredes grossas.
+6. **Teste o encaixe** com o ventilador fora da tomada; gire a hélice com a mão para ver se nada encosta.
+
+<Produto id="i77" selo="Para medir" descricao="Paquímetro digital MTX de 150 mm, com milhares de avaliações. Essencial para copiar peças quebradas." />
+
+## Material: por que não PLA perto do motor
+
+O motor esquenta com horas de uso, e o PLA começa a amolecer perto de 55 a 60 °C. Peças próximas ao motor ou expostas ao sol na janela pedem PETG ou ASA. Veja [filamento resistente ao calor](/filamentos/filamento-resistente-ao-calor/).
+
+## Quando não compensa
+
+Se o problema é motor, capacitor, oscilação ou cheiro de queimado, a peça impressa não resolve. Em ventiladores baratos, às vezes trocar sai mais em conta que consertar. Outras ideias de peças em [peças de reposição com impressão 3D](/primeiros-passos/pecas-de-reposicao-impressao-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Manuais de ventiladores de mesa e coluna: desmontagem, trava da hélice e segurança da grade.
+- Prusa Research: temperaturas de uso de PLA e PETG.
+- Guia de Ventiladores: diagnóstico de barulho e vibração.

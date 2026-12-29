@@ -1,0 +1,101 @@
+---
+title: "Dá para secar filamento na airfryer, no forno ou no micro-ondas?"
+seoTitle: "Secar filamento na airfryer ou no forno funciona?"
+description: "Secar filamento na airfryer, no forno elétrico ou no micro-ondas é seguro? Os riscos (temperatura, carretel, vento), quando o forno pode servir e as alternativas."
+categoria: filamentos
+subcategoria: "Umidade"
+palavraChave: "secar filamento na airfryer"
+palavrasSecundarias: ["secar filamento no forno", "secar filamento no micro-ondas", "secar pla airfryer", "secar petg forno", "secar filamento sem secador"]
+tags: ["secar filamento", "airfryer", "forno", "micro-ondas", "umidade", "segurança"]
+imagem: "/img/capas/secar-filamento-na-airfryer.webp"
+imagemAlt: "Ilustração de airfryer com um rolo de filamento e sinal de atenção"
+tipo: guia
+popular: 56
+respostaCurta: "Não é recomendado. A airfryer é feita para cozinhar entre 150 e 200 °C, sopra ar quente forte e oscila de temperatura; muitos modelos nem descem até os 40 a 55 °C que o PLA pede para secar. O resultado costuma ser carretel deformado e filamento grudado. No micro-ondas, nunca: não seca e pode faiscar e derreter. O forno elétrico só serve se tiver ajuste baixo e preciso, conferido com termômetro, e com a porta entreaberta. Para quem seca com frequência, um secador de filamento custa pouco e é mais seguro."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Airfryer:</strong> não recomendado."
+  - "<strong>Micro-ondas:</strong> nunca."
+  - "<strong>Forno elétrico:</strong> só com termômetro e ajuste baixo."
+  - "Carretel de plástico <strong>deforma</strong> antes do filamento."
+  - "<strong>Secador</strong> é a opção segura."
+faq:
+  - q: "Posso secar PLA na airfryer?"
+    a: "Não é recomendado. A temperatura ideal para secar PLA é baixa, e a airfryer é feita para cozinhar bem acima disso. O carretel e o filamento podem deformar e grudar."
+  - q: "E no forno da cozinha?"
+    a: "Fornos a gás e muitos elétricos oscilam demais. Só use se o forno tiver ajuste baixo e você conferir com termômetro de forno, com a porta entreaberta e sem sair de perto."
+  - q: "Micro-ondas seca filamento?"
+    a: "Não. O micro-ondas aquece a água de forma irregular, não remove a umidade do rolo e pode derreter o carretel. Rolos com aditivos metálicos podem faiscar."
+relacionados:
+  - como-secar-filamento
+  - melhor-secador-de-filamento
+  - peca-impressa-3d-pode-ir-no-micro-ondas
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+
+export const pla = filamento('pla');
+export const petg = filamento('petg');
+export const tpu = filamento('tpu');
+
+Filamento úmido estala, solta fios e deixa a peça fraca. Sem secador em casa, a ideia de usar a **airfryer** ou o **forno** aparece logo. Funciona? Na maioria das vezes, dá mais problema do que resolve.
+
+<Callout tipo="perigo">
+  <p>Carretel e filamento derretidos dentro de airfryer, forno ou micro-ondas soltam fumaça e podem pegar fogo, além de deixar cheiro e resíduo no aparelho que você usa para comida. Nunca coloque filamento no micro-ondas. Se testar o forno elétrico, use termômetro, não saia de perto e nunca use forno a gás.</p>
+</Callout>
+
+## Quanto calor o filamento pede
+
+| Material | Secagem | Tempo |
+|---|---|---|
+| PLA | {fmtFaixa(pla.secagem)} | {fmtFaixa(pla.horas, ' h')} |
+| PETG | {fmtFaixa(petg.secagem)} | {fmtFaixa(petg.horas, ' h')} |
+| TPU | {fmtFaixa(tpu.secagem)} | {fmtFaixa(tpu.horas, ' h')} |
+
+O detalhe que pega: o **carretel** de muitos rolos é de plástico e deforma perto da temperatura de secagem do PETG. Confira a temperatura máxima do carretel na etiqueta.
+
+## Airfryer
+
+A airfryer é feita para dourar comida entre 150 e 200 °C, como mostra a [tabela de tempo e temperatura da airfryer](https://guiadeairfryers.com.br/tempo-e-temperatura/tabela-de-tempo-e-temperatura-air-fryer/). Para secar filamento, ela tem três problemas:
+
+1. **Temperatura mínima alta:** muitos modelos não descem até a faixa do PLA.
+2. **Oscilação:** o termostato liga e desliga, com picos acima do ajustado.
+3. **Vento forte e resistência perto:** o ar quente bate direto no rolo, que deforma de um lado.
+
+Resultado comum: carretel empenado, voltas de filamento grudadas e cheiro de plástico na airfryer. Se isso acontecer, veja como tirar o [cheiro de plástico da airfryer](https://guiadeairfryers.com.br/problemas/air-fryer-com-cheiro-de-plastico/).
+
+## Micro-ondas
+
+Não seca e é perigoso: aquece de forma desigual, pode derreter o carretel e filamentos com pó metálico podem faiscar. Nenhum fabricante de filamento recomenda.
+
+## Forno elétrico
+
+Pode funcionar em casos específicos:
+
+- forno com ajuste **baixo e estável**;
+- **termômetro de forno** dentro, conferindo a temperatura real;
+- porta **entreaberta** para a umidade sair;
+- rolo longe da resistência;
+- você **por perto** o tempo todo.
+
+Mesmo assim, fornos domésticos oscilam muito. Forno a gás está fora de cogitação.
+
+## Alternativas seguras
+
+1. **Secador de filamento:** mantém a temperatura certa e deixa imprimir com o rolo dentro. Veja o [comparativo de secadores](/comparativos/melhor-secador-de-filamento/).
+2. **Mesa aquecida da impressora** com uma caixa por cima: improviso usado por muitos, com temperatura controlada pela própria impressora.
+3. **Caixa vedada com sílica:** não seca rápido, mas evita a umidade voltar. Veja [como guardar filamento](/filamentos/como-guardar-filamento/).
+
+<Produto id="i22" selo="Secador" descricao="Secador de filamento Sunlu S2, com nota máxima no anúncio." />
+
+Passo a passo completo em [como secar filamento](/filamentos/como-secar-filamento/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Recomendações de secagem de Bambu Lab, Prusa e Elegoo (consolidadas na nossa tabela de materiais).
+- Guia de Airfryers: faixas de temperatura de uso.
+- Fabricantes de filamento: temperatura máxima dos carretéis.

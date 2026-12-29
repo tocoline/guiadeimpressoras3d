@@ -165,3 +165,14 @@ Próximas ideias: manutenção da P1S, peças do AMS Lite, cortador de filamento
 - creality-k2-plus-vale-a-pena, melhor-secador-de-filamento, melhor-filamento-tpu, melhor-resina-3d, acessorios-impressora-3d, ironing-impressao-3d, ghosting-impressao-3d, costura-z-impressao-3d, pontes-e-overhangs-impressao-3d, impressora-3d-usada-vale-a-pena
 - Produtos: i70–i72 secadores (YaMeite D100, YaMeite SH01, eSun eBox Lite), i73–i75 TPU (Polimus, Masterprint, Sunlu), i76 resina Anycubic, i77 paquímetro MTX, i78 rebarbador, i79 kit 47 ferramentas.
 - Ideias: melhor filamento ABS/ASA, Anycubic Photon Mono, Bambu Lab H2D, impressora 3D com câmera, Klipper.
+
+## Artigos-ponte entre os guias (publicado)
+
+Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 3 links contextuais no corpo, âncoras descritivas e variadas, nada em rodapé ou bloco de "sites parceiros".
+
+- peca-impressa-3d-pode-ir-no-micro-ondas → micro-ondas (pote), airfryer (o que não pode)
+- secar-filamento-na-airfryer → airfryer (tabela de temperatura, cheiro de plástico)
+- impressora-3d-no-calor → ventiladores (janela para fora, quarto sem janela)
+- pecas-impressas-3d-para-piscina → piscinas (ralo antiaprisionamento, skimmer)
+- imprimir-peca-de-ventilador → ventiladores (barulho)
+- Links de volta: micro-ondas (como saber se o pote pode), airfryer (o que não pode), ventiladores (barulho, quarto sem janela), piscinas (ralo antiaprisionamento).
