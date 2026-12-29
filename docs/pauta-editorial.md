@@ -225,3 +225,7 @@ impressora-3d-pode-pegar-fogo, estabilizador-ou-nobreak-impressora-3d, impressor
 Produtos novos: i85 detector de fumaça Segurimax, i86 nobreak Intelbras Attiv Seno 1000 VA.
 Temas de demanda (autocomplete): "impressora 3d pode pegar fogo / ficar ligada direto / trabalhar 24 horas", "precisa de estabilizador / nobreak senoidal", "precisa de notebook / internet", "dura quanto tempo", "bico duplo / 2 bicos / 4 bicos", "stlflix", "modelo 3d ia", "como calibrar impressora 3d resina", "filamento quanto tempo dura", "impressão 3d para aquário".
 Ideias para próximos lotes: NCM e nota fiscal de peças (pesquisar com fonte oficial), presentes por data (dia dos professores, Natal), vaso autoirrigável, Bambu Handy no PC.
+
+## Caneta 3D — publicado
+
+melhor-caneta-3d (comparativos), como-usar-caneta-3d (primeiros-passos). Produtos: i87 Parosprotect, i88 Epsilon EPS-2721, i89 Boas, i90 refil PLA 10 cores. Canetas PCL de baixa temperatura no ML ainda sem avaliações (não indicadas como produto).

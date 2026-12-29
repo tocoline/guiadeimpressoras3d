@@ -1,0 +1,139 @@
+---
+title: "Como usar a caneta 3D: carregar, desenhar, moldes e soldar peças"
+seoTitle: "Como usar caneta 3D: carregar, moldes e soldar peças"
+description: "Passo a passo da caneta 3D: ligar, carregar e tirar o filamento, temperatura do PLA, moldes para imprimir, montar objetos e soldar peças impressas."
+categoria: primeiros-passos
+subcategoria: "Caneta 3D"
+palavraChave: "caneta 3d como usar"
+palavrasSecundarias: ["como funciona caneta 3d", "caneta 3d como carregar", "caneta 3d como tirar o filamento", "moldes caneta 3d", "caneta 3d entupida", "soldar peça com caneta 3d"]
+tags: ["caneta 3d", "tutorial", "moldes", "pla", "reparo"]
+imagem: "/img/capas/como-usar-caneta-3d.webp"
+imagemAlt: "Ilustração de caneta 3D sobre um molde de papel desenhando uma estrela"
+tipo: tutorial
+popular: 76
+respostaCurta: "Para usar a caneta 3D: ligue na fonte ou no USB, escolha a temperatura do filamento (PLA costuma ir de 190 a 230 °C), espere a luz indicar que aqueceu, coloque o filamento de 1,75 mm com a ponta reta no furo de trás e aperte o botão de avanço até o plástico sair pelo bico. Desenhe devagar sobre um molde de papel coberto por plástico transparente ou numa folha de silicone, monte as partes e una com a própria caneta. Para trocar a cor, aperte o botão de retorno com a caneta quente até o filamento sair por trás."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Ligue, <strong>espere aquecer</strong>, coloque o filamento."
+  - "PLA: <strong>190 a 230 °C</strong> na maioria das canetas."
+  - "Desenhe <strong>devagar</strong>, sobre molde protegido."
+  - "Trocar cor: <strong>retorno com a caneta quente</strong>."
+  - "Também <strong>solda</strong> peças impressas em 3D."
+faq:
+  - q: "Como funciona a caneta 3D?"
+    a: "Ela tem um motor que empurra o filamento até um bico aquecido. O plástico derrete, sai pela ponta e endurece em segundos ao ar, permitindo desenhar no papel ou criar estruturas no ar."
+  - q: "Como carregar a caneta 3D?"
+    a: "Ligue, escolha a temperatura do material, espere aquecer (a luz muda de cor ou o visor indica), corte a ponta do filamento reta, coloque no furo de trás e segure o botão de avanço até sair plástico pelo bico."
+  - q: "Como tirar o filamento da caneta 3D?"
+    a: "Com a caneta ligada e quente, aperte o botão de retorno (ou de troca) até o filamento sair por trás. Nunca puxe o filamento com a caneta fria: pode quebrar dentro e entupir."
+  - q: "Caneta 3D entupiu. O que fazer?"
+    a: "Aqueça na temperatura do material, tente o retorno e, depois, o avanço com um filamento novo de ponta reta. Se continuar, siga o manual: algumas marcas permitem tirar o bico com a caneta quente usando a ferramenta que vem na caixa."
+  - q: "Onde acho moldes para caneta 3D?"
+    a: "Busque 'moldes caneta 3D PDF' ou 'stencil 3D pen': há moldes gratuitos de cubos, óculos, flores e animais. Imprima, cubra com plástico transparente e desenhe por cima."
+  - q: "Dá para consertar peça de plástico com a caneta 3D?"
+    a: "Dá. Com filamento do mesmo material da peça, a caneta deposita plástico na emenda como uma solda. Funciona bem em peças impressas em 3D de PLA, PETG ou ABS."
+relacionados:
+  - melhor-caneta-3d
+  - como-colar-pecas-impressas-3d
+  - temperatura-do-filamento
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { filamento, fmtFaixa } from '../../data/filamentos';
+export const pla = filamento('pla');
+export const abs = filamento('abs');
+
+A caneta 3D parece simples, mas os primeiros desenhos costumam sair tortos, com fios e bolhas. Com alguns truques de temperatura, velocidade e moldes, o resultado melhora muito. Veja o passo a passo e um uso que pouca gente conhece: soldar peças impressas em 3D.
+
+## Passo a passo: ligar e carregar
+
+1. **Ligue** na fonte ou no USB indicado no manual (carregador com a corrente certa).
+2. **Escolha a temperatura** do filamento, se a caneta tiver ajuste.
+3. **Espere aquecer**: a luz muda de cor ou o visor mostra que está pronta (alguns segundos a um minuto).
+4. **Corte a ponta** do filamento reta, sem amassado.
+5. **Coloque no furo de trás** e segure o **botão de avanço** até o plástico sair pelo bico.
+6. **Teste num papel** antes de começar o desenho.
+
+## Temperatura por material
+
+| Filamento | Faixa de bico (impressora) | Na caneta |
+|---|---|---|
+| PLA | {fmtFaixa(pla.bico)} | Comece no meio da faixa; muitas canetas vão até 230 °C |
+| ABS | {fmtFaixa(abs.bico)} | Só em canetas que chegam a essa temperatura; use em local ventilado |
+| PCL | Baixa temperatura | Só em canetas próprias para PCL |
+
+As faixas de PLA e ABS são as mesmas que usamos para impressoras em [temperatura do filamento](/filamentos/temperatura-do-filamento/). A faixa impressa no refil e o manual da caneta têm prioridade.
+
+**Plástico escorrendo e fazendo fios?** Baixe um pouco a temperatura. **Saindo grosso e travando?** Suba um pouco ou desenhe mais devagar.
+
+## Como desenhar melhor
+
+- **Use molde:** imprima um molde, cubra com plástico transparente (pasta, folha de silicone) e desenhe por cima. O plástico solta fácil depois.
+- **Contorno primeiro, preenchimento depois:** faça a borda e preencha com zigue-zague.
+- **Devagar e constante:** a velocidade da mão deve acompanhar a saída do plástico.
+- **Encoste o bico, deposite e só depois puxe:** assim o fio gruda no começo da linha.
+- **Para subir no ar:** deposite um ponto, puxe devagar para cima e espere 2 a 3 segundos para endurecer antes de mudar de direção.
+
+## Montando objetos em 3D
+
+O jeito mais fácil é fazer as **faces planas** separadas no molde e depois **unir com a própria caneta**:
+
+1. Desenhe as faces (por exemplo, 6 quadrados para um cubo).
+2. Tire do molde e monte, segurando duas faces em ângulo.
+3. Passe a caneta na junta, como uma solda.
+
+Assim se fazem óculos, cubos, casinhas, borboletas e torres.
+
+## Moldes grátis
+
+Busque **"moldes caneta 3D PDF"** ou **"3D pen stencil"**: há moldes gratuitos de óculos, flores, animais, letras e formas geométricas. Para criar os seus, desenhe com régua em papel quadriculado.
+
+## Trocar de cor e tirar o filamento
+
+1. Com a caneta **ligada e quente**, aperte o **botão de retorno** (ou troca).
+2. Espere o filamento sair por trás.
+3. Corte a ponta derretida e guarde.
+4. Coloque a nova cor e avance até sair só a cor nova.
+
+**Nunca puxe o filamento com a caneta fria**: ele quebra dentro e entope.
+
+## Usar a caneta para soldar peças impressas
+
+Para quem tem impressora 3D, a caneta é uma ótima ferramenta de reparo:
+
+- **Unir partes** de uma peça grande impressa em pedaços.
+- **Fechar trincas** e reforçar emendas.
+- **Preencher falhas** pequenas antes de lixar e pintar.
+
+Use **filamento do mesmo material** da peça (PLA com PLA, PETG com PETG). Depois, lixe e pinte. Veja [como colar peças impressas em 3D](/primeiros-passos/como-colar-pecas-impressas-3d/), [como lixar](/primeiros-passos/como-lixar-peca-impressa-3d/) e [como pintar](/primeiros-passos/como-pintar-peca-impressa-3d/).
+
+<Produto id="i87" selo="Para reparos" descricao="Caneta 3D Parosprotect: PLA e ABS, temperatura até 230 °C e duas velocidades, segundo o anúncio. Serve para desenhar e soldar peças." />
+
+## Problemas comuns
+
+| Problema | Causa provável | Solução |
+|---|---|---|
+| Não sai plástico | Não aqueceu ou ponta amassada | Espere a luz de pronta; corte a ponta reta |
+| Entupiu | Filamento puxado frio ou material errado | Aquecer, retorno, avanço; seguir o manual |
+| Fios e bolhas | Temperatura alta ou filamento úmido | Baixe a temperatura; filamento seco |
+| Desenho solta do papel | Molde sem proteção ou mão rápida | Plástico transparente por cima; mais devagar |
+| Motor faz barulho e não empurra | Filamento de diâmetro errado | Use 1,75 mm (ou o diâmetro do manual) |
+
+<Produto id="i90" selo="Refil" descricao="Kit de refil de PLA com 10 cores para caneta 3D, com nota alta. Confira o diâmetro compatível com a sua caneta." />
+
+<Callout tipo="perigo">
+  <p>O bico da caneta quente passa de 160 °C: não toque na ponta, não aponte para ninguém e apoie sempre no suporte. Crianças só com canetas indicadas para a idade e com um adulto por perto. Trabalhe em mesa não inflamável e ventilada, principalmente com ABS. Desligue da tomada ao terminar e guarde os restos de filamento longe de crianças pequenas.</p>
+</Callout>
+
+## Resumo
+
+**Ligue, espere aquecer, ponta reta, avanço.** Desenhe devagar sobre molde protegido, monte as faces e una com a própria caneta. Troque a cor sempre com a caneta quente. Com filamento do mesmo material, ela também solda peças impressas. Qual comprar em [melhor caneta 3D](/comparativos/melhor-caneta-3d/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- 3Doodler: guias de início e solução de problemas (aquecimento, avanço, troca e bico entupido).
+- Mercado Livre: especificações dos anúncios das canetas (temperatura, filamento e velocidades).
+- Faixas de temperatura de PLA e ABS: base de dados do site, a partir das fichas dos fabricantes de filamento.
