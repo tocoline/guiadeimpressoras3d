@@ -188,3 +188,8 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 
 - bambu-lab-a1-mini-vale-a-pena, bambu-lab-p2s-vale-a-pena, creality-k1c-vale-a-pena, quanto-custa-uma-impressora-3d, como-usar-bambu-studio, imprimir-pelo-celular-impressora-3d, makerworld-como-funciona, erros-de-iniciante-impressao-3d, impressora-3d-de-metal, melhor-impressora-3d-para-vender-pecas
 - Preços reconferidos em 29/12: i0–i5, i7–i9, i11, i38, i40, i41. As faixas de preço do artigo "quanto custa" dependem desses valores: revisar quando mudarem muito.
+
+## Lote 15 — intenção de compra (publicado)
+
+- melhor-impressora-3d-barata, bambu-lab-a1-combo-vale-a-pena, bambu-lab-p1s-vale-a-pena, ender-3-v3-se-vale-a-pena, creality-hi-combo-vale-a-pena, flashforge-ad5x-vale-a-pena, anycubic-kobra-x-vale-a-pena, elegoo-mars-5-ultra-vale-a-pena, melhor-impressora-3d-para-cosplay, onde-comprar-impressora-3d
+- Próximas ideias de compra: Saturn 4 Ultra vale a pena, Kobra S1 Combo x P1S, Centauri Carbon 2 x P1S, A2L vale a pena, Halot Mage vale a pena, melhor impressora 3D silenciosa.
