@@ -229,3 +229,7 @@ Ideias para próximos lotes: NCM e nota fiscal de peças (pesquisar com fonte of
 ## Caneta 3D — publicado
 
 melhor-caneta-3d (comparativos), como-usar-caneta-3d (primeiros-passos). Produtos: i87 Parosprotect, i88 Epsilon EPS-2721, i89 Boas, i90 refil PLA 10 cores. Canetas PCL de baixa temperatura no ML ainda sem avaliações (não indicadas como produto).
+
+## Assistência técnica — publicado
+
+assistencia-tecnica-impressora-3d (manutencao): artigo nacional único (decisão: não criar páginas por capital, risco de doorway pages). Páginas de cidade só se houver dado verificável (ex.: revenda autorizada com assistência).
