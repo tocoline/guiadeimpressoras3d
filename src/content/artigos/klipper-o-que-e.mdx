@@ -1,0 +1,122 @@
+---
+title: "Klipper: o que é, por que deixa a impressora 3D mais rápida e quem precisa"
+seoTitle: "Klipper na impressora 3D: o que é, vantagens e quem precisa"
+description: "Klipper é o firmware de impressoras rápidas como Creality K1C, K2, Hi e Ender-3 V3 KE. O que muda, input shaping, Mainsail e Fluidd, e se vale instalar na Ender-3."
+categoria: primeiros-passos
+subcategoria: "Básico"
+palavraChave: "klipper impressora 3d"
+palavrasSecundarias: ["o que é klipper", "klipper ender 3", "klipper ender 3 v3 se", "klipper ou marlin", "mainsail fluidd", "input shaping klipper"]
+tags: ["klipper", "firmware", "input shaping", "creality", "velocidade"]
+imagem: "/img/capas/klipper-o-que-e.webp"
+imagemAlt: "Ilustração de impressora 3D ligada a uma pequena placa de computador com engrenagem"
+tipo: guia
+popular: 70
+respostaCurta: "Klipper é um firmware de impressora 3D gratuito e de código aberto que divide o trabalho: um computador (uma Raspberry Pi ou a placa interna da impressora) calcula os movimentos, e a placa da impressora só os executa. Isso permite velocidades mais altas com qualidade, graças ao input shaping (que cancela vibrações) e ao pressure advance. As Creality K1C, K2, Hi e Ender-3 V3 KE já saem de fábrica com firmware baseado em Klipper. Instalar Klipper numa impressora antiga, como a Ender-3, vale para quem gosta de mexer, mas exige um computador extra e configuração por arquivo de texto."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Firmware aberto</strong> que usa um computador para calcular movimentos."
+  - "Ganho: <strong>velocidade com qualidade</strong> (input shaping)."
+  - "Já vem em <strong>K1C, K2, Hi e Ender-3 V3 KE</strong>."
+  - "Controle pelo navegador: <strong>Mainsail ou Fluidd</strong>."
+  - "Instalar à parte: para quem <strong>gosta de mexer</strong>."
+faq:
+  - q: "O que é Klipper na impressora 3D?"
+    a: "É o software que controla os motores e aquecedores da impressora (firmware). Diferente do Marlin, ele roda a parte pesada num computador separado, como uma Raspberry Pi, e manda comandos prontos para a placa da impressora."
+  - q: "Klipper deixa a impressora mais rápida?"
+    a: "Deixa a impressora imprimir mais rápido sem perder qualidade, principalmente por causa do input shaping e do pressure advance. Mas o limite continua sendo o hotend, a estrutura e a refrigeração da peça."
+  - q: "Klipper ou Marlin?"
+    a: "Marlin roda direto na placa da impressora e é mais simples. Klipper exige um computador extra, mas permite mudar configurações editando um arquivo de texto, controlar pelo navegador e usar recursos avançados de movimento."
+  - q: "Posso instalar Klipper na Ender-3 V3 SE?"
+    a: "Pode, com uma Raspberry Pi ou computador parecido e a troca do firmware. É um projeto para quem gosta de mexer; se você quer velocidade sem trabalho, a Ender-3 V3 KE já vem com Klipper."
+  - q: "A Bambu Lab usa Klipper?"
+    a: "Não. A Bambu Lab usa firmware próprio, fechado, com recursos parecidos (como compensação de vibração e calibração automática)."
+  - q: "O que são Mainsail e Fluidd?"
+    a: "São páginas que você abre no navegador para controlar a impressora com Klipper: enviar arquivos, ver temperaturas, câmera e editar a configuração. As duas usam o Moonraker para conversar com o Klipper."
+relacionados:
+  - velocidade-de-impressao-3d
+  - ender-3-v3-se-ou-ke
+  - creality-k1c-vale-a-pena
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Se você pesquisou impressoras rápidas, já viu a palavra **Klipper**. Ela aparece em fichas técnicas da Creality, em vídeos de "Ender-3 a 300 mm/s" e em fóruns de quem monta Voron. Entenda o que é, o que muda na prática e se você precisa se preocupar com isso.
+
+## O que é firmware (e onde o Klipper entra)
+
+Toda impressora 3D tem um **firmware**: o programa que lê o G-code e transforma em movimento de motores, aquecimento de bico e mesa e leitura de sensores. Por muitos anos, o padrão das impressoras abertas foi o **Marlin**, que roda inteiro na plaquinha da impressora.
+
+O **Klipper** mudou essa divisão:
+
+| | Marlin | Klipper |
+|---|---|---|
+| Onde roda | Só na placa da impressora | Computador (host) + placa da impressora |
+| Cálculo dos movimentos | Placa da impressora (processador simples) | Computador (muito mais potente) |
+| Como mudar configurações | Recompilar e regravar o firmware | Editar o arquivo `printer.cfg` e reiniciar |
+| Controle | Tela da impressora, cartão SD | Navegador (Mainsail ou Fluidd), app, tela |
+| Recursos de movimento | Bons, mais limitados | Input shaping e pressure advance avançados |
+
+## Por que ele deixa imprimir mais rápido
+
+Imprimir rápido não é só mover rápido. O problema é a **vibração**: em cada mudança de direção, a estrutura balança e deixa ondas na peça ([ghosting](/problemas/ghosting-impressao-3d/)).
+
+- **Input shaping:** o Klipper mede (com um acelerômetro) em que frequência a impressora vibra e ajusta os movimentos para cancelar essa vibração. Ele trouxe esse recurso ao firmware aberto no fim de 2020.
+- **Pressure advance:** compensa a pressão do plástico no bico, deixando cantos limpos mesmo acelerando e freando muito.
+- **Planejamento à frente:** como o computador é potente, calcula muitos movimentos adiante e mantém a velocidade constante.
+
+O limite final continua sendo **quanto plástico o hotend derrete** e **quanto a ventoinha resfria**. Veja [velocidade de impressão](/primeiros-passos/velocidade-de-impressao-3d/).
+
+## Impressoras que já vêm com Klipper
+
+| Impressora | Firmware de fábrica |
+|---|---|
+| Creality K1C, K1 Max | Baseado em Klipper |
+| Creality K2, K2 Pro, K2 Plus | Baseado em Klipper, com Fluidd na impressora |
+| Creality Hi | Baseado em Klipper |
+| Creality Ender-3 V3 KE | Baseado em Klipper |
+| Creality K3 | Baseado em Klipper, com acesso root liberado |
+| Bambu Lab (A1, P1S, P2S, X2D) | Firmware próprio, não é Klipper |
+
+A Creality publica o código do firmware dessas máquinas no GitHub, mas costuma fazer isso meses depois do lançamento. Nas K1C e K1 Max de 2025, a marca informa que **não há acesso root**, o que limita modificações.
+
+<Produto id="i41" selo="Klipper de fábrica" descricao="Creality Ender-3 V3 KE: firmware baseado em Klipper, Wi-Fi e velocidades altas, sem precisar montar nada." />
+
+## Mainsail, Fluidd e Moonraker
+
+- **Moonraker:** o "tradutor" que deixa outros programas conversarem com o Klipper.
+- **Mainsail** e **Fluidd:** páginas que você abre no navegador, digitando o IP da impressora, para mandar arquivos, acompanhar a câmera, ver temperaturas e editar a configuração.
+- **KlipperScreen:** interface para uma telinha touch ligada ao computador.
+
+O Orca Slicer e o Creality Print enviam arquivos direto para impressoras com Klipper. Veja [Orca Slicer: como usar](/primeiros-passos/orca-slicer-como-usar/).
+
+## Vale instalar Klipper numa Ender-3 antiga?
+
+**Vale se** você gosta de mexer, tem uma Raspberry Pi ou computador parecido sobrando e quer aprender. A instalação mais comum usa o script KIAUH para instalar Klipper, Moonraker e Mainsail ou Fluidd; depois, você grava o firmware do Klipper na placa da impressora e escreve o `printer.cfg`.
+
+**Não vale se** você quer só imprimir. Somando computador, cartão, fonte, acelerômetro e horas de configuração, o custo se aproxima da diferença para uma impressora que já vem pronta. Nesse caso:
+
+- Ender-3 V3 SE → [Ender-3 V3 SE ou KE](/marcas-e-modelos/ender-3-v3-se-ou-ke/)
+- Quer o mais fácil de todos → [Bambu Lab A1](/marcas-e-modelos/bambu-lab-a1-vale-a-pena/)
+
+<Callout tipo="atencao" titulo="Root e garantia">
+  <p>Liberar acesso root ou trocar o firmware de fábrica pode tirar a garantia e impedir atualizações oficiais. Leia as condições do fabricante antes e faça backup da configuração original.</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>Um <code>printer.cfg</code> errado pode desligar proteções de temperatura ou mover os motores além do limite. Nunca desative a proteção térmica (verify_heater) nem aumente a temperatura máxima acima do que o hotend e a mesa suportam, e acompanhe a primeira impressão depois de qualquer mudança: bico acima de 200 °C e mesa quente podem causar queimadura e incêndio.</p>
+</Callout>
+
+## Resumo
+
+Klipper é um firmware aberto que usa um computador para calcular movimentos e permite imprimir rápido com qualidade, graças ao **input shaping** e ao **pressure advance**. Se a sua impressora é uma Creality K1C, K2, Hi ou Ender-3 V3 KE, você já usa Klipper. Instalar à parte é ótimo para aprender, mas não é o caminho mais barato para quem só quer imprimir.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Documentação oficial do Klipper: arquitetura, input shaping e pressure advance.
+- Wikipedia: Klipper (introdução do input shaping no fim de 2020).
+- SimplyPrint: abertura da Creality (código no GitHub, Fluidd na K2, sem root nas K1C e K1 Max de 2025).
+- Repositórios da Creality no GitHub: firmware Klipper da série K1 e da Ender-3 V3 KE.
+- Notebookcheck e GSMGoTech: K3 com firmware baseado em Klipper e acesso root.

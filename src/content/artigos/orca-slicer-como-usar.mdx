@@ -1,0 +1,133 @@
+---
+title: "Orca Slicer: o que é, como baixar em português e como usar"
+seoTitle: "Orca Slicer: como baixar em português e como usar (guia)"
+description: "Orca Slicer é gratuito e funciona com Bambu Lab, Creality, Anycubic, Elegoo e outras. Como baixar, deixar em português, configurar a impressora, fatiar e calibrar."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "orca slicer"
+palavrasSecundarias: ["orca slicer como usar", "orca slicer português", "orca slicer é gratuito", "baixar orca slicer", "orca slicer ou bambu studio", "orca slicer calibração"]
+tags: ["fatiador", "orca slicer", "software", "calibração", "tutorial"]
+imagem: "/img/capas/orca-slicer-como-usar.webp"
+imagemAlt: "Ilustração de tela de computador com fatiador e uma baleia estilizada ao lado de impressora 3D"
+tipo: tutorial
+popular: 79
+respostaCurta: "O Orca Slicer é um fatiador gratuito e de código aberto, derivado do Bambu Studio (que por sua vez veio do PrusaSlicer), com perfis prontos para Bambu Lab, Creality, Anycubic, Elegoo, Prusa, Voron e muitas outras. Baixe no site oficial orcaslicer.com ou no GitHub do projeto, escolha o idioma português no primeiro uso, adicione sua impressora e seus filamentos, importe o STL, fatie e envie pela rede ou exporte o G-code. Seu diferencial são as calibrações embutidas (temperatura, fluxo, pressure advance, retração)."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Gratuito</strong> e de código aberto."
+  - "Perfis para <strong>quase todas as marcas</strong>."
+  - "Tem <strong>português</strong> no primeiro uso ou em Preferências."
+  - "Destaque: <strong>calibrações</strong> no menu Calibração."
+  - "Baixe só do <strong>site oficial</strong> ou do GitHub."
+faq:
+  - q: "O Orca Slicer é gratuito?"
+    a: "Sim. É um projeto de código aberto, gratuito, sem versão paga. O site oficial é orcaslicer.com e o código fica no GitHub do projeto."
+  - q: "O Orca Slicer tem português?"
+    a: "Tem. No primeiro uso, o assistente pergunta o idioma; depois, dá para trocar em Preferências. Alguns termos técnicos novos podem aparecer em inglês até a tradução ser atualizada."
+  - q: "Orca Slicer ou Bambu Studio?"
+    a: "Para uma Bambu Lab, o Bambu Studio é o caminho oficial e o mais simples. O Orca Slicer também envia para Bambu Lab e é preferido por quem tem impressoras de várias marcas ou quer as calibrações extras. Os dois têm interface parecida."
+  - q: "O Orca Slicer funciona na Creality?"
+    a: "Funciona, com perfis da Ender-3 V3, K1C, Hi, K2 e outras. O Creality Print também é baseado no Orca Slicer, por isso a interface é parecida."
+  - q: "Orca Slicer tem versão para celular?"
+    a: "Não há app oficial para fatiar no celular. Para mandar imprimir pelo celular, use o app da marca da impressora."
+  - q: "Existe site falso do Orca Slicer?"
+    a: "Já houve sites não oficiais com nomes parecidos. Baixe apenas em orcaslicer.com ou na página de releases do projeto no GitHub."
+relacionados:
+  - melhor-fatiador-impressao-3d
+  - como-usar-bambu-studio
+  - creality-print-como-usar
+---
+import Callout from '../../components/Callout.astro';
+
+O **Orca Slicer** virou o fatiador "universal" da impressão 3D: ele junta a interface do Bambu Studio com perfis para dezenas de marcas e um menu de **calibrações** que poupa muito filamento. Se você tem uma impressora que não é Bambu Lab, ou tem mais de uma marca em casa, provavelmente vai acabar nele.
+
+<Callout tipo="dica" titulo="Fatiador em uma frase">
+  <p>O fatiador transforma o modelo 3D (STL ou 3MF) em instruções camada por camada (G-code) que a impressora entende. Visão geral em <a href="/primeiros-passos/melhor-fatiador-impressao-3d/">melhor fatiador</a>.</p>
+</Callout>
+
+## O que é o Orca Slicer
+
+- **Gratuito e de código aberto**, mantido por uma comunidade grande de colaboradores.
+- **Origem:** começou como uma variação do Bambu Studio, que por sua vez veio do PrusaSlicer.
+- **Compatível com** Bambu Lab, Creality, Anycubic, Elegoo, Flashforge, Prusa, Snapmaker, Qidi, Voron e outras.
+- **Base de outros fatiadores:** o Creality Print, desde a versão 5, é construído sobre o Orca Slicer.
+- **Versões 2.5:** lançadas no fim de 2026, trouxeram plugins em Python, fatiamento e exportação mais rápidos e perfis de impressoras novas, como as Bambu Lab A2L e H2C.
+
+## Como baixar e instalar
+
+1. Entre em **orcaslicer.com** ou na página **Releases** do projeto no GitHub.
+2. Baixe o instalador do seu sistema: Windows (x64 ou ARM), macOS (Apple Silicon e Intel) ou Linux (AppImage ou Flatpak).
+3. Instale e abra. No primeiro uso, o assistente pergunta **idioma**, **região**, **impressoras** e **filamentos**.
+
+<Callout tipo="atencao" titulo="Cuidado com sites falsos">
+  <p>Há páginas não oficiais com nomes parecidos oferecendo download. Use só o site oficial ou o GitHub do projeto, como em qualquer programa que você instala no computador.</p>
+</Callout>
+
+## Como deixar em português
+
+No assistente do primeiro uso, escolha **Português (Brasil)**. Se pulou, vá em **Preferências** (no Windows, menu do topo; no Mac, menu OrcaSlicer) → **Idioma** e reinicie o programa.
+
+## Configurar a impressora e os filamentos
+
+1. **Impressora:** marque o fabricante e o modelo exatos, com o diâmetro do bico (normalmente 0,4 mm).
+2. **Filamentos:** marque os genéricos (PLA, PETG, TPU) e os da marca da impressora. Para outra marca de filamento, comece do genérico do mesmo material.
+3. **Conexão:** em impressoras com rede, use o ícone de Wi-Fi ao lado da impressora para ligar ao aparelho (Bambu Lab pela conta ou modo LAN; Klipper pelo IP).
+
+## Primeira impressão em 6 passos
+
+| Passo | Onde | O que fazer |
+|---|---|---|
+| 1. Importar | Botão de adicionar ou arrastar o arquivo | STL, 3MF, OBJ ou STEP |
+| 2. Posicionar | Ferramentas do lado esquerdo | "Colocar face na mesa" para a peça ficar apoiada na melhor face |
+| 3. Escolher filamento | Painel da esquerda | O perfil certo define temperatura e velocidade |
+| 4. Processo | Painel "Processo" | Altura de camada, paredes, preenchimento, suportes |
+| 5. Fatiar | Botão "Fatiar prato" | Veja o tempo, o filamento e a prévia camada por camada |
+| 6. Imprimir | "Imprimir prato" ou "Exportar G-code" | Pela rede ou pelo cartão de memória |
+
+Comece com **0,20 mm** de camada, **2 a 3 paredes** e **15% de preenchimento**. Mais em [altura de camada](/primeiros-passos/altura-de-camada-impressao-3d/) e [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+
+## As calibrações: o grande diferencial
+
+No menu **Calibração**, o Orca Slicer gera peças de teste prontas. A ordem sugerida:
+
+1. **Temperatura** (torre de temperatura): acha a melhor temperatura do rolo dentro da faixa do fabricante.
+2. **Taxa de fluxo** (flow rate): acerta a quantidade de plástico; corrige superfícies ásperas ou com falhas.
+3. **Pressure advance** (avanço de pressão): deixa cantos nítidos em velocidade alta.
+4. **Retração**: reduz fios entre partes.
+5. **Velocidade volumétrica máxima**: mostra até onde o hotend aguenta derreter aquele filamento.
+
+Depois de cada teste, salve o resultado **no perfil do filamento**. Passo a passo das calibrações em [como calibrar o filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+
+## Recursos que vale conhecer
+
+- **Pintura de suportes e de costura:** você escolhe onde quer suporte e onde fica a costura Z. Veja [costura Z](/problemas/costura-z-impressao-3d/).
+- **Ironing:** alisa o topo da peça. Veja [ironing](/primeiros-passos/ironing-impressao-3d/).
+- **Modificadores:** mudam preenchimento ou paredes só numa parte da peça (por exemplo, em volta de um furo de parafuso).
+- **Pintura de cores:** para impressoras multicolor, como AMS, CFS e ACE.
+- **Pausa em camada:** para trocar a cor à mão ou embutir ímãs. Veja [pausar a impressão](/primeiros-passos/pausar-impressao-3d-trocar-cor/).
+
+## Orca Slicer, Bambu Studio ou Creality Print?
+
+| Fatiador | Melhor para | Observação |
+|---|---|---|
+| Bambu Studio | Quem só tem Bambu Lab | Oficial, perfis e recursos novos chegam primeiro |
+| Creality Print | Quem só tem Creality | Baseado no Orca; integra com Creality Cloud e CFS |
+| Orca Slicer | Várias marcas, calibração, ajuste fino | Comunidade grande, atualizações frequentes |
+
+Guias dos outros dois: [como usar o Bambu Studio](/primeiros-passos/como-usar-bambu-studio/) e [como usar o Creality Print](/primeiros-passos/creality-print-como-usar/).
+
+<Callout tipo="perigo">
+  <p>Perfis "turbinados" da internet podem pedir temperaturas acima do que seu bico e sua mesa aguentam. Nunca passe do máximo do fabricante da impressora, respeite a faixa impressa no rolo e acompanhe as primeiras camadas: bico e mesa passam de 200 °C e 60 °C. ABS e ASA pedem ambiente ventilado.</p>
+</Callout>
+
+## Resumo
+
+Baixe o Orca Slicer só do site oficial ou do GitHub, escolha português, adicione sua impressora e seus filamentos e fatie com os perfis padrão. Quando a primeira peça sair, use o menu **Calibração** para tirar o melhor de cada rolo.
+
+## Fontes
+
+- OrcaSlicer: site oficial, wiki e notas de lançamento da versão 2.5.
+- Repositório do OrcaSlicer no GitHub: downloads e plataformas suportadas.
+- 3DNatives: Creality Print baseado no OrcaSlicer desde a versão 5.0.
+- All3DP: novidades do OrcaSlicer 2.5.

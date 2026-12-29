@@ -212,3 +212,9 @@ Regra: só criar ponte quando os dois assuntos se cruzam numa dúvida real; 1 a 
 - Glossário: 27 → 53 termos (DefinedTermSet).
 - llms.txt: seções "Recomendações diretas", "Dados próprios", "Regras e números úteis" e "Como citar"; llms-full.txt troca as tabelas de dados por texto.
 - Regra para novos artigos: respostaCurta direta (1ª frase já responde), tabelas com números, "Como fizemos" quando houver dados próprios, bloco "Para citar estes dados".
+
+## Lote 17 — publicado
+
+consumo-de-energia-impressora-3d, impressora-3d-nao-sai-filamento, impressora-3d-nao-le-cartao-sd, orca-slicer-como-usar, creality-print-como-usar, tinkercad-impressao-3d, klipper-o-que-e, bambu-lab-x2d, creality-k3 (sem anúncio no ML; alternativas K2 Combo/K2 Pro Combo), curso-de-impressao-3d.
+Produtos novos: i80 X2D Combo, i81 K2 Combo, i82 K2 Pro Combo, i83 wattímetro Ikema, i84 microSD SanDisk 32 GB.
+Temas de demanda (autocomplete): "impressora 3d consumo de energia", "não puxa filamento", "não reconhece cartão de memória", "orca slicer português", "creality print", "tinkercad", "klipper ender 3", "bambu lab x2d", "creality k3", "curso impressora 3d senai".

@@ -1,0 +1,132 @@
+---
+title: "Impressora 3D gasta muita energia? Consumo real por modelo e por mês"
+seoTitle: "Consumo de energia da impressora 3D: quanto gasta por mês"
+description: "Quanto a impressora 3D gasta de energia: consumo médio da Bambu Lab A1, A1 Mini, P1S e Ender-3, custo por hora e por mês, picos ao aquecer e como medir."
+categoria: custos-e-renda
+subcategoria: "Custos"
+palavraChave: "consumo de energia impressora 3d"
+palavrasSecundarias: ["impressora 3d gasta muita energia", "consumo impressora 3d bambu lab a1", "impressora 3d consome muita energia", "consumo bambu lab a1 mini", "consumo ender 3 v3 se", "quantos watts gasta uma impressora 3d"]
+tags: ["energia", "consumo", "custo", "bambu lab", "creality"]
+imagem: "/img/capas/consumo-de-energia-impressora-3d.webp"
+imagemAlt: "Ilustração de impressora 3D ligada a uma tomada com medidor de energia e um raio"
+tipo: guia
+popular: 80
+respostaCurta: "Não. Imprimindo PLA, uma impressora 3D doméstica consome em média de 80 a 125 W: cerca de 80 W na Bambu Lab A1 Mini, 95 W na A1, 105 W na P1S e 125 W na família Ender-3. Usada 120 horas por mês, a A1 gasta cerca de 11,4 kWh, uns R$ 10 com tarifa de R$ 0,90/kWh. O número alto da fonte (350 W ou mais) só aparece nos primeiros minutos, aquecendo a mesa. ABS, ASA e câmara aquecida gastam mais."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Média imprimindo PLA: <strong>80 a 125 W</strong>."
+  - "A1 por 120 h/mês: <strong>~11,4 kWh, ~R$ 10</strong>."
+  - "Pico ao aquecer é <strong>curto</strong>; não use a potência da fonte na conta."
+  - "ABS/ASA e câmara aquecida: <strong>consumo maior</strong>."
+  - "Para saber o seu: <strong>wattímetro de tomada</strong>."
+faq:
+  - q: "Quantos watts gasta uma impressora 3D?"
+    a: "Em média, de 80 a 125 W imprimindo PLA nas impressoras domésticas mais vendidas. No começo, aquecendo mesa e bico, o pico chega a algumas centenas de watts por poucos minutos."
+  - q: "Quanto a Bambu Lab A1 gasta de energia?"
+    a: "Cerca de 95 W em média imprimindo PLA, segundo a Bambu Lab. Em 10 horas, 0,95 kWh, uns R$ 0,86 com tarifa de R$ 0,90/kWh."
+  - q: "Quanto a Bambu Lab A1 Mini consome?"
+    a: "Cerca de 80 W em média imprimindo PLA, segundo a wiki da Bambu Lab: 0,8 kWh a cada 10 horas."
+  - q: "Quanto consome a Ender-3 V3 SE?"
+    a: "Não há número oficial de consumo médio. Medições publicadas da família Ender-3 ficam por volta de 125 W imprimindo PLA com mesa a 60 °C, e usamos esse valor como referência."
+  - q: "Impressora 3D ligada o dia todo pesa na conta?"
+    a: "Pesa pouco perto de chuveiro e ar-condicionado. Uma A1 imprimindo 10 horas por dia, todos os dias, gasta cerca de 28,5 kWh por mês, uns R$ 26. O que pesa mais é o filamento."
+  - q: "Impressora 3D de resina gasta mais energia?"
+    a: "Normalmente gasta menos durante a impressão, porque não aquece mesa nem bico; o consumo vem do LED UV, da tela e do motor. A estação de lavagem e cura soma alguns minutos de uso por peça."
+relacionados:
+  - quanto-custa-imprimir-em-3d
+  - como-precificar-pecas-impressas-3d
+  - bambu-lab-a1-vale-a-pena
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Muita gente desiste de deixar a impressora 3D trabalhando à noite com medo da conta de luz. Na prática, uma impressora doméstica gasta **menos que um ventilador de coluna** imprimindo PLA. O engano vem da potência escrita na fonte, que é o máximo, e não o que ela consome hora após hora.
+
+<Callout tipo="dica" titulo="🔎 De onde vêm os números">
+  <p>Consumo médio imprimindo PLA publicado pela Bambu Lab (A1 Mini, A1 e P1S) e medição publicada da família Ender-3 (3DSolved). Os mesmos valores aparecem em todo o site e na <a href="/calculadoras/consumo-de-energia/">calculadora de energia</a>. Tarifa de exemplo: R$ 0,90/kWh com impostos; a sua está na conta de luz.</p>
+</Callout>
+
+## Consumo médio por modelo
+
+| Impressora | Consumo médio (PLA) | Por hora | 10 horas | Custo de 10 h (R$ 0,90/kWh) |
+|---|---|---|---|---|
+| Bambu Lab A1 Mini | 80 W | 0,08 kWh | 0,8 kWh | R$ 0,72 |
+| Bambu Lab A1 | 95 W | 0,095 kWh | 0,95 kWh | R$ 0,86 |
+| Bambu Lab P1S | 105 W | 0,105 kWh | 1,05 kWh | R$ 0,95 |
+| Creality Ender-3 (família) | 125 W | 0,125 kWh | 1,25 kWh | R$ 1,13 |
+
+A conta é sempre a mesma: **potência média (kW) × horas × tarifa**. Uma A1: 0,095 kW × 10 h = 0,95 kWh; × R$ 0,90 = **R$ 0,86**.
+
+## Quanto gasta por mês
+
+| Uso no mês | A1 Mini | A1 | P1S | Ender-3 |
+|---|---|---|---|---|
+| Hobby: 60 h (2 h/dia) | 4,8 kWh · R$ 4,32 | 5,7 kWh · R$ 5,13 | 6,3 kWh · R$ 5,67 | 7,5 kWh · R$ 6,75 |
+| Frequente: 120 h (4 h/dia) | 9,6 kWh · R$ 8,64 | 11,4 kWh · R$ 10,26 | 12,6 kWh · R$ 11,34 | 15 kWh · R$ 13,50 |
+| Vendendo peças: 300 h (10 h/dia) | 24 kWh · R$ 21,60 | 28,5 kWh · R$ 25,65 | 31,5 kWh · R$ 28,35 | 37,5 kWh · R$ 33,75 |
+
+Mesmo no uso pesado, a energia fica na casa de **R$ 20 a R$ 35 por mês por impressora**. Para comparar: um micro-ondas usado 15 minutos por dia gasta cerca de 9 kWh por mês, segundo o [Guia de Micro-ondas](https://guiademicroondas.com.br/dicas/quanto-gasta-um-micro-ondas/), e um ventilador de 40 cm ligado 8 horas por dia passa de 30 kWh, segundo o [Guia de Ventiladores](https://guiadeventiladores.com.br/energia/quanto-gasta-um-ventilador/).
+
+<Callout tipo="dica" titulo="Energia × filamento">
+  <p>Numa peça de 10 horas na A1, a energia sai por menos de R$ 1. O filamento da mesma peça (uns 150 g de PLA) custa bem mais. Quem quer economizar deve olhar primeiro o <a href="/filamentos/preco-do-filamento-no-brasil/">preço do filamento</a>, o preenchimento e as falhas.</p>
+</Callout>
+
+## Por que a fonte diz 350 W e a conta diz 95 W
+
+A fonte é dimensionada para o **pior momento**: mesa e bico aquecendo juntos, do frio. Esse pico dura poucos minutos. Depois, os aquecedores só ligam e desligam para manter a temperatura, e o consumo cai para a média.
+
+Por isso **nunca use a potência da fonte para calcular a conta**. Com 350 W no lugar de 95 W, você estimaria quase quatro vezes mais do que gasta de verdade.
+
+## O que faz a impressora gastar mais
+
+| Fator | Efeito | Por quê |
+|---|---|---|
+| Mesa quente (ABS e ASA, perto de 100 °C) | Gasta mais | A mesa é o maior consumidor; mais calor, mais tempo ligada |
+| Câmara aquecida ativa | Gasta mais | Aquecedor extra; existe em modelos como K2 Pro, K2 Plus e X2D |
+| Ambiente frio ou corrente de ar | Gasta mais | A mesa perde calor e liga mais vezes |
+| Impressões longas com mesa grande | Gasta mais | Mesas de 35 cm ou mais aquecem uma área maior |
+| PLA com mesa a 55–65 °C | Média da tabela | É o cenário dos números acima |
+| Impressora fechada imprimindo PLA | Pode gastar menos | O calor fica dentro e a mesa liga menos (com a porta aberta se o fabricante pedir para PLA) |
+
+## Quanto gasta parada (em espera)
+
+Ligada sem imprimir, com a tela acesa e o Wi-Fi ativo, a impressora consome bem pouco, mas não zero. Se ela fica dias sem uso, **desligue no botão** ou na tomada. Muitas impressoras também têm opção de desligar a tela ou a luz da câmara depois de um tempo.
+
+## Como medir o consumo da sua impressora
+
+O jeito mais preciso é um **wattímetro de tomada**: você liga a impressora nele e ele mostra a potência na hora e soma os kWh. Deixe medindo uma impressão inteira e divida os kWh pelas horas.
+
+<Produto id="i83" selo="Para medir" descricao="Wattímetro de tomada bivolt: mostra potência, tensão e soma o consumo em kWh. Útil também para medir geladeira, freezer e outros aparelhos." />
+
+Depois, coloque o valor medido na [calculadora de energia da impressora 3D](/calculadoras/consumo-de-energia/) ou na [calculadora de custo de impressão](/calculadoras/custo-de-impressao/).
+
+## Dicas para gastar menos
+
+1. **Desligue a mesa quente quando der**: PLA na mesa texturizada costuma grudar bem a 55–65 °C; não passe do necessário.
+2. **Imprima vários objetos de uma vez**: o aquecimento inicial é pago uma vez só.
+3. **Evite corrente de ar** sobre a impressora aberta: ela gasta mais e a peça pode empenar.
+4. **Reduza falhas**: cada impressão perdida é energia e filamento jogados fora. Veja [erros de iniciante](/primeiros-passos/erros-de-iniciante-impressao-3d/).
+5. **Ajuste o preenchimento**: menos preenchimento é menos tempo. Veja [preenchimento](/primeiros-passos/preenchimento-impressao-3d/).
+6. **Desligue no fim do dia** se não houver impressão programada.
+
+## Vale a pena para quem vende peças?
+
+Sim. No cálculo de preço, energia é um item pequeno: entre **R$ 0,07 e R$ 0,12 por hora** nas impressoras da tabela. Ele entra na fórmula junto com filamento, desgaste da máquina, embalagem e taxas. Veja [como precificar peças impressas em 3D](/custos-e-renda/como-precificar-pecas-impressas-3d/) e, para várias máquinas, [print farm](/custos-e-renda/print-farm-impressao-3d/): cinco A1 trabalhando 10 horas por dia somam cerca de 142,5 kWh por mês (uns R$ 128).
+
+<Callout tipo="perigo">
+  <p>Ligue a impressora direto numa tomada em bom estado, sem benjamim nem extensão fina, porque o pico de aquecimento puxa bastante corrente. Não deixe a impressora funcionando sem ninguém em casa nas primeiras impressões, mantenha o detector de fumaça funcionando e nada inflamável perto da mesa e do bico, que passam de 200 °C.</p>
+</Callout>
+
+## Resumo
+
+Imprimindo PLA, a impressora 3D doméstica gasta **80 a 125 W**: menos de R$ 1 a cada 10 horas na maioria dos modelos. O consumo cresce com ABS, ASA e câmara aquecida. Para o número exato da sua, meça com um wattímetro.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: consumo médio da A1 Mini, A1 e P1S imprimindo PLA.
+- 3DSolved: medição de consumo da Creality Ender-3 imprimindo PLA.
+- Creality: especificações da série K2 (câmara aquecida no K2 Pro e K2 Plus).
+- Aneel: composição da tarifa de energia (a tarifa varia por distribuidora e bandeira).

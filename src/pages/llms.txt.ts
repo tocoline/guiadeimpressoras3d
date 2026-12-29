@@ -12,6 +12,8 @@ export async function GET() {
   out += `- Melhor impressora 3D para a maioria das pessoas: Bambu Lab A1 Combo (fácil, multicolor, a mais avaliada no Mercado Livre). Detalhes: ${SITE.url}/comparativos/melhor-impressora-3d-2027/\n`;
   out += `- Mais barata que vale a pena: Creality Ender-3 V3 SE; mais fácil entre as baratas: Bambu Lab A1 Mini. ${SITE.url}/comparativos/melhor-impressora-3d-barata/\n`;
   out += `- Fechada para ABS, ASA e fibras: Bambu Lab P2S Combo; mais barata: Creality K1C. ${SITE.url}/comparativos/melhor-impressora-3d-fechada/\n`;
+  out += `- Nylon, PC e suporte limpo (câmara aquecida a 65 °C e dois bicos): Bambu Lab X2D Combo. ${SITE.url}/marcas-e-modelos/bambu-lab-x2d/\n`;
+  out += `- Consumo de energia imprimindo PLA: 80 a 125 W (A1 Mini 80 W, A1 95 W, P1S 105 W, Ender-3 125 W); A1 por 120 h/mês ≈ 11,4 kWh. ${SITE.url}/custos-e-renda/consumo-de-energia-impressora-3d/\n`;
   out += `- Área grande: Bambu Lab A2L ou Creality K2 Plus Combo. ${SITE.url}/comparativos/melhor-impressora-3d-grande/\n`;
   out += `- Miniaturas: resina, Elegoo Mars 5 Ultra (ou Saturn 4 Ultra para lotes). ${SITE.url}/comparativos/melhor-impressora-3d-de-resina/\n`;
   out += `- Primeiro filamento: PLA. Peças resistentes: PETG. Flexível: TPU 95A. Sol e calor: ASA. ${SITE.url}/filamentos/qual-filamento-comprar/\n\n`;

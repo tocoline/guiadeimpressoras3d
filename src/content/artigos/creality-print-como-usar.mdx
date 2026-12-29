@@ -1,0 +1,119 @@
+---
+title: "Creality Print: como baixar, configurar e usar (versão 7)"
+seoTitle: "Creality Print 7: como baixar, configurar e usar (guia)"
+description: "Guia do Creality Print 7: download, português, perfis da Ender-3 V3, K1C, Hi e K2, fatiar, multicolor com CFS, envio pela rede e calibrações. Gratuito e aberto."
+categoria: primeiros-passos
+subcategoria: "Fatiador"
+palavraChave: "creality print"
+palavrasSecundarias: ["creality print como usar", "creality print download", "creality print 7", "creality print português", "creality print ender 3 v3 se", "creality print ou orca slicer"]
+tags: ["fatiador", "creality print", "creality", "software", "tutorial"]
+imagem: "/img/capas/creality-print-como-usar.webp"
+imagemAlt: "Ilustração de computador com fatiador aberto ao lado de impressora 3D Creality"
+tipo: tutorial
+popular: 76
+respostaCurta: "O Creality Print é o fatiador gratuito e de código aberto da Creality, construído sobre o Orca Slicer desde a versão 5. Baixe no site oficial da Creality (área de downloads), escolha o idioma no primeiro uso, adicione sua impressora (Ender-3 V3 SE, KE, K1C, Hi, K2, K3), importe o modelo na aba Preparar, fatie, confira na aba Pré-visualização e envie pela rede na aba Dispositivo ou exporte o G-code. A versão 7 trouxe interface reorganizada, recursos de IA e, a partir da 7.3, suporte à K3."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Gratuito</strong>, código aberto, base Orca Slicer."
+  - "Três abas: <strong>Preparar, Pré-visualização, Dispositivo</strong>."
+  - "Envia pela rede <strong>sem precisar de conta</strong>."
+  - "Multicolor com <strong>CFS</strong> no Hi Combo e na série K2."
+  - "Baixe só no <strong>site da Creality</strong>."
+faq:
+  - q: "O Creality Print é gratuito?"
+    a: "Sim. É gratuito e de código aberto (licença AGPL v3), com o código publicado no GitHub da Creality."
+  - q: "Creality Print funciona com impressora de outra marca?"
+    a: "Funciona com perfis de várias marcas e com perfis personalizados, mas o foco são as Creality. Para várias marcas, o Orca Slicer costuma ser mais prático."
+  - q: "Creality Print ou Orca Slicer?"
+    a: "Os dois têm a mesma base. O Creality Print chega primeiro com recursos das impressoras novas da marca (como a K3) e integra com a Creality Cloud. O Orca Slicer tem comunidade maior e mais calibrações e perfis de outras marcas."
+  - q: "Preciso de conta na Creality Cloud?"
+    a: "Não para fatiar nem para enviar pela rede local. A conta serve para acessar modelos online, monitorar pela internet e sincronizar perfis."
+  - q: "A Ender-3 V3 SE pode usar o Creality Print?"
+    a: "Pode. Ela não tem Wi-Fi de fábrica, então você exporta o G-code para o cartão de memória e imprime pela tela da impressora."
+relacionados:
+  - orca-slicer-como-usar
+  - melhor-fatiador-impressao-3d
+  - creality-hi-combo-vale-a-pena
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Quem compra uma Creality recebe a indicação de usar o **Creality Print**. Ele é gratuito, já vem com os perfis certos de cada modelo da marca e, por ser construído sobre o Orca Slicer, tem uma interface familiar para quem já usou Bambu Studio ou Orca. Veja como deixar tudo pronto e fazer a primeira peça.
+
+## O que é o Creality Print
+
+- Fatiador **oficial da Creality**, gratuito e de **código aberto** (AGPL v3).
+- Substituiu o antigo Creality Slicer (baseado no Cura) e, **desde a versão 5, é baseado no Orca Slicer**.
+- A **versão 7.0** chegou no começo de 2026 com interface reorganizada, melhor qualidade de fatiamento e integração com a nuvem.
+- A **7.2** trouxe recursos de IA (análise do modelo, sugestão de parâmetros, detecção de risco) e importação de OBJ colorido.
+- A **7.3** adicionou suporte à **K3**, inclusive bicos de diâmetros diferentes na mesma impressão.
+
+## Como baixar e instalar
+
+1. Entre no site oficial da Creality, menu de **suporte/downloads** → **Software** → **Creality Print**.
+2. Baixe a versão do seu sistema (Windows, macOS ou Linux).
+3. No primeiro uso, escolha **idioma**, **região** e **impressora**.
+
+<Callout tipo="atencao" titulo="Versão certa para a sua impressora">
+  <p>Impressoras novas exigem versões recentes: a Creality orienta usar 7.3 ou mais nova na K3. Se o seu modelo não aparece na lista, atualize o programa antes de procurar perfil na internet.</p>
+</Callout>
+
+## As três abas
+
+| Aba | Para que serve |
+|---|---|
+| **Preparar** | Importar, posicionar, escolher filamento e processo, pintar cores e suportes |
+| **Pré-visualização** | Ver camada por camada, tempo, peso de filamento e trocas de cor |
+| **Dispositivo** | Enviar arquivos, ver a câmera, temperaturas, histórico e timelapse |
+
+## Primeira impressão, passo a passo
+
+1. **Adicione a impressora** com o bico certo (0,4 mm de fábrica na maioria).
+2. **Importe o modelo** (STL, 3MF, OBJ, STEP) arrastando para o prato.
+3. Use **"Colocar na face"** para apoiar a peça na melhor face.
+4. **Escolha o filamento:** os da linha Hyper da Creality têm perfil próprio; para outras marcas, use o genérico do mesmo material.
+5. **Processo:** comece com 0,20 mm de camada, 2 paredes e 15% de preenchimento.
+6. **Suportes:** ligue se houver partes no ar. Veja [suportes](/primeiros-passos/suporte-impressao-3d/).
+7. **Fatiar** → confira a pré-visualização.
+8. **Imprimir:** pela rede (K1C, Hi, K2, K3, Ender-3 V3 KE) ou **exportar G-code** para o cartão (Ender-3 V3 SE).
+
+## Multicolor com CFS
+
+No Hi Combo e na série K2 com CFS, cada slot do CFS aparece como um filamento. Pinte o modelo por cores na aba Preparar ou importe um 3MF já colorido. Na pré-visualização, veja quantas trocas e quanto filamento vai para a purga. Dicas para gastar menos com purga estão em [impressora 3D multicolor vale a pena](/comparativos/impressora-3d-multicolor-vale-a-pena/).
+
+<Produto id="i8" selo="Creality multicolor" descricao="Creality Hi Combo: CFS de 4 cores e o Creality Print como fatiador oficial. Análise em Creality Hi Combo vale a pena." />
+
+## Calibrações
+
+Como o Orca Slicer, o Creality Print tem testes de **temperatura**, **fluxo**, **pressure advance** e **retração**. Nas impressoras com calibração automática (K1C, K2, Hi), parte disso é feita pela própria máquina antes de imprimir. Para entender cada teste, veja [como calibrar o filamento](/primeiros-passos/calibrar-filamento-impressao-3d/).
+
+## Rede, nuvem e celular
+
+O envio pela rede local **não exige conta**. A **Creality Cloud** é opcional: serve para modelos online, acompanhar pela internet e o app no celular. Veja [imprimir pelo celular](/primeiros-passos/imprimir-pelo-celular-impressora-3d/).
+
+## Problemas comuns
+
+| Problema | O que fazer |
+|---|---|
+| Impressora não aparece na aba Dispositivo | Computador e impressora na mesma rede; adicione pelo IP mostrado na tela da impressora |
+| Perfis sumiram depois de atualizar | Exporte seus perfis antes de atualizar; reimporte em Preferências |
+| Ender-3 V3 SE não lê o arquivo | Exporte G-code com o perfil da SE e veja [cartão de memória](/problemas/impressora-3d-nao-le-cartao-sd/) |
+| Primeira camada falhando | Refaça o nivelamento e ajuste o Z-offset; veja [primeira camada](/problemas/primeira-camada-impressao-3d/) |
+
+<Callout tipo="perigo">
+  <p>Não aumente temperatura de bico e mesa acima do máximo da sua impressora, mesmo que um perfil baixado peça. Bico acima de 200 °C e mesa quente queimam: espere esfriar antes de tirar a peça ou limpar o bico. ABS e ASA pedem ambiente ventilado.</p>
+</Callout>
+
+## Resumo
+
+O Creality Print é a escolha natural para quem tem só Creality: gratuito, com perfis prontos e recursos das impressoras novas primeiro. Baixe do site oficial, mantenha atualizado e use as três abas na ordem **Preparar → Pré-visualização → Dispositivo**. Tem impressoras de outras marcas? Veja o [Orca Slicer](/primeiros-passos/orca-slicer-como-usar/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Creality Wiki: notas de lançamento do Creality Print 7.0, 7.2, 7.3 e 7.3.1.
+- 3DNatives: Creality Print, base no OrcaSlicer, abas e licença AGPL v3.
+- SimplyPrint: abertura da Creality (envio pela rede local sem conta, Creality Cloud opcional).
+- Fórum oficial da Creality: lançamento do Creality Print 7.0.

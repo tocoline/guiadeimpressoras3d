@@ -1,0 +1,124 @@
+---
+title: "Impressora 3D não sai filamento ou não puxa: 9 causas e como resolver"
+seoTitle: "Impressora 3D não sai filamento ou não puxa: como resolver"
+description: "Impressora 3D não puxa nem solta filamento? Veja as 9 causas mais comuns, da ordem mais fácil para a mais difícil: bico, extrusora, tubo PTFE, sensor, mesa e rolo."
+categoria: problemas
+subcategoria: "Extrusão"
+palavraChave: "impressora 3d não sai filamento"
+palavrasSecundarias: ["impressora 3d não puxa filamento", "impressora 3d não carrega filamento", "filamento não sai do bico", "impressora 3d não extruda", "bambu lab a1 não puxa filamento", "ender 3 não sai filamento"]
+tags: ["problemas", "extrusão", "bico", "extrusora", "filamento"]
+imagem: "/img/capas/impressora-3d-nao-sai-filamento.webp"
+imagemAlt: "Ilustração de impressora 3D com bico sem filamento e um ponto de interrogação"
+tipo: diagnostico
+popular: 84
+respostaCurta: "Quando a impressora 3D não solta filamento, siga esta ordem: confira se o bico está na temperatura certa do material, se o filamento chegou à extrusora (rolo enroscado, ponta quebrada no tubo ou sensor de fim de filamento), se a engrenagem da extrusora está mordendo e limpa, e se o bico não está entupido ou encostado na mesa. Na primeira camada, bico perto demais da mesa também impede a saída. Se o motor da extrusora estala e o filamento não anda, quase sempre é entupimento."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "1º: <strong>temperatura</strong> do bico certa para o material."
+  - "2º: o filamento <strong>chega à extrusora</strong>? Rolo, tubo, sensor."
+  - "3º: <strong>engrenagem</strong> mordendo e limpa."
+  - "4º: <strong>entupimento</strong> (estalos) ou bico colado na mesa."
+  - "TPU e filamento úmido pedem <strong>ajustes</strong> próprios."
+faq:
+  - q: "Por que a impressora 3D não puxa o filamento?"
+    a: "As causas mais comuns são ponta do filamento amassada ou torta, filamento enroscado no rolo, pedaço quebrado preso no tubo, engrenagem da extrusora suja ou com pouca pressão e bico frio ou entupido. Corte a ponta em diagonal, confira o caminho do filamento e aqueça o bico antes de carregar."
+  - q: "A extrusora faz barulho de clique e não sai filamento. O que é?"
+    a: "O clique é o motor pulando passos porque não consegue empurrar. Em geral, o bico está entupido, frio demais para o material ou perto demais da mesa. Teste extrudar no ar com o bico quente: se não sair, é entupimento."
+  - q: "O filamento sai quando eu carrego, mas não sai na impressão. Por quê?"
+    a: "Quase sempre é o bico encostado na mesa na primeira camada (Z-offset baixo demais) ou retração exagerada. Também pode ser entupimento parcial que piora com o calor subindo pelo hotend (heat creep)."
+  - q: "Filamento úmido pode impedir a saída?"
+    a: "Raramente trava por completo, mas causa estalos, bolhas e falhas. Filamento muito úmido ou quebradiço quebra dentro do tubo e aí a impressora para de puxar."
+  - q: "Na Bambu Lab A1 o filamento não carrega. O que fazer?"
+    a: "Corte a ponta em diagonal, confira se o filamento passa livre pelo tubo até a cabeça, aqueça e use a função de carregar filamento na tela. Se travar, a Bambu Lab orienta limpar a engrenagem e conferir o hotend, que é de troca rápida na linha A."
+relacionados:
+  - bico-entupido-impressora-3d
+  - sub-extrusao-impressao-3d
+  - filamento-quebrando
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+"Não sai nada" é um dos problemas que mais assustam quem está começando, mas a causa quase sempre está em um de poucos pontos do caminho do filamento: **rolo → tubo → extrusora → hotend → bico → mesa**. Siga a ordem abaixo, da verificação mais simples para a mais trabalhosa, e você vai achar o culpado em poucos minutos.
+
+<Callout tipo="dica" titulo="Teste rápido antes de tudo">
+  <p>Aqueça o bico na temperatura do material e mande extrudar 50 mm pela tela, com a cabeça longe da mesa. <strong>Saiu filamento normal?</strong> O problema está na primeira camada ou no fatiamento (causas 8 e 9). <strong>Não saiu?</strong> Siga da causa 1 em diante.</p>
+</Callout>
+
+## Diagnóstico em 30 segundos
+
+| O que você observa | Causa mais provável | Onde ler |
+|---|---|---|
+| Nada sai e a extrusora fica parada | Bico frio, sensor de filamento ou ponta presa antes da engrenagem | Causas 1 a 4 |
+| Extrusora gira, filamento não anda | Engrenagem sem pressão ou suja; ponta amassada | Causa 5 |
+| Clique, estalo, motor pulando | Entupimento ou bico frio demais | Causas 1 e 6 |
+| Sai no ar, não sai na mesa | Bico colado na mesa (Z-offset) | Causa 8 |
+| Para de sair no meio da impressão | Rolo enroscado, heat creep, filamento quebrado | Causas 2, 3 e 7 |
+| Sai fino e falhando | Subextrusão | [Subextrusão](/problemas/sub-extrusao-impressao-3d/) |
+
+## 1. Temperatura do bico errada
+
+O filamento só passa quando o bico está quente o bastante para o material. PETG, ABS e TPU pedem mais calor que o PLA. Confira se o perfil do fatiador é do filamento certo e se a tela mostra a temperatura subindo até o alvo. Se a temperatura não sobe ou fica oscilando, pode ser termistor ou aquecedor com defeito: aí é peça de reposição. Faixas de cada material em [temperatura do filamento](/filamentos/temperatura-do-filamento/).
+
+## 2. Rolo enroscado ou preso
+
+Com o tempo, uma volta do filamento pode passar por baixo da outra no carretel e formar um nó. A impressora puxa, o rolo não gira e a extrusão para no meio da peça. Confira se o rolo gira solto no suporte e se não há voltas cruzadas. Ao trocar o rolo, **sempre prenda a ponta** no furo da lateral para ele não se soltar.
+
+## 3. Pedaço de filamento quebrado no tubo
+
+Filamento velho, úmido ou de PLA ressecado fica quebradiço e parte dentro do tubo PTFE ou do AMS. O pedaço que ficou não chega à engrenagem e o novo não passa. Solte o tubo, empurre o pedaço com outro filamento ou com um arame fino e veja [filamento quebrando](/problemas/filamento-quebrando/) para evitar que aconteça de novo.
+
+## 4. Sensor de fim de filamento
+
+Se o sensor acha que não há filamento (ou acha que há quando não há), a impressora não carrega ou pausa. Passe o filamento até o fim do sensor e veja se a tela reconhece. Em sistemas multicolor (AMS, CFS, ACE), confira o slot e o tubo daquele rolo.
+
+## 5. Engrenagem da extrusora sem pegada
+
+A extrusora tem engrenagens que mordem o filamento. Se elas estão cheias de pó de plástico, gastas ou com pouca pressão, giram sem empurrar. Sinal típico: filamento com marcas de mordida, mas parado.
+
+1. Corte a ponta do filamento **em diagonal**, reta e sem amassado.
+2. Limpe a engrenagem com escova de dente seca.
+3. Em extrusoras com regulagem de pressão (comum na Ender-3), aperte um pouco o parafuso de tensão.
+
+## 6. Bico entupido
+
+É a causa mais comum quando o motor **estala**. Aqueça, tente empurrar o filamento à mão, passe a agulha do diâmetro certo pela ponta e faça uma limpeza a frio (cold pull). O passo a passo completo está em [bico entupido](/problemas/bico-entupido-impressora-3d/).
+
+<Produto id="i33" selo="Para desentupir" descricao="Kit com 10 agulhas de limpeza para bico de 0,4 mm: o primeiro recurso contra entupimento." />
+
+## 7. Heat creep: trava no meio da impressão
+
+O calor sobe pelo hotend, o filamento amolece antes da hora e incha na garganta, travando. Acontece mais com PLA em ambiente quente, impressora fechada com a porta fechada e ventoinha do hotend fraca ou suja. Abra a porta para PLA, confira se a ventoinha do dissipador gira e veja [impressora 3D no calor](/problemas/impressora-3d-no-calor/).
+
+## 8. Bico encostado na mesa
+
+Se o bico está baixo demais, ele "tampa" a saída na primeira camada: no ar sai filamento, na mesa não. A peça mostra uma primeira camada transparente ou riscada. Ajuste o Z-offset para cima aos poucos e refaça o nivelamento. Detalhes em [primeira camada](/problemas/primeira-camada-impressao-3d/) e [nivelar a mesa](/problemas/nivelar-mesa-impressora-3d/).
+
+## 9. Retração exagerada ou perfil errado
+
+Retração muito longa, principalmente em extrusora Bowden, pode puxar o plástico quente para a zona fria e entupir com o tempo. Use os valores do perfil do fabricante como ponto de partida. Veja [retração](/problemas/retracao-impressao-3d/).
+
+## Casos especiais
+
+**TPU (flexível):** dobra dentro de extrusoras com folga e embola. Imprima devagar, com retração baixa ou desligada. Veja [como imprimir TPU](/filamentos/como-imprimir-tpu/).
+
+**Bambu Lab A1 e A1 Mini:** o hotend é de troca rápida. Se a limpeza não resolver, trocar o conjunto costuma ser mais rápido que desmontar. Veja [hotend da A1](/manutencao/hotend-bambu-lab-a1/).
+
+<Produto id="i60" selo="Reposição A1" descricao="Hotend com bico de aço endurecido de 0,4 mm compatível com A1 e A1 Mini, segundo o anúncio. Bom para ter de reserva." />
+
+<Callout tipo="perigo">
+  <p>Bico e bloco aquecedor passam de 200 °C: use pinça e não toque no hotend quente. Desligue a impressora da tomada antes de desmontar a extrusora ou o hotend. Agulhas de limpeza são finas e podem quebrar: proteja os olhos.</p>
+</Callout>
+
+## Resumo
+
+Siga o caminho do filamento: **temperatura → rolo → tubo → sensor → engrenagem → bico → mesa**. Estalos indicam entupimento; "sai no ar mas não na mesa" indica Z-offset. Filamento seco e ponta cortada em diagonal evitam metade desses problemas. Para mais casos, veja as [40 perguntas e respostas](/primeiros-passos/impressao-3d-perguntas-e-respostas/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: carregamento de filamento, limpeza da extrusora e troca do hotend da linha A.
+- Prusa Research: guia de entupimento e cold pull.
+- Creality: ajuste de tensão da extrusora e solução de problemas de extrusão.
+- Simplify3D: guia de problemas de impressão (falta de extrusão).

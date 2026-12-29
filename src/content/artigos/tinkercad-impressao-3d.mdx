@@ -1,0 +1,132 @@
+---
+title: "Tinkercad para impressão 3D: como criar sua primeira peça e exportar STL"
+seoTitle: "Tinkercad para impressão 3D: tutorial do zero ao STL"
+description: "Tinkercad é gratuito, roda no navegador e está em português. Aprenda formas, furos, agrupar, alinhar e exportar STL para imprimir, com um projeto passo a passo."
+categoria: primeiros-passos
+subcategoria: "Projeto"
+palavraChave: "tinkercad impressão 3d"
+palavrasSecundarias: ["tinkercad é gratuito", "como usar tinkercad", "tinkercad 3d tutorial", "tinkercad exportar stl", "tinkercad para iniciantes", "tinkercad ou fusion 360"]
+tags: ["modelagem", "tinkercad", "stl", "iniciantes", "tutorial"]
+imagem: "/img/capas/tinkercad-impressao-3d.webp"
+imagemAlt: "Ilustração de blocos coloridos de modelagem 3D e uma peça saindo da impressora"
+tipo: tutorial
+popular: 77
+respostaCurta: "O Tinkercad é um programa de modelagem 3D gratuito da Autodesk que roda no navegador, em português, sem instalar nada. Você monta a peça juntando formas prontas (caixas, cilindros, textos) e usa formas do tipo 'furo' para recortar; depois agrupa tudo e exporta em STL pelo botão Exportar. É o melhor ponto de partida para quem nunca modelou: em uma hora dá para fazer chaveiros, placas com nome, suportes e caixas simples. Para peças mecânicas com medidas complexas, o próximo passo é o Fusion ou o Onshape."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "<strong>Gratuito</strong>, no navegador, em <strong>português</strong>."
+  - "Lógica: <strong>formas sólidas + furos</strong> → agrupar."
+  - "Tudo em <strong>milímetros</strong>."
+  - "Exportar: <strong>Exportar → .STL</strong>."
+  - "Limite: peças <strong>orgânicas e mecânicas complexas</strong>."
+faq:
+  - q: "O Tinkercad é gratuito?"
+    a: "Sim. É gratuito, da Autodesk, e funciona no navegador. Você só precisa criar uma conta. Alunos podem entrar por turmas criadas pelo professor."
+  - q: "O Tinkercad está em português?"
+    a: "Está. O idioma pode ser escolhido no rodapé do site ou nas configurações da conta."
+  - q: "Como exportar STL no Tinkercad?"
+    a: "Com o projeto aberto, clique em Exportar (canto superior direito) e escolha .STL. Se quiser só uma parte, selecione os objetos antes e marque a opção de exportar só a seleção."
+  - q: "Dá para abrir um STL no Tinkercad e editar?"
+    a: "Dá para importar STL e OBJ e combinar com outras formas (por exemplo, abrir um furo ou adicionar um texto). Modelos muito detalhados ficam pesados e difíceis de editar."
+  - q: "Tinkercad ou Fusion?"
+    a: "Tinkercad para começar e para peças simples. O Fusion trabalha com esboços e medidas paramétricas, o que facilita peças mecânicas e alterações depois, mas leva mais tempo para aprender."
+  - q: "O Tinkercad serve para crianças?"
+    a: "Serve e é muito usado em escolas. Para menores, o caminho indicado é a conta criada pelo professor ou pelos pais, conforme as regras do site."
+relacionados:
+  - modelagem-3d-para-iniciantes
+  - arquivo-stl-3mf-gcode
+  - chaveiros-impressao-3d-para-vender
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Baixar modelos prontos é ótimo, mas a impressora 3D fica muito mais útil no dia em que você desenha **a peça que precisa**: o suporte do tamanho exato, a placa com o nome do filho, a tampa que sumiu. O **Tinkercad** é o jeito mais rápido de chegar lá, sem instalar nada e sem pagar.
+
+## O que é o Tinkercad
+
+- Programa de modelagem 3D **gratuito** da **Autodesk**.
+- Roda **no navegador** (computador ou tablet), em **português**.
+- Funciona como **blocos de montar**: você junta formas prontas e recorta com formas de "furo".
+- Exporta **STL**, **OBJ** e **GLB**, prontos para o fatiador.
+- Tem também **Circuitos** (eletrônica com Arduino) e **Codeblocks** (modelagem por blocos de programação), que não são necessários para imprimir.
+
+## Os 6 comandos que você vai usar sempre
+
+| Comando | Onde | O que faz |
+|---|---|---|
+| Arrastar forma | Painel da direita | Coloca caixa, cilindro, esfera, texto, etc. no plano |
+| Sólido / Furo | Ao clicar na peça | "Furo" vira uma forma que recorta o que estiver junto |
+| Agrupar | Barra do topo (ou Ctrl+G) | Une formas e aplica os furos |
+| Alinhar | Barra do topo (ou L) | Centraliza ou encosta peças entre si |
+| Régua | Painel da direita | Mede e posiciona com precisão a partir de um ponto |
+| Plano de trabalho | Painel da direita | Cria um "chão" sobre qualquer face para colocar formas ali |
+
+**Dica de navegação:** botão direito do mouse gira a vista; roda do mouse dá zoom; Shift + botão direito move a vista. A letra **F** enquadra o que está selecionado.
+
+## Projeto prático: placa com nome e furo para chaveiro
+
+1. Crie um **projeto novo**.
+2. Arraste uma **Caixa** e ajuste para **50 × 15 × 3 mm** clicando nos quadradinhos brancos e digitando as medidas.
+3. Arraste o **Texto**, digite o nome e ajuste a altura para **2 mm**. Coloque em cima da placa: selecione o texto e aperte **D** para "derrubar" na superfície, ou suba 3 mm.
+4. Arraste um **Cilindro**, ajuste para **4 × 4 mm**, marque como **Furo** e posicione perto de uma ponta.
+5. Selecione tudo (Ctrl+A) → **Alinhar** para centralizar o texto na altura da placa.
+6. Selecione a placa e o cilindro-furo → **Agrupar**. O furo some e vira buraco.
+7. **Exportar → .STL**.
+
+No fatiador, imprima com **0,20 mm** de camada. Se a impressora for multicolor, pinte o texto de outra cor. Ideias para vender peças assim em [chaveiros para vender](/custos-e-renda/chaveiros-impressao-3d-para-vender/).
+
+<Callout tipo="dica" titulo="Medidas que funcionam">
+  <p>Paredes de pelo menos <strong>1,2 mm</strong> (três linhas de um bico de 0,4 mm), texto em relevo com pelo menos <strong>1 mm</strong> de altura e letras de <strong>5 mm</strong> ou mais. Para encaixes, deixe folga de 0,2 a 0,3 mm: veja <a href="/primeiros-passos/tolerancia-encaixe-impressao-3d/">tolerância de encaixe</a>.</p>
+</Callout>
+
+## Pensar na impressora enquanto desenha
+
+- **Base plana:** a peça imprime melhor quando tem uma face grande apoiada na mesa.
+- **Ângulos até 45°** saem sem suporte. Partes "no ar" vão precisar de [suporte](/primeiros-passos/suporte-impressao-3d/).
+- **Furos verticais** saem mais redondos que furos horizontais.
+- **Roscas** pequenas não ficam boas impressas: use porca embutida ou inserto. Veja [rosca na impressão 3D](/primeiros-passos/rosca-impressao-3d/).
+- **Tamanho:** confira se a peça cabe na área da sua impressora (256 mm na A1, 180 mm na A1 Mini, por exemplo).
+
+## Exportar e fatiar
+
+O Tinkercad exporta tudo em **milímetros**, que é o que os fatiadores esperam. Abra o STL no fatiador da sua impressora:
+
+- Bambu Lab: [como usar o Bambu Studio](/primeiros-passos/como-usar-bambu-studio/)
+- Creality: [como usar o Creality Print](/primeiros-passos/creality-print-como-usar/)
+- Várias marcas: [Orca Slicer](/primeiros-passos/orca-slicer-como-usar/)
+
+Entenda os formatos em [STL, 3MF e G-code](/primeiros-passos/arquivo-stl-3mf-gcode/).
+
+## Quando trocar o Tinkercad por outro programa
+
+| Você quer | Programa | Por quê |
+|---|---|---|
+| Peças simples, placas, caixas, chaveiros | **Tinkercad** | Mais rápido de aprender |
+| Peças mecânicas com medidas que mudam | Fusion ou Onshape | Esboços e parâmetros |
+| Personagens, esculturas, miniaturas | Blender | Modelagem orgânica |
+| Peça igual a um objeto que você tem | Escaneamento 3D | Veja [escanear objeto 3D](/primeiros-passos/escanear-objeto-3d/) |
+
+Comparação completa em [modelagem 3D para iniciantes](/primeiros-passos/modelagem-3d-para-iniciantes/).
+
+## Para começar a imprimir o que desenhou
+
+Uma impressora fácil de usar ajuda muito quem está aprendendo a modelar, porque você testa a peça sem brigar com calibração.
+
+<Produto id="i0" selo="Para começar" descricao="Bambu Lab A1 Mini: área de 18 cm, calibração automática e envio pelo Wi-Fi. Boa para placas, chaveiros e peças pequenas desenhadas no Tinkercad." />
+
+<Callout tipo="perigo">
+  <p>Crianças devem usar a impressora com um adulto por perto: bico acima de 200 °C e mesa quente queimam, e peças pequenas soltas podem ser engolidas por crianças menores. Não desenhe nem imprima peças para segurar peso sobre pessoas, brinquedos para bebês ou objetos para contato com alimentos sem conhecer os limites do material.</p>
+</Callout>
+
+## Resumo
+
+O Tinkercad é gratuito, roda no navegador e ensina o básico da modelagem em uma tarde: **formas sólidas + furos, agrupar, alinhar e exportar STL**. Quando as peças ficarem mais técnicas, passe para o Fusion ou o Onshape.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Autodesk Tinkercad: central de ajuda, atalhos de teclado e opções de exportação.
+- Autodesk Tinkercad: contas para alunos e turmas.
+- Bambu Lab e Creality: áreas de impressão informadas nas fichas técnicas.

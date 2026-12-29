@@ -1,0 +1,125 @@
+---
+title: "Impressora 3D não reconhece o cartão de memória ou o arquivo: como resolver"
+seoTitle: "Impressora 3D não lê cartão SD ou arquivo: como resolver"
+description: "Impressora 3D não reconhece o cartão microSD ou não mostra o arquivo? Formatação FAT32, G-code do perfil certo, nome do arquivo, cartão grande demais e alternativas."
+categoria: problemas
+subcategoria: "Arquivos e conexão"
+palavraChave: "impressora 3d não reconhece cartão de memória"
+palavrasSecundarias: ["impressora 3d não reconhece arquivo", "impressora 3d não lê cartão sd", "ender 3 não reconhece cartão", "arquivo gcode não aparece na impressora", "formatar cartão sd impressora 3d fat32", "bambu lab a1 cartão sd"]
+tags: ["problemas", "cartão sd", "gcode", "arquivo", "fatiador"]
+imagem: "/img/capas/impressora-3d-nao-le-cartao-sd.webp"
+imagemAlt: "Ilustração de impressora 3D e cartão de memória com sinal de alerta"
+tipo: diagnostico
+popular: 72
+respostaCurta: "Se a impressora 3D não reconhece o cartão, formate-o em FAT32 (cartões de até 32 GB são os mais compatíveis), encaixe até ouvir o clique e teste outro cartão. Se o cartão aparece mas o arquivo não, o problema costuma ser o arquivo: precisa ser G-code (ou .gcode.3mf na Bambu Lab) fatiado com o perfil exato da sua impressora, salvo na raiz do cartão, com nome curto, sem acentos nem espaços. Arquivos STL não são lidos pela impressora."
+publicado: 2026-12-29
+atualizado: 2026-12-29
+resumo:
+  - "Cartão não aparece: <strong>FAT32</strong>, até <strong>32 GB</strong>, outro cartão."
+  - "Arquivo não aparece: <strong>G-code</strong>, nunca STL."
+  - "Fatie com o <strong>perfil da sua impressora</strong>."
+  - "Nome <strong>curto</strong>, sem acento, na <strong>raiz</strong>."
+  - "Alternativa: enviar <strong>por Wi-Fi</strong> pelo fatiador."
+faq:
+  - q: "Qual formato o cartão da impressora 3D precisa ter?"
+    a: "FAT32 é o formato mais compatível. Muitas impressoras com firmware Marlin não leem exFAT ou NTFS. Cartões acima de 32 GB vêm de fábrica em exFAT e alguns nem aceitam FAT32 pelo formatador do Windows, por isso 8 a 32 GB é o tamanho mais seguro."
+  - q: "Por que meu arquivo STL não aparece na impressora?"
+    a: "Porque a impressora não lê STL. O STL é só a forma do objeto. Você precisa abrir o STL no fatiador (Bambu Studio, Creality Print, Orca Slicer ou Cura), fatiar com o perfil da sua impressora e exportar o G-code."
+  - q: "O arquivo aparece mas a impressora não imprime. O que pode ser?"
+    a: "Normalmente o G-code foi fatiado para outra impressora ou outro perfil, o arquivo foi copiado incompleto (cartão retirado sem ejetar) ou o nome é longo demais. Fatie de novo com o perfil certo, ejete o cartão com segurança e use um nome curto."
+  - q: "A Bambu Lab A1 precisa de cartão de memória?"
+    a: "Não para imprimir pelo Wi-Fi com o Bambu Studio ou o app Bambu Handy, mas o cartão é usado para timelapse e para imprimir sem rede. Para impressão pela rede local ou pela nuvem, a Bambu Lab também recomenda manter um cartão inserido."
+  - q: "Posso usar cartão de 64 GB na impressora 3D?"
+    a: "Algumas impressoras aceitam, outras não. Se usar, formate em FAT32 com uma ferramenta própria (o Windows só oferece FAT32 até 32 GB). O caminho mais simples é usar um cartão de 8 a 32 GB."
+relacionados:
+  - arquivo-stl-3mf-gcode
+  - imprimir-pelo-celular-impressora-3d
+  - melhor-fatiador-impressao-3d
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Você fatiou, copiou para o cartão, colocou na impressora... e ela diz que não há cartão, ou o arquivo simplesmente não está na lista. Quase sempre é uma de duas coisas: **o cartão** (formato, tamanho, contato) ou **o arquivo** (tipo, perfil, nome). Separe os dois casos e resolva em minutos.
+
+## Primeiro: o cartão aparece ou não?
+
+| Sintoma | Problema está no | Vá para |
+|---|---|---|
+| Tela diz "sem cartão" ou não abre a lista | Cartão | Parte 1 |
+| Cartão abre, mas a lista está vazia ou sem o seu arquivo | Arquivo | Parte 2 |
+| Arquivo aparece, mas dá erro ou não começa | Arquivo ou perfil | Parte 2 |
+| Imprime e para no meio | Cartão com defeito ou arquivo corrompido | Partes 1 e 2 |
+
+## Parte 1: a impressora não reconhece o cartão
+
+### 1. Formato errado (o mais comum)
+
+Grande parte das impressoras lê **FAT32**. Cartões novos de 64 GB ou mais vêm em exFAT, e cartões usados em celular ou câmera podem estar em outro formato.
+
+**Como formatar em FAT32 no Windows:** coloque o cartão no computador, clique com o botão direito na unidade em "Este computador" → **Formatar** → sistema de arquivos **FAT32** → tamanho de alocação padrão → Iniciar. Isso apaga tudo o que está no cartão.
+
+No Mac, use o Utilitário de Disco com o formato **MS-DOS (FAT)**.
+
+### 2. Cartão grande demais
+
+O Windows só oferece FAT32 até 32 GB. Acima disso, você precisaria de uma ferramenta de terceiros, e algumas placas de impressora antigas não leem cartões grandes. Um cartão de **8 a 32 GB** evita a dor de cabeça.
+
+<Produto id="i84" selo="Cartão recomendado" descricao="Cartão microSD SanDisk Ultra de 32 GB, classe 10: tamanho que o Windows formata direto em FAT32 e que a maioria das impressoras lê." />
+
+### 3. Cartão mal encaixado ou sujo
+
+Empurre até ouvir o clique. Em impressoras com slot apertado, o cartão pode ficar de cabeça para baixo: confira a posição dos contatos. Se houver poeira, um sopro seco resolve; não use líquido.
+
+### 4. Cartão com defeito ou falsificado
+
+Cartões baratos de procedência duvidosa costumam informar uma capacidade maior do que têm e corrompem arquivos grandes. Teste com outro cartão de marca conhecida. Se a impressora para sempre no mesmo ponto de um arquivo grande, suspeite do cartão.
+
+## Parte 2: o cartão abre, mas o arquivo não aparece
+
+### 5. O arquivo é STL, não G-code
+
+A impressora **não lê STL nem 3MF de projeto**. O STL é só a forma do objeto; quem transforma em instruções é o fatiador. Abra o modelo no fatiador, escolha sua impressora, fatie e exporte. A diferença entre os formatos está em [STL, 3MF e G-code](/primeiros-passos/arquivo-stl-3mf-gcode/).
+
+| Impressora | O que salvar no cartão |
+|---|---|
+| Bambu Lab (A1, P1S, P2S) | Arquivo .gcode.3mf exportado pelo Bambu Studio ou Orca Slicer |
+| Creality Ender-3 V3 SE e Marlin em geral | .gcode |
+| Creality K1C, Hi, K2 (Klipper) | .gcode, ou envio pela rede no Creality Print |
+| Resina (Elegoo, Anycubic) | Formato próprio do fatiador da marca (.goo, .pwmx e outros) |
+
+### 6. Fatiado com o perfil de outra impressora
+
+Um G-code de Ender-3 não serve na A1, e vice-versa. Mesmo dentro da marca, o perfil muda de modelo para modelo. Algumas impressoras nem listam o arquivo de outro modelo. Fatie de novo com o perfil exato.
+
+### 7. Nome longo, com acento ou dentro de pasta
+
+Firmwares mais simples não mostram nomes longos, com acentos, espaços ou caracteres especiais, ou não entram em pastas. Use algo como `suporte_fone.gcode` e salve **na raiz** do cartão.
+
+### 8. Arquivo copiado pela metade
+
+Tirar o cartão sem "ejetar" pode deixar o arquivo incompleto. A impressora mostra o nome, mas dá erro ou para no meio. Copie de novo e ejete com segurança.
+
+## Pare de depender do cartão
+
+As impressoras atuais podem receber o arquivo **pela rede**: Bambu Studio e Orca Slicer enviam direto para a Bambu Lab; o Creality Print envia para K1C, Hi e K2. Você também pode mandar pelo app no celular. Veja [imprimir pelo celular](/primeiros-passos/imprimir-pelo-celular-impressora-3d/) e [Orca Slicer: como usar](/primeiros-passos/orca-slicer-como-usar/).
+
+<Callout tipo="atencao" titulo="Na Bambu Lab, deixe o cartão lá">
+  <p>Mesmo imprimindo pelo Wi-Fi, a Bambu Lab usa o cartão para gravar timelapses e para alguns modos de envio. Se aparecer aviso de cartão ausente ou cheio, formate-o pela própria impressora ou em FAT32 no computador.</p>
+</Callout>
+
+<Callout tipo="perigo">
+  <p>Não remova nem coloque o cartão durante a impressão: o arquivo pode corromper e a cabeça parar com o bico quente encostado na peça. Para mexer na impressora, pause pela tela, espere o bico (acima de 200 °C) e a mesa esfriarem e desligue da tomada antes de abrir qualquer tampa.</p>
+</Callout>
+
+## Resumo
+
+**Cartão não aparece:** FAT32, 8 a 32 GB, bem encaixado, teste outro. **Arquivo não aparece:** G-code fatiado com o perfil da sua impressora, nome curto, na raiz. E, se a sua impressora tem Wi-Fi, envie pelo fatiador e esqueça o cartão.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: uso do cartão microSD, formatação e impressão pela rede.
+- Creality: suporte e formatos de arquivo da Ender-3 V3 SE, K1C e K2.
+- Marlin Firmware: documentação de suporte a cartão SD (FAT16/FAT32, nomes de arquivo).
+- Microsoft: formatação de unidades e limite de FAT32 no Windows.
