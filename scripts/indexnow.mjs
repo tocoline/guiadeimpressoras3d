@@ -49,6 +49,12 @@ async function main() {
   }
   if (!urls.length) { console.log('[indexnow] nada novo para enviar'); return; }
 
+  // a chave precisa já estar no ar (o envio roda antes do deploy); senão o Bing marca a chave como inválida
+  try {
+    const k = await fetch(`${site}/${KEY}.txt`, { signal: AbortSignal.timeout(10000) });
+    if (!k.ok || (await k.text()).trim() !== KEY) { console.log(`[indexnow] chave ainda não publicada (HTTP ${k.status}): envio fica para o próximo build`); return; }
+  } catch (e) { console.log('[indexnow] não deu para conferir a chave publicada, envio adiado:', e.message); return; }
+
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
