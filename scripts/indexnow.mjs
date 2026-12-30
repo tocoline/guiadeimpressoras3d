@@ -55,7 +55,7 @@ async function main() {
     body: JSON.stringify({ host, key: KEY, keyLocation: `${site}/${KEY}.txt`, urlList: urls.slice(0, 10000) }),
     signal: AbortSignal.timeout(20000),
   });
-  console.log(`[indexnow] ${urls.length} URL(s) enviadas: HTTP ${res.status}`);
+  console.log(`[indexnow] ${urls.length} URL(s) enviadas: HTTP ${res.status}`, res.ok ? "" : (await res.text()).slice(0, 200));
 }
 
 main().catch((e) => console.log('[indexnow] erro (build segue):', e.message));
