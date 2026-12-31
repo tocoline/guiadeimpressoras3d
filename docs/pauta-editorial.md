@@ -247,3 +247,12 @@ modelos-3d-gratis-para-imprimir ampliado (mesma URL, para não canibalizar): gr�
 - Preços de todos os produtos reconferidos em 31/12. A1 Mini passou de R$ 2.000 e a A1 Mini Combo de R$ 3.000: páginas por faixa de preço reescritas; Kobra X é a multicolor mais barata.
 - Alertas de compra encontrados: "SparkX i7 Autofill Combo" não imprime em cores; "K2 multicolor" sem CFS; Ender-3 V4 Combo com R$ 1.200 de diferença entre anúncios; Otter Lite mais caro que o Otter.
 - Temas de demanda (autocomplete) ainda sem página: SparkX i8, Kobra 4 (sem avaliações no ML), Bambu Lab H2S/H2D/H2C, P2S ou A2L, P2S ou X2D, Creality Hi ou K2, "filamento sunlu/esun/creality soleyin/national 3d/3d fila é bom", "melhor filamento para action figure/chaveiro/engrenagens", "impressora 3d para letra caixa", "impressora 3d para joias".
+
+## Lote 20 — filamentos e linha H2 (31/12/2026)
+
+- filamentos: filamento-sunlu-e-bom, filamento-esun-e-bom, filamento-creality-e-bom, filamento-3d-fila-e-bom
+- comparativos: melhor-filamento-para-chaveiro, melhor-filamento-para-action-figure, melhor-filamento-para-engrenagem
+- marcas-e-modelos: bambu-lab-h2s-h2d-ou-h2c
+- Produtos novos i109–i129 (Sunlu, eSun, Creality, 3D Fila, argolas, H2S/H2D/H2C Combo).
+- Não indicado: PA6 genérico MLB72872187 (comprador relata que a faixa da ficha está errada). H2S Combo por ~R$ 10 mil sem avaliações: alerta no artigo.
+- Demanda ainda sem página: "filamento elegoo é bom", "filamento national 3d é bom", "filamento polimus é bom", "filamento para letra caixa", "impressora 3d para letra caixa", P2S ou X2D, P2S ou A2L.
