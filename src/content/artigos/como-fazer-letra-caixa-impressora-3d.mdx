@@ -1,0 +1,181 @@
+---
+title: "Como fazer letra caixa com LED na impressora 3D: passo a passo no Bambu Studio e OrcaSlicer"
+seoTitle: "Como fazer letra caixa com LED na impressora 3D"
+description: "Como fazer letra caixa com LED na impressora 3D: letra oca direto no Bambu Studio ou OrcaSlicer, troca de cor, LED, fonte, custo e os erros mais comuns."
+categoria: primeiros-passos
+subcategoria: "Projetos"
+palavraChave: "como fazer letra caixa na impressora 3d"
+palavrasSecundarias: ["como fazer letra caixa no bambu studio", "como fazer letra caixa no orca slicer", "como fazer letra caixa no fusion 360", "tinkercad letra caixa", "letra caixa com led impressora 3d", "letra caixa impressão 3d"]
+tags: ["letra caixa", "led", "bambu studio", "orcaslicer", "petg", "projeto"]
+imagem: "/img/capas/como-fazer-letra-caixa-impressora-3d.webp"
+imagemAlt: "Ilustração de letra caixa oca com módulos de LED ligados a uma fonte"
+tipo: guia
+popular: 86
+respostaCurta: "No Bambu Studio ou no OrcaSlicer, crie a letra com a ferramenta de texto, com 50 mm de espessura, e gire para a frente ficar encostada na mesa. Use 0% de preenchimento, 0 camadas de topo, 8 camadas de base e 5 paredes: ela sai oca. Imprima as 8 primeiras camadas em PETG translúcido, pause e troque para PETG blackout. Depois cole os LEDs de 12 V na tampa e ligue a fonte. O material custa perto de R$ 35 por letra."
+publicado: 2026-12-31
+atualizado: 2026-12-31
+resumo:
+  - "A letra oca sai <strong>do próprio fatiador</strong>, sem modelar."
+  - "<strong>Frente encostada na mesa</strong>, para não sair espelhada."
+  - "<strong>Uma troca de cor</strong>, na camada 9."
+  - "LED a cada <strong>5 a 10 cm</strong> em letra de 5 cm."
+  - "Fonte com <strong>20% de folga</strong>, fora da letra."
+faq:
+  - q: "Dá para fazer letra caixa sem impressora multicolor?"
+    a: "Dá. A cor muda uma única vez, então basta programar uma pausa e trocar o rolo na mão."
+  - q: "Qual programa usar para fazer letra caixa 3D?"
+    a: "Para letras comuns, o próprio Bambu Studio ou OrcaSlicer, com a ferramenta de texto. Para logotipo, importe um SVG no fatiador ou modele no Fusion com a ferramenta de casca."
+  - q: "Quantos LEDs colocar em cada letra?"
+    a: "Divida o comprimento do traço pela distância entre módulos. Com 5 cm de profundidade, use de 5 a 10 cm de distância. Um traço de 60 cm pede cerca de 9 módulos."
+  - q: "Qual a profundidade ideal da letra caixa?"
+    a: "De 4 a 8 cm. Mais rasa, mostra os pontos de luz e pede mais LEDs ou fita COB. Mais funda, gasta mais filamento."
+  - q: "Posso ligar a letra caixa direto na tomada?"
+    a: "Não. LEDs de 12 V precisam de uma fonte de 12 V. Ligados em 127 V ou 220 V, queimam na hora e podem causar incêndio."
+relacionados:
+  - melhor-filamento-para-letra-caixa
+  - melhor-impressora-3d-para-letra-caixa
+  - pausar-impressao-3d-trocar-cor
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+
+Dá para fazer uma letra caixa que acende **sem programa de modelagem e sem impressora multicolor**: o próprio fatiador cria a letra oca. Este guia mostra o caminho mais curto, no Bambu Studio ou no OrcaSlicer, e depois o caminho para logotipo de cliente.
+
+<Callout tipo="perigo">
+  <p>Este projeto usa uma fonte ligada à tomada. Monte e teste tudo com a fonte <strong>desligada da rede</strong>, não deixe fio exposto e não use fonte de uso interno na chuva. Não coloque a fonte dentro da letra: ela esquenta. Letreiro de fachada, em altura ou ligado direto na rede do imóvel é serviço para eletricista habilitado.</p>
+</Callout>
+
+## O que você vai precisar
+
+| Item | Para quê | Preço de referência |
+|---|---|---|
+| PETG translúcido branco | Frente que acende | R$ 68,99 o quilo |
+| PETG blackout preto | Lateral que não vaza luz | R$ 122,93 o quilo |
+| Módulos ou fita de LED 12 V | Luz | R$ 25 (20 módulos) |
+| Fonte de 12 V | Energia | R$ 19,70 |
+| Conectores de emenda | Ligar sem solda | R$ 20,90 (10 unidades) |
+| Cola para PETG e fita dupla face | Tampa e fixação | Varia |
+
+Dúvida entre materiais? Veja [melhor filamento para letra caixa](/comparativos/melhor-filamento-para-letra-caixa/). Letra só de teste pode ser feita em PETG comum.
+
+## Passo 1: crie a letra no fatiador
+
+No **Bambu Studio** ou no **OrcaSlicer**:
+
+1. Use a ferramenta de **texto** na barra superior. Digite a letra e escolha uma fonte **grossa e sem serifa**: o traço precisa de pelo menos 2,5 cm para caber LED.
+2. Defina a altura da letra (por exemplo, 200 mm) e a **espessura de 50 mm**. Ela vira um bloco maciço, e tudo bem.
+3. **Gire 180° para a frente ficar encostada na mesa.** Esse é o erro mais comum: se você só apoiar a letra de costas, o "R" sai espelhado.
+
+Faça **uma letra por vez**. Palavra inteira não cabe na mesa e complica o reparo.
+
+## Passo 2: deixe a letra oca
+
+Aqui está o truque. Em vez de modelar, mude quatro ajustes:
+
+| Ajuste | Valor | O que faz |
+|---|---|---|
+| **Preenchimento** | 0% | Letra oca |
+| **Camadas de topo** | 0 | Fundo aberto, para colocar o LED |
+| **Camadas de base** | 8, com 0,2 mm | Frente maciça de 1,6 mm |
+| **Paredes** | 5, com bico de 0,4 mm | Lateral de cerca de 2 mm |
+
+Fatie e confira na prévia: deve aparecer uma **caixa sem tampa** no formato da letra. O buraco do "A" e do "O" ganha parede sozinho.
+
+## Passo 3: programe a troca de cor
+
+A frente é translúcida e o resto é blackout:
+
+1. Na prévia, leve o controle de camadas até a **camada 9**, a primeira acima da frente.
+2. Clique com o botão direito e adicione **pausa** ou **troca de filamento**.
+3. Comece com o **translúcido** e, na pausa, coloque o **blackout**.
+
+É **uma troca só**, por isso funciona em qualquer impressora. Os detalhes de cada programa estão em [pausar e trocar de cor](/primeiros-passos/pausar-impressao-3d-trocar-cor/).
+
+**Os dois filamentos precisam ser PETG.** PLA e PETG não colam entre si, e a frente se solta.
+
+## Passo 4: imprima
+
+- **Bico:** 240 °C para os dois, se a faixa do rolo permitir. **Mesa:** 75 °C.
+- **Placa PEI lisa** deixa a frente brilhante; **texturizada**, fosca. Na lisa, passe cola em bastão, porque PETG gruda demais.
+- **Primeira camada devagar.** É a face que o cliente vê.
+- **Sem suporte.** A peça toda é reta.
+- Seque o PETG antes. Fio e bolha aparecem quando acende: [como secar filamento](/filamentos/como-secar-filamento/).
+
+## Passo 5: faça a tampa do fundo
+
+Duplique a letra, mude a espessura para **2 mm** e volte as camadas de topo e base ao normal. Imprima em blackout. A posição na mesa não importa, porque a tampa é lisa dos dois lados e pode ser virada na montagem. Deixe um furo de 6 a 8 mm para o fio.
+
+## Passo 6: monte o LED
+
+<Produto id="i139" selo="Letra média ou grande" descricao="Módulos de 12 V, IP65: bons para letra com 4 a 8 cm de profundidade." />
+
+<Produto id="i141" selo="Letra pequena ou rasa" descricao="Fita COB de 12 V: luz contínua, sem pontinhos. É IP20, só para uso interno, e não vem com fonte." />
+
+1. **Pinte ou forre o interior da lateral de branco.** A luz fica mais uniforme.
+2. Cole os LEDs na **tampa**, apontados para a frente.
+3. **Distância entre módulos:** com 5 cm de profundidade, de 5 a 10 cm. Em letra rasa, junte mais. Sem tabela do fabricante, comece com 7 cm.
+4. **Quantos módulos?** Meça o comprimento do traço pelo meio e divida pela distância. Um traço de 60 cm, com 7 cm entre módulos, pede **cerca de 9**.
+5. **Teste antes de colar:** apoie a tampa, apague a luz da sala e olhe de frente.
+
+## Passo 7: ligue a fonte
+
+- **Vermelho no positivo, preto ou branco no negativo.** Invertido, LED não acende.
+- **Ligue as letras em paralelo:** cada letra com seu par de fios até a fonte. Em fila única e longa, as últimas ficam fracas. Fabricantes limitam a quantidade por fila, muitas vezes entre 20 e 50 módulos.
+- **Some os watts** de tudo e escolha uma fonte com **20% de folga**. Módulos de 1,5 W: 20 deles somam 30 W, e uma fonte de 60 W sobra.
+- **Fonte fora da letra**, em lugar ventilado.
+
+<Produto id="i142" selo="Emenda sem solda" descricao="10 conectores com alavanca, de duas vias: prendem o fio com firmeza e abrem para manutenção." />
+
+Só depois de tudo conferido, ligue na tomada. Se algo esquentar ou cheirar, desligue na hora.
+
+## Passo 8: feche e fixe
+
+Prenda a tampa com **poucos pontos de cola** ou com ímãs, para poder trocar um LED no futuro. Na parede, use espaçadores de 1 a 2 cm se quiser um halo de luz atrás. Guia de adesivos em [como colar peças](/primeiros-passos/como-colar-pecas-impressas-3d/).
+
+## Logotipo do cliente: SVG, Tinkercad ou Fusion
+
+| Programa | Caminho | Limite |
+|---|---|---|
+| **Bambu Studio / OrcaSlicer** | Importe o **SVG** e repita os passos 2 a 5 | Tampa simples |
+| **Tinkercad** | Importe dois SVGs, um menor como furo | Não recua contorno sozinho |
+| **Fusion** | Insira o SVG, extrude e use a **casca** de 2 mm | Curva de aprendizado |
+
+Recebeu só uma foto? Vetorize no **Inkscape**, limpe o contorno e salve em SVG. Nunca usou modelagem? Comece pelo [Tinkercad](/primeiros-passos/tinkercad-impressao-3d/).
+
+## Quanto custa uma letra
+
+Letra com 1 metro de contorno, 5 cm de profundidade e frente de 150 cm², com 9 módulos:
+
+| Item | Custo aproximado |
+|---|---|
+| Filamento | R$ 18,23 |
+| 9 módulos de LED | R$ 11,25 |
+| Conector, cola e fio | Perto de R$ 5 |
+| **Total de material** | **Perto de R$ 35** |
+
+Falta somar fonte, energia, falhas, projeto e instalação. A [calculadora de custo](/calculadoras/custo-de-impressao/) e o guia de [preço de peças](/custos-e-renda/como-precificar-pecas-impressas-3d/) ajudam a chegar no valor de venda.
+
+## Deu errado? Causas mais comuns
+
+| Problema | Causa provável | Solução |
+|---|---|---|
+| Letra espelhada | Não girou 180° | Frente encostada na mesa |
+| Luz vaza na lateral | PETG comum ou parede fina | Blackout e 5 paredes |
+| Pontos de luz na frente | LED longe entre si ou letra rasa | Aproxime os LEDs ou use COB |
+| Desenho interno aparece | Frente com preenchimento | Só camadas maciças |
+| Últimas letras fracas | Tudo em fila | Ligue em paralelo |
+| Frente descolou | PLA com PETG | Mesmo material nas duas cores |
+
+## E na fachada, com sol e chuva?
+
+O mesmo projeto muda bastante: lateral em **ASA**, frente de **acrílico**, LED e fonte **próprios para área externa** e vedação. PETG de impressora de mesa não é recomendado por publicações do setor para instalação externa permanente. Se o pedido é esse, veja qual [impressora para letra caixa](/comparativos/melhor-impressora-3d-para-letra-caixa/) dá conta de ASA.
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Bambu Lab Wiki: ferramenta de texto e troca de filamento por camada no Bambu Studio.
+- MakerWorld: modelos de letras ocas com 0% de preenchimento e sem camadas de topo.
+- US LED, AgiLight, HanleyLED e Samsung: espaçamento por profundidade, ligação em paralelo e limite de módulos por fila.
+- Sign Media Canada: limites do PETG em letreiro externo.
+- Anúncios do Mercado Livre (preços e fichas). Custo por letra: cálculo próprio.

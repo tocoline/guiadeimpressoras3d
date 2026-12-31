@@ -138,7 +138,7 @@ Próximas ideias de filamentos: PLA alta temperatura (HTPLA), filamento reciclad
 ## Snapmaker U1 (publicado)
 
 - snapmaker-u1-vale-a-pena, snapmaker-u1-ou-bambu-lab-p2s, snapmaker-u1-ou-bambu-lab-a1-combo, impressora-3d-toolchanger-ou-ams, snapmaker-u1-filamentos-e-configuracao
-- Produtos: i55 Snapmaker U1 (MLB74741413), i56 U1 + 2 kg filamento (MLB69558944). ProdutoRanking: "Multicolor: Sim (4 cores)".
+- Produtos: i55 Snapmaker U1 (MLB66993205; antes MLB74741413, trocado em 31/12/2026), i56 U1 + 2 kg filamento (MLB69558944). ProdutoRanking: "Multicolor: Sim (4 cores)".
 
 Próximas ideias U1: U1 ou Flashforge Creator 5 Pro, tampa superior vale a pena, U1 ou Kobra S1, impressão multimaterial PLA + TPU.
 
@@ -266,3 +266,11 @@ modelos-3d-gratis-para-imprimir ampliado (mesma URL, para não canibalizar): gr�
 - "National 3D é bom" não foi feito: no ML só havia 2 anúncios, sem preço e com 1 avaliação. Refazer a busca antes de tentar de novo.
 - Polimus 3D: as fichas citam Masterprint (PETG, ASA) e Elegoo (PLA). Não chamar de fabricante.
 - Demanda ainda sem página: P2S ou K2 Pro, P2S ou Creator 5, X2D ou Snapmaker U1, letra caixa com LED passo a passo.
+
+## Lote 22 — comparativos e letra caixa passo a passo (31/12/2026)
+
+- marcas-e-modelos: bambu-lab-p2s-ou-creality-k2-pro, bambu-lab-x2d-ou-snapmaker-u1
+- primeiros-passos: como-fazer-letra-caixa-impressora-3d
+- Produtos novos i141–i143 (fita COB, conectores, K2 Pro sem CFS). i55 (Snapmaker U1) passou para MLB66993205: comprador do anúncio antigo recebeu a versão China, limitada à rede local.
+- P2S x K2 Pro: as buscas "k2 pro" saíram das palavras secundárias de creality-k2-ou-bambu-lab-p2s para as duas páginas não competirem.
+- Demanda ainda sem página: P2S ou Creator 5, U1 ou H2C.
