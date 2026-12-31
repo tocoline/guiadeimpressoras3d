@@ -135,6 +135,18 @@ export const VITRINES: Vitrine[] = [
     dicas: ['Use álcool isopropílico e troque quando ficar turvo.', 'Não descarte álcool com resina na pia.'],
     artigos: ['/resina/impressora-3d-de-resina-ou-filamento/'],
   },
+  {
+    slug: 'scanners-3d',
+    nome: 'Scanner 3D',
+    titulo: 'Scanners 3D para impressão 3D',
+    icone: '📡',
+    cats: ['scanner'],
+    meta: 'Scanners 3D para impressão 3D no Mercado Livre: Creality Raptor, Otter, Ferret Pro e Pika, com preço, nota e avaliações.',
+    intro: 'O scanner 3D digitaliza um objeto real para imprimir ou editar. A escolha depende do tamanho, da cor e do brilho do objeto.',
+    dicas: ['Para peça pequena ou escura, prefira laser azul.', 'Confira o computador exigido pelo programa.', 'Objeto brilhante ou transparente pede spray fosco próprio.'],
+    artigos: ['/comparativos/melhor-scanner-3d/', '/primeiros-passos/escanear-objeto-3d/'],
+    aviso: 'Modelos com laser azul emitem luz forte: não aponte para os olhos de pessoas ou animais.',
+  },
 ];
 
 export const VITRINE_POR_CATEGORIA: Record<string, string[]> = {

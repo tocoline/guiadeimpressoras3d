@@ -237,3 +237,13 @@ assistencia-tecnica-impressora-3d (manutencao): artigo nacional único (decisão
 ## Sites de modelos 3D — atualizado
 
 modelos-3d-gratis-para-imprimir ampliado (mesma URL, para não canibalizar): grátis, pagos, buscadores, acervos (Smithsonian, NASA, NIH, GrabCAD), compra do Thingiverse pela MyMiniFactory (fev/2026).
+
+## Lote 19 — intenção de compra (31/12/2026)
+
+- marcas-e-modelos: creality-sparkx-i7-vale-a-pena, anycubic-kobra-x-ou-sparkx-i7, creality-k2-vale-a-pena, creality-k2-ou-bambu-lab-p2s, creality-k2-ou-bambu-lab-a1, creality-ender-3-v4-vale-a-pena
+- filamentos: filamento-voolt3d-e-bom, filamento-masterprint-e-bom
+- comparativos: melhor-scanner-3d (vitrine nova /loja/scanners-3d/)
+- Produtos novos i91–i108 (SparkX i7, K2, K2 SE, Ender-3 V4 Combo, A2L Combo, scanners Creality, Voolt3D, Masterprint, ABS e placa PEI). Sem estoque: i30 (ABS Polimus) e i62 (placa PEI), trocados por i107 e i108.
+- Preços de todos os produtos reconferidos em 31/12. A1 Mini passou de R$ 2.000 e a A1 Mini Combo de R$ 3.000: páginas por faixa de preço reescritas; Kobra X é a multicolor mais barata.
+- Alertas de compra encontrados: "SparkX i7 Autofill Combo" não imprime em cores; "K2 multicolor" sem CFS; Ender-3 V4 Combo com R$ 1.200 de diferença entre anúncios; Otter Lite mais caro que o Otter.
+- Temas de demanda (autocomplete) ainda sem página: SparkX i8, Kobra 4 (sem avaliações no ML), Bambu Lab H2S/H2D/H2C, P2S ou A2L, P2S ou X2D, Creality Hi ou K2, "filamento sunlu/esun/creality soleyin/national 3d/3d fila é bom", "melhor filamento para action figure/chaveiro/engrenagens", "impressora 3d para letra caixa", "impressora 3d para joias".

@@ -13,7 +13,7 @@ export const SITE = {
   // Verificação do Search Console por meta tag (opcional; prefira verificar por DNS).
   googleVerification: '',
   // Data do último levantamento de preços, notas e avaliações no Mercado Livre.
-  levantamento: '2026-12-28',
+  levantamento: '2026-12-31',
 };
 
 export const AUTORES = {
