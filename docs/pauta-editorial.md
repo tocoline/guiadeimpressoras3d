@@ -256,3 +256,13 @@ modelos-3d-gratis-para-imprimir ampliado (mesma URL, para não canibalizar): gr�
 - Produtos novos i109–i129 (Sunlu, eSun, Creality, 3D Fila, argolas, H2S/H2D/H2C Combo).
 - Não indicado: PA6 genérico MLB72872187 (comprador relata que a faixa da ficha está errada). H2S Combo por ~R$ 10 mil sem avaliações: alerta no artigo.
 - Demanda ainda sem página: "filamento elegoo é bom", "filamento national 3d é bom", "filamento polimus é bom", "filamento para letra caixa", "impressora 3d para letra caixa", P2S ou X2D, P2S ou A2L.
+
+## Lote 21 — marcas, letra caixa e Bambu Lab P2S (31/12/2026)
+
+- filamentos: filamento-elegoo-e-bom, filamento-polimus-3d-e-bom
+- comparativos: melhor-filamento-para-letra-caixa, melhor-impressora-3d-para-letra-caixa
+- marcas-e-modelos: bambu-lab-p2s-ou-x2d, bambu-lab-p2s-ou-a2l, bambu-lab-a1-ou-p2s
+- Produtos novos i130–i140 (Elegoo, ASA branco, PETG blackout e translúcido, módulos de LED, fonte).
+- "National 3D é bom" não foi feito: no ML só havia 2 anúncios, sem preço e com 1 avaliação. Refazer a busca antes de tentar de novo.
+- Polimus 3D: as fichas citam Masterprint (PETG, ASA) e Elegoo (PLA). Não chamar de fabricante.
+- Demanda ainda sem página: P2S ou K2 Pro, P2S ou Creator 5, X2D ou Snapmaker U1, letra caixa com LED passo a passo.
